@@ -20,6 +20,8 @@ Aplikace umožní simulovat každodenní fungování domácnosti – používán
 
 
 *Zařízení*
+- Device state (enum: ON, OFF, IDLE)
+- DeviceFactory (Factory patern)
 - Device (abstraktní)
   - TV
   - Dishwasher
@@ -51,6 +53,43 @@ Aplikace umožní simulovat každodenní fungování domácnosti – používán
       - Dog
 
 *Události*
+- Event (abstraktní)
+  - priority: EventPriority (LOW, MEDIUM, HIGH, CRITICAL)
+  - source: Entity/Device (kdo event vyvolal)
+  - timestamp: LocalDateTime
+  - isHandled: boolean
+
+  - DeviceEvent (abstraktní) - události ze zařízení
+    - DeviceFinishedEvent (zařízení dokončilo úkol)
+    
+  - SensorEvent (abstraktní) - události ze sensorů
+    - HighTemperatureAlert (HeatSensor)
+    - FireAlert (HeatSensor - kritická teplota)
+    - MotionDetectedEvent (MotionSensor)
+    - PoorAirQualityAlert (AirconditionSensor)
+    
+  - PersonEvent (abstraktní) - události od osob
+    - PersonHungryEvent
+    
+  - PetEvent (abstraktní) - události od zvířat
+    - PetHungryEvent
+    - PetNeedsWalkEvent (Dog)
+    
+  - ResourceEvent (abstraktní) - nedostatek zdrojů
+    - FridgeEmptyEvent (došlo jídlo)
+    - LowPowerEvent (nízká baterie/energie)
+    - WaterShortageEvent
+    
+  - WeatherEvent (abstraktní) - počasí
+    - StormApproachingEvent
+    - HighWindAlert
+    - ExtremeHeatEvent
+
+  - EmergencyEvent
+    - PowerOutageEvent
+    - WaterLeakEvent
+    - FireEmergencyEvent 
+    - IntruderAlert
 
 
 

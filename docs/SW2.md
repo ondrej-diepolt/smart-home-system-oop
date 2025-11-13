@@ -14,6 +14,7 @@ Aplikace umožní simulovat každodenní fungování domácnosti – používán
 
 **Třídy**
 *Hlavní struktura domu*
+- SmartHomeSystem
 - House
 - Floor
 - Room

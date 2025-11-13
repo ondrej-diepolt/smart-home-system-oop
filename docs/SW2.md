@@ -105,6 +105,17 @@ Aplikace umožní simulovat každodenní fungování domácnosti – používán
 - OffState – zařízení neaktivní
 - IdleState – zařízení nic nedělá
 
+### Observer (pro senzory)
+- Sensor sleduje okolí.
+- Při změně vyvolá notifyObservers(), což aktivuje reakce systému.
+
+### Iterator
+- Použit při generování HouseConfigurationReport pro průchod strukturou domu (patra → místnosti → zařízení).
+
+### Chain of Responsibility
+- Při vzniku Event systém volá řetězec zpracovatelů (např. máma → táta → zařízení).
+- Každý handler může rozhodnout, zda událost řeší, nebo ji předá dál.
+
 
 
  

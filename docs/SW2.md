@@ -24,9 +24,8 @@ Aplikace umožní simulovat každodenní fungování domácnosti – používán
 *Bytosti*
 - Entity (abstraktní - společný předek)
     - Person (abstraktní)
-        -
-    - Pet
-        -
+    - Pet¨
+    
 *Události*
 
 

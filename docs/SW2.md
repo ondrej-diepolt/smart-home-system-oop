@@ -91,6 +91,19 @@ Aplikace umožní simulovat každodenní fungování domácnosti – používán
     - FireEmergencyEvent 
     - IntruderAlert
 
+## Vysvětlení architektury
+### SmartHomeSystem (Singleton)
+- Jediná instance celého systému.
+- Spravuje běh simulace, registruje zařízení, osoby, události a reporty.
+
+### DeviceFactory (Factory Method)
+- Vytváří objekty zařízení podle typu (např. "TV" → new Television()).
+
+### DeviceState (State)
+- Umožňuje měnit chování zařízení podle stavu:
+- OnState – zařízení funguje
+- OffState – zařízení neaktivní
+- IdleState – zařízení nic nedělá
 
 
 

@@ -25,6 +25,7 @@ Aplikace umožní simulovat každodenní fungování domácnosti – používán
 - Device (abstraktní)
   - TV
   - Dishwasher
+  - Washer
   - Fridge
   - Lights
   - Aircondition
@@ -52,58 +53,42 @@ Aplikace umožní simulovat každodenní fungování domácnosti – používán
       - Cat
       - Dog
 
+*Report*
+- Report (abstraktní)
+- HouseConfigurationReportVisitor
+- EventReportVisitor
+- ActivityAndUsageReportVisitor
+- ConsumptionReportVisitor
+
+*Observer*
+- Observer (interface)
+- Observable (abstraktní)
+
 *Události*
 - Event (abstraktní)
-  - priority: EventPriority (LOW, MEDIUM, HIGH, CRITICAL)
+  - priority: EventPriorityEnum (LOW, MEDIUM, HIGH, CRITICAL)
   - source: Entity/Device (kdo event vyvolal)
-  - timestamp: LocalDateTime
-  - isHandled: boolean
-
-  - DeviceEvent (abstraktní) - události ze zařízení
-    - DeviceFinishedEvent (zařízení dokončilo úkol)
-    
-  - SensorEvent (abstraktní) - události ze sensorů
-    - HighTemperatureAlert (HeatSensor)
-    - FireAlert (HeatSensor - kritická teplota)
-    - MotionDetectedEvent (MotionSensor)
-    - PoorAirQualityAlert (AirconditionSensor)
-    
-  - PersonEvent (abstraktní) - události od osob
-    - PersonHungryEvent
-    
-  - PetEvent (abstraktní) - události od zvířat
-    - PetHungryEvent
-    - PetNeedsWalkEvent (Dog)
-    
-  - ResourceEvent (abstraktní) - nedostatek zdrojů
-    - FridgeEmptyEvent (došlo jídlo)
-    - LowPowerEvent (nízká baterie/energie)
-    - WaterShortageEvent
-    
-  - WeatherEvent (abstraktní) - počasí
-    - StormApproachingEvent
-    - HighWindAlert
-    - ExtremeHeatEvent
-
-  - EmergencyEvent
-    - PowerOutageEvent
-    - WaterLeakEvent
-    - FireEmergencyEvent 
-    - IntruderAlert
+  -
 
 ## Vysvětlení architektury
 ### SmartHomeSystem (Singleton)
 - Jediná instance celého systému.
 - Spravuje běh simulace, registruje zařízení, osoby, události a reporty.
 
+### SportEquipmentFactory (Factory Method)
+- Vytváří objekty SportEquipment podle typu.
+
 ### DeviceFactory (Factory Method)
-- Vytváří objekty zařízení podle typu (např. "TV" → new Television()).
+- Vytváří objekty zařízení podle typu.
 
 ### DeviceState (State)
 - Umožňuje měnit chování zařízení podle stavu:
 - OnState – zařízení funguje
 - OffState – zařízení neaktivní
 - IdleState – zařízení nic nedělá
+
+### PersonState (State)
+- Umožňuje měnit přechod z dítěte na dospělého:
 
 ### Observer (pro senzory)
 - Sensor sleduje okolí.
@@ -116,6 +101,12 @@ Aplikace umožní simulovat každodenní fungování domácnosti – používán
 - Při vzniku Event systém volá řetězec zpracovatelů (např. máma → táta → zařízení).
 - Každý handler může rozhodnout, zda událost řeší, nebo ji předá dál.
 
+### Visitor (pro generování reportů)
+- Umožňuje procházet strukturu domu (House → Floor → Room → Device → Person) a sbírat data bez změny existujících tříd.
+- Každý typ reportu je implementován jako samostatný Visitor.
+- ReportVisitor visituje jednotlivé části domu a generuje výsledný textový soubor.
 
+### Object Pool (pro sportovní náčiní)
+- Spravuje omezený počet zdrojů (5 kusů sportovního náčiní)
 
  

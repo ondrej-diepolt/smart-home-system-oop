@@ -132,7 +132,7 @@ Aplikace umožní simulovat každodenní fungování domácnosti – používán
   - source: Entity/Device (kdo event vyvolal)
   -
 
-## Vysvětlení architektury
+## Design paterny
 ### SmartHomeSystem (Singleton)
 - Jediná instance celého systému.
 - Spravuje běh simulace, registruje zařízení, osoby, události a reporty.
@@ -160,7 +160,7 @@ Aplikace umožní simulovat každodenní fungování domácnosti – používán
 - Použit při generování HouseConfigurationReport pro průchod strukturou domu (patra → místnosti → zařízení).
 
 ### Chain of Responsibility
-- Při vzniku Event systém volá řetězec zpracovatelů (např. máma → táta → zařízení).
+- Při vzniku Event systém volá řetězec zpracovatelů.
 - Každý handler může rozhodnout, zda událost řeší, nebo ji předá dál.
 
 ### Visitor (pro generování reportů)

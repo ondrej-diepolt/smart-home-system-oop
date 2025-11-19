@@ -86,7 +86,7 @@ Aplikace umožní simulovat každodenní fungování domácnosti – používán
 - Umožňuje měnit chování zařízení podle stavu:
 - OnState – zařízení funguje
 - OffState – zařízení neaktivní
-- IdleState – zařízení nic nedělá
+- BrokenState – zařízení je rozbité
 
 ### PersonState (State)
 - Umožňuje měnit přechod z dítěte na dospělého:

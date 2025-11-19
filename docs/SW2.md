@@ -94,7 +94,7 @@ Aplikace umožní simulovat každodenní fungování domácnosti – používán
 
 ### Observer (pro senzory)
 - Sensor sleduje okolí.
-- Při změně vyvolá notifyObservers(), což aktivuje reakce systému.
+- Při změně vyvolá notifyAll(), což aktivuje reakce systému.
 
 ### Iterator
 - Použit při generování HouseConfigurationReport pro průchod strukturou domu (patra → místnosti → zařízení).

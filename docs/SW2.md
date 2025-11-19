@@ -71,66 +71,6 @@ Aplikace umožní simulovat každodenní fungování domácnosti – používán
 
 **Class Diagram**
 ![classDiagram](./cl.png)
-**Nefunkční požadavky**
-
-**Design paterny**
-
-**Třídy**
-*Hlavní struktura domu*
-- SmartHomeSystem
-- House
-- Floor
-- Room
-
-
-*Zařízení*
-- Device state (enum: ON, OFF, IDLE)
-- DeviceFactory (Factory patern)
-- Device (abstraktní)
-  - TV
-  - Dishwasher
-  - Washer
-  - Fridge
-  - Lights
-  - Aircondition
-  - Stove
-  - Thermostat
-  - Sensor
-    - HeatSensor
-    - MotionSensor
-    - AirconditionSensor
-  - Computer
-  - WindowShades
-
-*Sportovní náčiní*
-- SportEquipment (abstraktní)
-  - Bike
-  - Skis
-  - Ball
-
-*Bytosti*
-- Entity (abstraktní)
-    - Person (abstraktní)
-      - Adult
-      - Child
-    - Pet
-
-*Report*
-- Report (abstraktní)
-- HouseConfigurationReportVisitor
-- EventReportVisitor
-- ActivityAndUsageReportVisitor
-- ConsumptionReportVisitor
-
-*Observer*
-- Observer (interface)
-- Observable (abstraktní)
-
-*Události*
-- Event (abstraktní)
-  - priority: EventPriorityEnum (LOW, MEDIUM, HIGH, CRITICAL)
-  - source: Entity/Device (kdo event vyvolal)
-  -
 
 ## Design paterny
 ### SmartHomeSystem (Singleton)

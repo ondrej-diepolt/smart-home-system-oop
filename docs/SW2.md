@@ -4,8 +4,6 @@
 Vytvořit virtuální simulaci inteligentního domu, který obsahuje chytrá zařízení, členy domácnosti a systém událostí (eventů).
 Aplikace umožní simulovat každodenní fungování domácnosti – používání zařízení, spotřebu energií, opravy, reakce na události atd.
 
-**Funkční požadavky**
-
 # Popis funkčních požadavků
 
 ## 1. Struktura domu a zařízení

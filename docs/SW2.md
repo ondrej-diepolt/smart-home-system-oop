@@ -6,6 +6,71 @@ Aplikace umožní simulovat každodenní fungování domácnosti – používán
 
 **Funkční požadavky**
 
+# Popis funkčních požadavků
+
+## 1. Struktura domu a zařízení
+
+**1: Hierarchie prostoru**
+- Systém implementuje hierarchii: `House` → `Floor` → `Room` → `Device/Sensor`
+- Každé zařízení je lokalizováno v konkrétní místnosti a patře
+
+**2: Typy zařízení**
+- 9 typů spotřebičů: TV, Dishwasher, Washer, Fridge, Lights, AirConditioner, Stove, Thermostat, WindowShade
+- 4 typy senzorů: WindSensor, TemperatureSensor, HeatSensor, RainSensor
+- Vytváření pomocí `DeviceFactory` (Factory pattern)
+
+**3: Stavy zařízení**
+- Každé zařízení má stav: `OnState`, `OffState`, `BrokenState` (State pattern)
+- Pouze v ON stavu může zařízení fungovat a spotřebovávat energii
+- Přechody: OFF ↔ ON, ANY → BROKEN, BROKEN → OFF (oprava)
+
+## 2. Členové domácnosti
+
+**4: Osoby a oprávnění**
+- `Person` - základní abstraktní třída s věkem
+- `Child` - dědí z Person, omezená oprávnění
+- `Adult` - dědí z Person, plný přístup ke všem zařízením
+
+## 3. Události a jejich zpracování
+
+**5: Systém událostí**
+- Tři typy: `TimeEvent`, `DeviceEvent`, `PersonEvent`
+- Pět úrovní závažnosti: CRITICAL, HIGH, MEDIUM, LOW, INFO
+- `Chain of Responsibility` pattern pro odbavování událostí
+
+## 4. Sportovní aktivity
+
+**6: Sportovní náčiní**
+- Tři typy: `Ball`, `Bike`, `Skis`
+- `SportEquipmentPool` - Object Pool pattern pro správu sdíleného náčiní
+- Vytváření pomocí factory tříd (BallFactory, BikeFactory, SkisFactory)
+
+**7: Poměr aktivit**
+- Rodina tráví 50% času se spotřebiči, 50% sportem
+- Pokud není zařízení/náčiní dostupné, osoba čeká
+
+## 5. Řízení a monitorování
+
+**8: Centrální systém**
+- `SmartHomeSystem` - Singleton řídící celou simulaci
+- Observer pattern - sledování změn v zařízeních a senzorech
+- Řízení událostí, generování reportů
+
+**9: Reportování**
+- Visitor pattern pro procházení hierarchie domu
+- Čtyři typy reportů:
+  - `HouseConfigurationReport` - struktura domu a zařízení
+  - `EventReport` - události seskupené podle typu a závažnosti
+  - `ActivityAndUsageReport` - statistiky používání zařízení osobami
+  - `ConsumptionReport` - spotřeba energie, vody, plynu
+
+## 6. Bonusové funkcionalit
+
+**10: Životnost a opravy**
+- Zařízení mají životnost, která klesá s použitím
+- Po dosažení nuly přechod do BROKEN stavu
+- Pouze Adult může opravovat
+
 **Class Diagram**
 ![classDiagram](./cl.png)
 **Nefunkční požadavky**

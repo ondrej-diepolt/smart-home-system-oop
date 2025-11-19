@@ -50,9 +50,7 @@ Aplikace umožní simulovat každodenní fungování domácnosti – používán
     - Person (abstraktní)
       - Adult
       - Child
-    - Pet (abstraktní)
-      - Cat
-      - Dog
+    - Pet
 
 *Report*
 - Report (abstraktní)

@@ -7,7 +7,7 @@ Aplikace umožní simulovat každodenní fungování domácnosti – používán
 **Funkční požadavky**
 
 **Class Diagram**
-
+![classDiagram](./cl.png)
 **Nefunkční požadavky**
 
 **Design paterny**

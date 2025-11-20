@@ -69,7 +69,7 @@ Aplikace umožní simulovat každodenní fungování domácnosti – používán
 - Po dosažení nuly přechod do BROKEN stavu
 - Pouze Adult může opravovat
 
-**Class Diagram**
+## Class Diagram
 ![classDiagram](./cl.png)
 
 ## Design paterny

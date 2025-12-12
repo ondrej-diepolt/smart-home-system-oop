@@ -14,10 +14,8 @@ public abstract class EventHandler {
     public void handle(Event event) {
         if (canHandle(event)) {
             process(event);
-        } else if (nextHandler != null) {
+        } else{
             nextHandler.handle(event);
-        } else {
-            log.warning("No handler found for: " + event);
         }
     }
 

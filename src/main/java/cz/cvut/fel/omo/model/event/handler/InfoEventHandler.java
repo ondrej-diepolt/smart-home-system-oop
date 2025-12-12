@@ -9,12 +9,17 @@ public class InfoEventHandler extends EventHandler {
 
     @Override
     protected boolean canHandle(Event event) {
-        return event.getSeverity() == EventSeverity.INFO;
+        return true;
     }
 
     @Override
     protected void process(Event event) {
-        log.info("INFO: " + event.getMessage());
-        // TODO: Log info, asi Notify někoho
+        if (event.getSeverity() == EventSeverity.INFO) {
+            log.info("INFO: " + event.getMessage());
+            // TODO: Log info, asi Notify někoho
+        } else {
+            // Info handler jako Fallback handler
+            log.info("UNHANDLED: " + event.getMessage() + " (severity: " + event.getSeverity() + ")");
+        }
     }
 }

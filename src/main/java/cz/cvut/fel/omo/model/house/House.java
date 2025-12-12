@@ -1,18 +1,23 @@
 package cz.cvut.fel.omo.model.house;
 
+import cz.cvut.fel.omo.model.Sensor;
+import cz.cvut.fel.omo.model.device.Device;
 import cz.cvut.fel.omo.service.SmartHomeSystem;
+import lombok.Getter;
 
+import java.util.ArrayList;
 import java.util.List;
 
+@Getter
 public class House {
-    private String address;
-    private List<Floor> floors;
-    private SmartHomeSystem smartHomeSystem;
+    private final String address;
+    private final List<Floor> floors;
+    private final SmartHomeSystem smartHomeSystem;
 
-    public House(String address, List<Floor> floors, SmartHomeSystem smartHomeSystem) {
+    public House(String address, SmartHomeSystem smartHomeSystem) {
         this.address = address;
-        this.floors = floors;
         this.smartHomeSystem = smartHomeSystem;
+        this.floors = new ArrayList<>();
     }
 
     public void addFloor(Floor floor) {
@@ -21,5 +26,21 @@ public class House {
 
     public void removeFloor(Floor floor) {
         floors.remove(floor);
+    }
+
+    public List<Device> getAllDevices() {
+        List<Device> allDevices = new ArrayList<>();
+        for (Floor floor : floors) {
+            allDevices.addAll(floor.getAllDevices());
+        }
+        return allDevices;
+    }
+
+    public List<Sensor> getAllSensors() {
+        List<Sensor> allSensors = new ArrayList<>();
+        for (Floor floor : floors) {
+            allSensors.addAll(floor.getAllSensors());
+        }
+        return allSensors;
     }
 }

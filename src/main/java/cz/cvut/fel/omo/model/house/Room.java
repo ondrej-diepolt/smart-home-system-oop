@@ -2,10 +2,12 @@ package cz.cvut.fel.omo.model.house;
 
 import cz.cvut.fel.omo.model.Sensor;
 import cz.cvut.fel.omo.model.device.Device;
+import lombok.Getter;
 
 import java.util.ArrayList;
 import java.util.List;
 
+@Getter
 public class Room {
     private List<Device> devices;
     private String name;

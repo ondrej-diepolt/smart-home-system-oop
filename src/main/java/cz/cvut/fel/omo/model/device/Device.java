@@ -1,8 +1,11 @@
 package cz.cvut.fel.omo.model.device;
 
+import cz.cvut.fel.omo.model.house.Room;
+
 public abstract class Device {
     private int id;
     private String name;
+    private Room room;
     private DeviceState state;
 
     public Device(int id, String name) {
@@ -10,8 +13,16 @@ public abstract class Device {
         this.name = name;
     }
 
+    public void setRoom(Room room) {
+        this.room = room;
+    }
+
     public int getId() {
         return id;
+    }
+
+    public Room getRoom() {
+        return room;
     }
 
     public String getName() {

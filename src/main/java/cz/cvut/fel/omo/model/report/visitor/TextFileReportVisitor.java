@@ -1,0 +1,55 @@
+package cz.cvut.fel.omo.model.report.visitor;
+
+import cz.cvut.fel.omo.model.report.ActivityAndUsageReport;
+import cz.cvut.fel.omo.model.report.ConsumptionReport;
+import cz.cvut.fel.omo.model.report.EventReport;
+import cz.cvut.fel.omo.model.report.HouseConfigurationReport;
+
+import java.io.File;
+import java.io.IOException;
+import java.io.PrintWriter;
+import java.nio.charset.StandardCharsets;
+
+public class TextFileReportVisitor implements ReportVisitor {
+    private final String outputDirectory;
+
+    public TextFileReportVisitor(String outputDirectory) {
+        this.outputDirectory = outputDirectory;
+    }
+
+    private void writeToFile(String filename, String content, String title) {
+        String fullPath = outputDirectory + File.separator + filename;
+
+        try (PrintWriter writer = new PrintWriter(fullPath, StandardCharsets.UTF_8)) {
+            writer.println("==================================================");
+            writer.println(" " + title);
+            writer.println("==================================================");
+            writer.println(content);
+            writer.println("\n[Vygenerováno systémem SmartHome Report System]");
+            System.out.println("✅ Report úspěšně uložen: " + fullPath);
+        } catch (IOException e) {
+            System.err.println("❌ CHYBA: Nepodařilo se zapsat report do souboru: " + fullPath);
+            e.printStackTrace();
+        }
+    }
+
+    @Override
+    public void visit(HouseConfigurationReport report) {
+        writeToFile("house_configuration_report.txt", report.getContent(), "HOUSE CONFIGURATION REPORT");
+    }
+
+    @Override
+    public void visit(EventReport report) {
+        writeToFile("event_report.txt", report.getContent(), "EVENT REPORT");
+    }
+
+    @Override
+    public void visit(ActivityAndUsageReport report) {
+        writeToFile("activity_and_usage_report.txt", report.getContent(), "ACTIVITY AND USAGE REPORT");
+    }
+
+    @Override
+    public void visit(ConsumptionReport report) {
+        writeToFile("consumption_report.txt", report.getContent(), "CONSUMPTION REPORT");
+    }
+}

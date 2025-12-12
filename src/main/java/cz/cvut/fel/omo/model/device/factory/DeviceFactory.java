@@ -19,8 +19,6 @@ public class DeviceFactory {
                 return new Dishwasher(id);
             case WASHER:
                 return new Washer(id);
-            case FRIDGE:
-                return new Fridge(id);
             case LIGHTS:
                 return new Lights(id);
             case AIR_CONDITIONER:
@@ -38,9 +36,10 @@ public class DeviceFactory {
 
     public static Device createDevice(DeviceType type, Room room) {
         Device device = createDevice(type);
-        device.setRoom(room);
+        device.moveToRoom(room);
         return device;
     }
+
 
     public static void resetCounter() {
         idCounter = 0;

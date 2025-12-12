@@ -1,5 +1,6 @@
 package cz.cvut.fel.omo.model.device;
 
+import cz.cvut.fel.omo.model.device.factory.DeviceType;
 import cz.cvut.fel.omo.model.device.state.DeviceState;
 import cz.cvut.fel.omo.model.device.state.OffState;
 import cz.cvut.fel.omo.model.house.Room;
@@ -8,13 +9,14 @@ import lombok.Getter;
 @Getter
 public abstract class Device {
     private final int id;
-    private String name;
+    private final DeviceType type;
+    private String customName;
     private Room room;
     private DeviceState state;
 
-    public Device(int id, String name) {
+    public Device(int id, DeviceType type) {
         this.id = id;
-        this.name = name;
+        this.type = type;
         this.state = new OffState();
     }
 
@@ -56,9 +58,19 @@ public abstract class Device {
 
     // Room managment
 
-    public void setRoom(Room room) {
-        this.room = room;
+    public void moveToRoom(Room newRoom) {
+        this.room = newRoom;
     }
 
+    // Name Managment
 
+    public String getName() {
+        return customName != null ? customName : (type.name() + id);
+    }
+
+    public void setCustomName(String customName) {
+        this.customName = customName;
+    }
+
+    // TODO Spotřeba energie, životnost?
 }

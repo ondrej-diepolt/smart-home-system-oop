@@ -4,7 +4,6 @@ public enum DeviceType {
     TV,
     DISHWASHER,
     WASHER,
-    FRIDGE,
     LIGHTS,
     AIR_CONDITIONER,
     STOVE,

@@ -1,7 +1,9 @@
 package cz.cvut.fel.omo.model.device;
 
+import cz.cvut.fel.omo.model.device.factory.DeviceType;
+
 public class AirConditioner extends Device {
     public AirConditioner(int id) {
-        super(id, "AirConditioner");
+        super(id, DeviceType.AIR_CONDITIONER);
     }
 }

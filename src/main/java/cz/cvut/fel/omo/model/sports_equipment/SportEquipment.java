@@ -1,5 +1,8 @@
 package cz.cvut.fel.omo.model.sports_equipment;
 
+import lombok.Getter;
+
+@Getter
 public abstract class SportEquipment {
     private int id;
     private String name;
@@ -10,13 +13,6 @@ public abstract class SportEquipment {
         this.name = name;
         this.isAvailable = true;
     }
-
-
-
-
-    public int getId() { return id; }
-    public String getName() { return name; }
-    public boolean isAvailable() { return isAvailable; }
 
     public void acquire() { isAvailable = false; }
     public void release() { isAvailable = true; }

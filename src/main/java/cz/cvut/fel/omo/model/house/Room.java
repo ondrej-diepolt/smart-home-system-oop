@@ -1,4 +1,7 @@
-package cz.cvut.fel.omo.model;
+package cz.cvut.fel.omo.model.house;
+
+import cz.cvut.fel.omo.model.Sensor;
+import cz.cvut.fel.omo.model.device.Device;
 
 import java.util.List;
 

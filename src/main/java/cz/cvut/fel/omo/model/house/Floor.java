@@ -1,4 +1,4 @@
-package cz.cvut.fel.omo.model;
+package cz.cvut.fel.omo.model.house;
 
 import java.util.List;
 

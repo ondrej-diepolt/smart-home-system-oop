@@ -1,4 +1,6 @@
-package cz.cvut.fel.omo;
+package cz.cvut.fel.omo.service;
+
+import cz.cvut.fel.omo.model.Event;
 
 import java.util.ArrayList;
 import java.util.List;

@@ -1,6 +1,6 @@
-package cz.cvut.fel.omo.model;
+package cz.cvut.fel.omo.model.house;
 
-import cz.cvut.fel.omo.SmartHomeSystem;
+import cz.cvut.fel.omo.service.SmartHomeSystem;
 
 import java.util.List;
 

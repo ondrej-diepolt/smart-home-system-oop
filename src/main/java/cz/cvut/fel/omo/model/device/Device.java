@@ -58,8 +58,16 @@ public abstract class Device {
 
     // Room managment
 
+    public void setRoom(Room room) {
+        this.room = room;
+    }
+
     public void moveToRoom(Room newRoom) {
-        this.room = newRoom;
+        if (newRoom != null) {
+            newRoom.addDevice(this);
+        } else if (this.room != null) {
+            this.room.removeDevice(this);
+        }
     }
 
     // Name Managment

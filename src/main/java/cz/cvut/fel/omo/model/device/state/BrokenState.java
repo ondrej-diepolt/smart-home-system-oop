@@ -24,6 +24,7 @@ public class BrokenState implements DeviceState {
 
     @Override
     public DeviceState repair() {
+        // TODO: Adult Check
         log.info("Device has been REPAIRED and is now OFF");
         return new OffState();
     }

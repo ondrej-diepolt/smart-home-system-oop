@@ -1,9 +1,10 @@
 package cz.cvut.fel.omo.model.device;
 
+import cz.cvut.fel.omo.model.device.state.DeviceState;
 import cz.cvut.fel.omo.model.house.Room;
 
 public abstract class Device {
-    private int id;
+    private final int id;
     private String name;
     private Room room;
     private DeviceState state;

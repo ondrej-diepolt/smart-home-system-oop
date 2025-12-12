@@ -1,0 +1,29 @@
+package cz.cvut.fel.omo.model.device.state;
+import lombok.extern.java.Log;
+
+@Log
+public class OffState implements DeviceState {
+
+    @Override
+    public DeviceState turnOn() {
+        log.info("Device turning ON");
+        return new OnState();
+    }
+
+    @Override
+    public DeviceState turnOff() {
+        log.info("Device cannot be turned ON, it is already OFF");
+        return this;
+    }
+
+    @Override
+    public DeviceState breakDevice() {
+        log.warning("Device is BROKEN!");
+        return new BrokenState();
+    }
+
+    @Override
+    public String getStateName() {
+        return "OFF";
+    }
+}

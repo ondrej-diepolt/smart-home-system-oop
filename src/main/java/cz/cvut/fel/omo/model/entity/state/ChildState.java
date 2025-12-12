@@ -1,4 +1,4 @@
-package cz.cvut.fel.omo.entity.state;
+package cz.cvut.fel.omo.model.entity.state;
 
 public class ChildState implements PersonState {
 

@@ -1,6 +1,6 @@
-package cz.cvut.fel.omo.entity;
+package cz.cvut.fel.omo.model.entity;
 
-import cz.cvut.fel.omo.entity.state.PersonState;
+import cz.cvut.fel.omo.model.entity.state.PersonState;
 import lombok.Getter;
 import lombok.Setter;
 

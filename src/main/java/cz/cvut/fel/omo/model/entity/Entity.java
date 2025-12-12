@@ -1,4 +1,4 @@
-package cz.cvut.fel.omo.entity;
+package cz.cvut.fel.omo.model.entity;
 
 import lombok.Getter;
 

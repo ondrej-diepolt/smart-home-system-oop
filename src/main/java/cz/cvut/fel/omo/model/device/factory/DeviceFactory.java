@@ -1,5 +1,6 @@
 package cz.cvut.fel.omo.model.device.factory;
 
+import cz.cvut.fel.omo.exceptions.UnknownDeviceTypeException;
 import cz.cvut.fel.omo.model.device.*;
 import cz.cvut.fel.omo.model.house.Room;
 
@@ -30,7 +31,7 @@ public class DeviceFactory {
             case WINDOW_SHADE:
                 return new WindowShade(id);
             default:
-                throw new IllegalArgumentException("Unknown device type: " + type);
+                throw new UnknownDeviceTypeException(type);
         }
     }
 

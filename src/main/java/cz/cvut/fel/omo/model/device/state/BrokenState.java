@@ -23,6 +23,12 @@ public class BrokenState implements DeviceState {
     }
 
     @Override
+    public DeviceState repair() {
+        log.info("Device has been REPAIRED and is now OFF");
+        return new OffState();
+    }
+
+    @Override
     public String getStateName() {
         return "BROKEN";
     }

@@ -23,6 +23,12 @@ public class OffState implements DeviceState {
     }
 
     @Override
+    public DeviceState repair() {
+        log.info("Device is not broken, no repair needed");
+        return this;
+    }
+
+    @Override
     public String getStateName() {
         return "OFF";
     }

@@ -1,4 +1,4 @@
-package cz.cvut.fel.omo.model.events;
+package cz.cvut.fel.omo.model.event;
 
 import cz.cvut.fel.omo.model.device.Device;
 import lombok.Getter;

@@ -1,6 +1,6 @@
 package cz.cvut.fel.omo.model.house;
 
-import cz.cvut.fel.omo.model.Sensor;
+import cz.cvut.fel.omo.model.sensor.Sensor;
 import cz.cvut.fel.omo.model.device.Device;
 import cz.cvut.fel.omo.service.SmartHomeSystem;
 import lombok.Getter;

@@ -27,8 +27,4 @@ public final class SmartHomeSystem {
     public List<Event> getEvents() {
         return new ArrayList<>(events);
     }
-
-    public void generateReport(ReportType type) {
-        // TODO: implementace až budeme mít Visitor pattern
-    }
 }

@@ -1,0 +1,12 @@
+package cz.cvut.fel.omo.entity;
+
+import lombok.Getter;
+
+public abstract class Entity {
+    @Getter
+    protected String name;
+
+    public Entity(String name) {
+        this.name = name;
+    }
+}

@@ -1,23 +1,57 @@
 package cz.cvut.fel.omo.model.sports_equipment.pool;
 
+import cz.cvut.fel.omo.model.entity.Person;
 import cz.cvut.fel.omo.model.sports_equipment.SportEquipment;
+import lombok.Getter;
+import lombok.extern.java.Log;
 
 import java.util.ArrayList;
 import java.util.List;
 
+@Log
 public class SportEquipmentPool {
+    @Getter
     private List<SportEquipment> equipment;
+    private List<Person> waitingQueue;
 
     public SportEquipmentPool() {
         this.equipment = new ArrayList<>();
+        this.waitingQueue = new ArrayList<>();
     }
 
-    public void addEquipment(SportEquipment item) {
-        equipment.add(item);
+    public boolean borrowEquipmentForPerson(Person person, Class<? extends SportEquipment> type) {
+        if (person == null || type == null) {
+            log.warning("Cannot borrow equipment: null person or type");
+            return false;
+        }
+
+        if (person.hasEquipment()) {
+            log.warning(String.format("%s already has equipment", person.getName()));
+            return false;
+        }
+
+        SportEquipment available = borrowEquipment(type);
+
+        if (available != null) {
+            person.gainEquipment(available);
+            log.info(String.format("%s borrowed %s", person.getName(), available.getName()));
+            return true;
+        }
+
+        person.startWaitingFor(type);
+        addToWaitingQueue(person);
+        log.info(String.format("%s added to waiting queue for %s",
+                person.getName(), type.getSimpleName()));
+        return false;
+    }
+
+    private void addToWaitingQueue(Person person) {
+        if (!waitingQueue.contains(person)) {
+            waitingQueue.add(person);
+        }
     }
 
     public SportEquipment borrowEquipment(Class<? extends SportEquipment> type) {
-        //TODO Kdo si půjčuje? Smí? atd. == Integrace s Person
         for (SportEquipment item : equipment) {
             if (type.isInstance(item) && item.isAvailable()) {
                 item.acquire();
@@ -27,10 +61,57 @@ public class SportEquipmentPool {
         return null;
     }
 
+
+    public void returnEquipmentFromPerson(Person person) {
+        if (person == null) {
+            log.warning("Cannot return equipment: null person");
+            return;
+        }
+
+        SportEquipment returned = person.returnEquipment();
+        if (returned == null) {
+            log.warning(String.format("%s has no equipment to return", person.getName()));
+            return;
+        }
+
+        returnEquipment(returned);
+        log.info(String.format("%s returned %s to pool", person.getName(), returned.getName()));
+        notifyWaitingPersons(returned.getClass());
+    }
+
     public void returnEquipment(SportEquipment item) {
+        if (item == null) {
+            log.warning("Cannot return null equipment to pool");
+            return;
+        }
+
         if (equipment.contains(item)) {
             item.release();
+            log.info(String.format("Equipment %s returned to pool", item.getName()));
+        } else {
+            log.warning(String.format("Equipment %s is not part of this pool", item.getName()));
         }
+    }
+
+    private void notifyWaitingPersons(Class<? extends SportEquipment> returnedType) {
+        for (Person waitingPerson : waitingQueue) {
+            if (waitingPerson.getWaitingForType() != null &&
+                    waitingPerson.getWaitingForType().equals(returnedType)) {
+
+                SportEquipment equipment = borrowEquipment(returnedType);
+                if (equipment != null) {
+                    waitingPerson.gainEquipment(equipment);
+                    waitingQueue.remove(waitingPerson);
+                    log.info(String.format("Waiting person %s got %s",
+                            waitingPerson.getName(), equipment.getName()));
+                    return;
+                }
+            }
+        }
+    }
+
+    public void addEquipment(SportEquipment item) {
+        equipment.add(item);
     }
 
     public int getAvailableCount(Class<? extends SportEquipment> type) {

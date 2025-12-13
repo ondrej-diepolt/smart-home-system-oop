@@ -25,6 +25,11 @@ public class SportEquipmentPool {
             return false;
         }
 
+        if (!person.getState().canUseSportEquipment(type)) {
+            log.warning(person.getName() + " is not allowed to use " + type.getSimpleName());
+            return false;
+        }
+
         if (person.hasEquipment()) {
             log.warning(String.format("%s already has equipment", person.getName()));
             return false;

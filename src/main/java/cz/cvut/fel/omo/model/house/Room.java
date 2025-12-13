@@ -3,10 +3,12 @@ package cz.cvut.fel.omo.model.house;
 import cz.cvut.fel.omo.model.sensor.Sensor;
 import cz.cvut.fel.omo.model.device.Device;
 import lombok.Getter;
+import lombok.extern.java.Log;
 
 import java.util.ArrayList;
 import java.util.List;
 
+@Log
 @Getter
 public class Room {
     @Getter
@@ -22,6 +24,10 @@ public class Room {
     }
 
     public void addDevice(Device device) {
+        if (device == null) {
+            log.warning("Attempt to add null device");
+            return;
+        }
         Room oldRoom = device.getRoom();
         if (oldRoom != null && oldRoom != this) {
             oldRoom.devices.remove(device);

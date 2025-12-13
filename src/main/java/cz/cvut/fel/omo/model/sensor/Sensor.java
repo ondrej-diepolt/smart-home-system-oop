@@ -3,10 +3,12 @@ package cz.cvut.fel.omo.model.sensor;
 import cz.cvut.fel.omo.model.sensor.observer.Observable;
 import cz.cvut.fel.omo.model.sensor.observer.Observer;
 import lombok.Getter;
+import lombok.extern.java.Log;
 
 import java.util.ArrayList;
 import java.util.List;
 
+@Log
 public abstract class Sensor implements Observable {
     private final long id;
     @Getter
@@ -26,10 +28,10 @@ public abstract class Sensor implements Observable {
     protected void setCurrentValue(double newValue) {
         if (this.currentValue != newValue) {
             this.currentValue = newValue;
-            System.out.printf(">> %s (ID %d) naměřil novou hodnotu: %.1f%n", this.type, this.id, this.currentValue);
+            log.info(String.format(">> %s (ID %d) naměřil novou hodnotu: %.1f%n", this.type, this.id, this.currentValue));
             notifyObservers();
         } else {
-            System.out.println(">> Hodnota senzoru " + this.type + " se nezměnila.");
+            log.info(String.format(">> Hodnota senzoru " + this.type + " se nezměnila."));
         }
     }
 
@@ -37,14 +39,14 @@ public abstract class Sensor implements Observable {
     public void registerObserver(Observer observer) {
         if (!observers.contains(observer)) {
             observers.add(observer);
-            System.out.println("-> Pozorovatel zaregistrován u " + this.type);
+            log.info(String.format("-> Pozorovatel zaregistrován u " + this.type));
         }
     }
 
     @Override
     public void removeObserver(Observer observer) {
         observers.remove(observer);
-        System.out.println("-> Pozorovatel odregistrován od " + this.type);
+        log.info(String.format("-> Pozorovatel odregistrován od " + this.type));
     }
 
     @Override

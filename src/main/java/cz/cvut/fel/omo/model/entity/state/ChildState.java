@@ -1,6 +1,9 @@
 package cz.cvut.fel.omo.model.entity.state;
 
+import cz.cvut.fel.omo.model.device.factory.DeviceType;
 import cz.cvut.fel.omo.model.sports_equipment.*;
+
+import static cz.cvut.fel.omo.model.device.factory.DeviceType.*;
 
 
 public class ChildState implements PersonState {
@@ -38,5 +41,31 @@ public class ChildState implements PersonState {
     @Override
     public boolean canRepairDevices() {
         return false;
+    }
+
+    @Override
+    public boolean canControlDevice(DeviceType deviceType) {
+        if (deviceType == null) {
+            return false;
+        }
+
+        // Child MŮŽE ovládat tyto bezpečná zařízení:
+        switch (deviceType) {
+            case TV:
+            case LIGHTS:
+            case WINDOW_SHADE:
+                return true;
+
+            // Child NEMŮŽE ovládat zařízení:
+            case STOVE:
+            case DISHWASHER:
+            case WASHER:
+            case AIR_CONDITIONER:
+            case THERMOSTAT:
+                return false;
+
+            default:
+                return false;
+        }
     }
 }

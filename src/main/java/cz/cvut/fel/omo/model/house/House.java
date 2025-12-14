@@ -12,11 +12,9 @@ import java.util.List;
 public class House {
     private final String address;
     private final List<Floor> floors;
-    private final SmartHomeSystem smartHomeSystem;
 
     public House(String address, SmartHomeSystem smartHomeSystem) {
         this.address = address;
-        this.smartHomeSystem = smartHomeSystem;
         this.floors = new ArrayList<>();
     }
 

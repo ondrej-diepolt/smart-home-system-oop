@@ -4,17 +4,23 @@ import cz.cvut.fel.omo.model.device.factory.DeviceType;
 import cz.cvut.fel.omo.model.device.state.DeviceState;
 import cz.cvut.fel.omo.model.device.state.OffState;
 import cz.cvut.fel.omo.model.house.Room;
+import cz.cvut.fel.omo.model.observer.Observable;
+import cz.cvut.fel.omo.model.observer.Observer;
 import lombok.Getter;
 import lombok.extern.java.Log;
 
+import java.util.ArrayList;
+import java.util.List;
+
 @Log
 @Getter
-public abstract class Device {
+public abstract class Device implements Observable {
     private final int id;
     private final DeviceType type;
     private String customName;
     private Room room;
     private DeviceState state;
+    private final List<Observer> observers;
 
     @Getter
     private int durability;
@@ -26,25 +32,71 @@ public abstract class Device {
         this.state = new OffState();
         this.maxDurability = getMaxDurabilityForType(type);
         this.durability = maxDurability;
+        this.observers = new ArrayList<>();
+    }
+
+    // ========== Observable Pattern Metody ==========
+
+    @Override
+    public void registerObserver(Observer observer) {
+        if (observer != null && !observers.contains(observer)) {
+            observers.add(observer);
+            log.info(String.format("Observer registered for %s", getName()));
+        }
+    }
+
+    @Override
+    public void removeObserver(Observer observer) {
+        if (observers.remove(observer)) {
+            log.info(String.format("Observer removed from %s", getName()));
+        }
+    }
+
+    @Override
+    public void notifyObservers() {
+        String deviceInfo = String.format("%s:%s", getName(), getStateName());
+        for (Observer observer : observers) {
+            observer.update(deviceInfo, durability);
+        }
     }
 
     // State Hlavní Metody!
     public void turnOn() {
+        DeviceState oldState = this.state;
         this.state = state.turnOn();
+
+        if (oldState != this.state) {
+            notifyObservers();
+        }
     }
 
     public void turnOff() {
+        DeviceState oldState = this.state;
         this.state = state.turnOff();
+
+        if (oldState != this.state) {
+            notifyObservers();
+        }
     }
 
     public void breakDevice() {
+        DeviceState oldState = this.state;
         this.state = state.breakDevice();
+        if (oldState != this.state) {
+            notifyObservers();
+        }
     }
 
     public void repair() {
-        // TODO Přidat logiku aby mohl opravovat jen Adult
+        DeviceState oldState = this.state;
         this.state = state.repair();
+        this.durability = maxDurability;
+        log.info(String.format("%s has been repaired to full durability (%d)",
+                getName(), maxDurability));
 
+        if (oldState != this.state) {
+            notifyObservers();
+        }
     }
 
     // State pomocné Metody!
@@ -90,7 +142,6 @@ public abstract class Device {
     }
 
     // TODO Spotřeba energie, životnost?
-
     private static int getMaxDurabilityForType(DeviceType type) {
         switch (type) {
             case TV:

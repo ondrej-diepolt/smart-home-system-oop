@@ -1,4 +1,6 @@
 package cz.cvut.fel.omo.model.entity.state;
+import cz.cvut.fel.omo.model.device.factory.DeviceType;
+import cz.cvut.fel.omo.model.sports_equipment.SportEquipment;
 
 public class AdultState implements PersonState {
 
@@ -17,5 +19,20 @@ public class AdultState implements PersonState {
     @Override
     public String getStateName() {
         return "Adult";
+    }
+
+    @Override
+    public boolean canUseSportEquipment(Class<? extends SportEquipment> equipmentType) {
+        return true;
+    }
+
+    @Override
+    public boolean canControlDevice(DeviceType deviceType) {
+        return true;
+    }
+
+    @Override
+    public boolean canRepairDevices() {
+        return true;
     }
 }

@@ -1,5 +1,6 @@
 package cz.cvut.fel.omo.model.entity;
 
+import cz.cvut.fel.omo.model.device.Device;
 import cz.cvut.fel.omo.model.entity.state.PersonState;
 import cz.cvut.fel.omo.model.sports_equipment.SportEquipment;
 import lombok.Getter;
@@ -25,6 +26,54 @@ public class Person extends Entity {
         this.state = state;
     }
 
+    // Device managment
+    public void turnOnDevice(Device device) {
+        if (device == null) {
+            log.warning(String.format("%s attempted to turn on null device", name));
+            return;
+        }
+
+        // Kontrola oprávnění
+        if (!this.state.canControlDevice(device.getType())) {
+            log.warning(String.format("%s (%s) is not allowed to turn on %s",
+                    name,
+                    state.getStateName(),
+                    device.getName()));
+            return;
+        }
+        device.turnOn();
+        log.info(String.format("%s turned on %s", name, device.getName()));
+    }
+
+    public void turnOffDevice(Device device) {
+        if (device == null) {
+            log.warning(String.format("%s attempted to turn off null device", name));
+            return;
+        }
+
+        device.turnOff();
+        log.info(String.format("%s turned off %s", name, device.getName()));
+    }
+
+    public void repairDevice(Device device) {
+        if (device == null) {
+            log.warning(String.format("%s attempted to repair null device", name));
+            return;
+        }
+
+        if (!this.state.canRepairDevices()) {
+            log.warning(String.format("%s (%s) is not allowed to repair devices",
+                    name,
+                    state.getStateName()));
+            return;
+        }
+
+        device.repair();
+        log.info(String.format("%s repaired %s", name, device.getName()));
+    }
+
+
+    //Equipment managment
     public void gainEquipment(SportEquipment equipment) {
         if (equipment == null) {
             log.warning(String.format("%s attempted to acquire null equipment", name));

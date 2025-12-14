@@ -42,9 +42,10 @@ public abstract class Device {
     }
 
     public void repair() {
-        // TODO Přidat logiku aby mohl opravovat jen Adult
         this.state = state.repair();
-
+        this.durability = maxDurability;
+        log.info(String.format("%s has been repaired to full durability (%d)",
+                getName(), maxDurability));
     }
 
     // State pomocné Metody!
@@ -90,7 +91,6 @@ public abstract class Device {
     }
 
     // TODO Spotřeba energie, životnost?
-
     private static int getMaxDurabilityForType(DeviceType type) {
         switch (type) {
             case TV:

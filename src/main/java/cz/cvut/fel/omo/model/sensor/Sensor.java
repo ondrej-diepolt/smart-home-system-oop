@@ -1,7 +1,7 @@
 package cz.cvut.fel.omo.model.sensor;
 
-import cz.cvut.fel.omo.model.sensor.observer.Observable;
-import cz.cvut.fel.omo.model.sensor.observer.Observer;
+import cz.cvut.fel.omo.model.observer.Observable;
+import cz.cvut.fel.omo.model.observer.Observer;
 import lombok.Getter;
 import lombok.extern.java.Log;
 

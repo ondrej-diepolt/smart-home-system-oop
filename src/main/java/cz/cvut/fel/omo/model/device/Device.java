@@ -62,22 +62,41 @@ public abstract class Device implements Observable {
 
     // State Hlavní Metody!
     public void turnOn() {
+        DeviceState oldState = this.state;
         this.state = state.turnOn();
+
+        if (oldState != this.state) {
+            notifyObservers();
+        }
     }
 
     public void turnOff() {
+        DeviceState oldState = this.state;
         this.state = state.turnOff();
+
+        if (oldState != this.state) {
+            notifyObservers();
+        }
     }
 
     public void breakDevice() {
+        DeviceState oldState = this.state;
         this.state = state.breakDevice();
+        if (oldState != this.state) {
+            notifyObservers();
+        }
     }
 
     public void repair() {
+        DeviceState oldState = this.state;
         this.state = state.repair();
         this.durability = maxDurability;
         log.info(String.format("%s has been repaired to full durability (%d)",
                 getName(), maxDurability));
+
+        if (oldState != this.state) {
+            notifyObservers();
+        }
     }
 
     // State pomocné Metody!

@@ -186,7 +186,7 @@ public final class SmartHomeSystem implements Observer {
 
             nextTick(tickHours);
 
-            if (random.nextDouble() < 0.05) {
+            if (random.nextDouble() < 0.9) {
                 simulateRandomBreakdown();
             }
         }
@@ -312,7 +312,6 @@ public final class SmartHomeSystem implements Observer {
 
         if (!randomDevice.isBroken() && randomDevice.isOn()) {
             randomDevice.breakDevice();
-            logEvent(new DeviceEvent(String.format("CRITICAL: %s failed unexpectedly!", randomDevice.getName()), EventSeverity.CRITICAL, randomDevice));
         }
     }
 }

@@ -1,0 +1,46 @@
+==================================================
+ CONSUMPTION REPORT
+==================================================
+🏠 DŮM: ulice Prazska 15, Praha
+-> PATRO (Floor): 0
+--> MÍSTNOST (Room): Garden
+  - Zařízení: [LIGHTS] LIGHTS20 | Spotřebováno: 0,25 kWh
+--> SOUČET MÍSTNOSTI: 0,25 kWh
+--> MÍSTNOST (Room): Kitchen
+  - Zařízení: [LIGHTS] LIGHTS5 | Spotřebováno: 0,00 kWh
+  - Zařízení: [AIR_CONDITIONER] AIR_CONDITIONER6 | Spotřebováno: 0,00 kWh
+  - Zařízení: [DISHWASHER] DISHWASHER7 | Spotřebováno: 0,00 kWh
+  - Zařízení: [STOVE] STOVE8 | Spotřebováno: 0,00 kWh
+--> SOUČET MÍSTNOSTI: 0,00 kWh
+--> MÍSTNOST (Room): Living Room
+  - Zařízení: [TV] TV0 | Spotřebováno: 0,10 kWh
+  - Zařízení: [AIR_CONDITIONER] AIR_CONDITIONER1 | Spotřebováno: 0,00 kWh
+  - Zařízení: [LIGHTS] LIGHTS2 | Spotřebováno: 0,00 kWh
+  - Zařízení: [THERMOSTAT] THERMOSTAT3 | Spotřebováno: 0,04 kWh
+  - Zařízení: [WINDOW_SHADE] WINDOW_SHADE4 | Spotřebováno: 0,04 kWh
+--> SOUČET MÍSTNOSTI: 0,18 kWh
+-> SOUČET PATRA: 0,43 kWh
+-> PATRO (Floor): 1
+--> MÍSTNOST (Room): Bathroom
+  - Zařízení: [LIGHTS] LIGHTS16 | Spotřebováno: 0,00 kWh
+  - Zařízení: [WASHER] WASHER17 | Spotřebováno: 3,50 kWh
+  - Zařízení: [WINDOW_SHADE] WINDOW_SHADE18 | Spotřebováno: 0,00 kWh
+  - Zařízení: [AIR_CONDITIONER] AIR_CONDITIONER19 | Spotřebováno: 0,00 kWh
+--> SOUČET MÍSTNOSTI: 3,50 kWh
+--> MÍSTNOST (Room): Bedroom 1
+  - Zařízení: [LIGHTS] LIGHTS9 | Spotřebováno: 0,05 kWh
+  - Zařízení: [AIR_CONDITIONER] AIR_CONDITIONER10 | Spotřebováno: 10,00 kWh
+  - Zařízení: [WINDOW_SHADE] WINDOW_SHADE11 | Spotřebováno: 0,04 kWh
+  - Zařízení: [TV] TV12 | Spotřebováno: 0,20 kWh
+--> SOUČET MÍSTNOSTI: 10,29 kWh
+--> MÍSTNOST (Room): Bedroom 2
+  - Zařízení: [LIGHTS] LIGHTS13 | Spotřebováno: 0,00 kWh
+  - Zařízení: [AIR_CONDITIONER] AIR_CONDITIONER14 | Spotřebováno: 2,50 kWh
+  - Zařízení: [WINDOW_SHADE] WINDOW_SHADE15 | Spotřebováno: 0,04 kWh
+--> SOUČET MÍSTNOSTI: 2,54 kWh
+-> SOUČET PATRA: 16,33 kWh
+
+==================================================
+CELKOVÁ SPOTŘEBA DOMU: 16,76 kWh
+
+[Vygenerováno systémem SmartHome Report System]

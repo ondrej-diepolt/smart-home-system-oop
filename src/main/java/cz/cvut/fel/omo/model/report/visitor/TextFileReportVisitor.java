@@ -49,7 +49,10 @@ public class TextFileReportVisitor implements ReportVisitor {
         EventReport eventVisitor = new EventReport();
         writeToFile("event_report.txt", eventVisitor.getStringBuilderResult(), "EVENT REPORT");
         // writeToFile("activity_and_usage_report.txt", report.getContent(), "ACTIVITY AND USAGE REPORT");
-        // writeToFile("consumption_report.txt", report.getContent(), "CONSUMPTION REPORT");
+
+        ConsumptionReport consumptionVisitor = new ConsumptionReport();
+        house.accept(consumptionVisitor);
+        writeToFile("consumption_report.txt", consumptionVisitor.getStringBuilderResult(), "CONSUMPTION REPORT");
 
     }
 }

@@ -1,6 +1,7 @@
 package cz.cvut.fel.omo.model.device.state;
 
 import cz.cvut.fel.omo.model.device.Device;
+import cz.cvut.fel.omo.model.device.factory.DeviceType;
 
 
 public class OnState implements DeviceState {
@@ -36,7 +37,13 @@ public class OnState implements DeviceState {
 
     @Override
     public void use(Device device, double tickHours) {
-        device.addEnergyConsumed(device.getPowerConsumption() * tickHours);
+        double consumedEnergy = device.getPowerConsumption() * tickHours;
+        device.addEnergyConsumed(consumedEnergy);
+
+        if ( (device.getType() == DeviceType.STOVE) || (device.getType() == DeviceType.AIR_CONDITIONER) && device.getActiveTimeInHours() >= 1.0) {
+            device.turnOff();
+        }
+
         device.decreaseDurability();
     }
 }

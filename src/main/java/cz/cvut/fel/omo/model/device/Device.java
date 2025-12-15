@@ -27,14 +27,10 @@ public abstract class Device implements Observable, Visitable {
     private Room room;
     private DeviceState state;
     private final List<Observer> observers;
-
-    @Getter
+    private double activeTimeInHours = 0;
     private int durability;
     private final int maxDurability;
-
     private final double powerConsumption;
-
-    @Getter
     private double energyConsumed = 0;
 
     public Device(int id, DeviceType type) {
@@ -78,6 +74,7 @@ public abstract class Device implements Observable, Visitable {
         this.state = state.turnOn();
 
         if (oldState != this.state) {
+            this.activeTimeInHours = 0;
             notifyObservers();
         }
     }

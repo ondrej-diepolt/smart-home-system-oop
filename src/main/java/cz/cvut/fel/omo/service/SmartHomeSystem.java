@@ -90,13 +90,13 @@ public final class SmartHomeSystem implements Observer {
     private void reactToTemperature(double temperature) {
         for (Device device : house.getAllDevices()) {
             if (device.getType() == DeviceType.AIR_CONDITIONER) {
-                if (temperature > 25.0 && device.isOff()) {
+                if (temperature > 30.0 && device.isOff()) {
                     device.turnOn();
                     String message = String.format("AUTOMATION: High temperature detected (%.1f °C). Turning ON %s.", temperature, device.getName());
                     System.out.println(message);
 
                     logEvent(new DeviceEvent(message, EventSeverity.INFO, device));
-                } else if (temperature < 22.0 && device.isOn()) {
+                } else {
                     device.turnOff();
                     String message = String.format("AUTOMATION: Temperature normalized (%.1f °C). Turning OFF %s.", temperature, device.getName());
                     System.out.println(message);

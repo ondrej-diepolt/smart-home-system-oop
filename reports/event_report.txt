@@ -1,83 +1,123 @@
 ==================================================
  EVENT REPORT
 ==================================================
-[2025-12-15 23:53:35] | INFO     | New simulation hour: 1,0
-[2025-12-15 23:53:35] | INFO     | Mother (Adult) se přesunul do místnosti: Garden.
-[2025-12-15 23:53:35] | INFO     | Mother (Adult) zapnul zařízení: LIGHTS20.
-[2025-12-15 23:53:35] | INFO     | AUTOMATION: High temperature detected (26,0 °C). Turning ON AIR_CONDITIONER6.
-[2025-12-15 23:53:35] | INFO     | AUTOMATION: High temperature detected (26,0 °C). Turning ON AIR_CONDITIONER1.
-[2025-12-15 23:53:35] | INFO     | AUTOMATION: High temperature detected (26,0 °C). Turning ON AIR_CONDITIONER19.
-[2025-12-15 23:53:35] | INFO     | AUTOMATION: High temperature detected (26,0 °C). Turning ON AIR_CONDITIONER10.
-[2025-12-15 23:53:35] | INFO     | AUTOMATION: High temperature detected (26,0 °C). Turning ON AIR_CONDITIONER14.
-[2025-12-15 23:53:35] | INFO     | New simulation hour: 2,0
-[2025-12-15 23:53:35] | INFO     | New simulation hour: 3,0
-[2025-12-15 23:53:35] | INFO     | Father (Adult) zapnul zařízení: LIGHTS5.
-[2025-12-15 23:53:35] | INFO     | Mother (Adult) vypnul zařízení: LIGHTS20.
-[2025-12-15 23:53:35] | INFO     | New simulation hour: 4,0
-[2025-12-15 23:53:35] | INFO     | Mother (Adult) zapnul zařízení: LIGHTS20.
-[2025-12-15 23:53:35] | INFO     | Child1 (Child) se přesunul do místnosti: Bedroom 2.
-[2025-12-15 23:53:35] | INFO     | Child1 (Child) zapnul zařízení: WINDOW_SHADE15.
-[2025-12-15 23:53:35] | INFO     | Warning: High wind (47,1 km/h). External protection engaged.
-[2025-12-15 23:53:35] | INFO     | New simulation hour: 5,0
-[2025-12-15 23:53:35] | INFO     | Mother (Adult) vypnul zařízení: LIGHTS20.
-[2025-12-15 23:53:35] | INFO     | AUTOMATION: Temperature normalized (21,7 °C). Turning OFF AIR_CONDITIONER6.
-[2025-12-15 23:53:35] | INFO     | AUTOMATION: Temperature normalized (21,7 °C). Turning OFF AIR_CONDITIONER1.
-[2025-12-15 23:53:35] | INFO     | AUTOMATION: Temperature normalized (21,7 °C). Turning OFF AIR_CONDITIONER19.
-[2025-12-15 23:53:35] | INFO     | AUTOMATION: Temperature normalized (21,7 °C). Turning OFF AIR_CONDITIONER10.
-[2025-12-15 23:53:35] | INFO     | AUTOMATION: Temperature normalized (21,7 °C). Turning OFF AIR_CONDITIONER14.
-[2025-12-15 23:53:35] | INFO     | New simulation hour: 6,0
-[2025-12-15 23:53:35] | INFO     | Mother (Adult) se přesunul do místnosti: Bedroom 2.
-[2025-12-15 23:53:35] | INFO     | AUTOMATION: High temperature detected (27,9 °C). Turning ON AIR_CONDITIONER6.
-[2025-12-15 23:53:35] | INFO     | AUTOMATION: High temperature detected (27,9 °C). Turning ON AIR_CONDITIONER1.
-[2025-12-15 23:53:35] | INFO     | AUTOMATION: High temperature detected (27,9 °C). Turning ON AIR_CONDITIONER19.
-[2025-12-15 23:53:35] | INFO     | AUTOMATION: High temperature detected (27,9 °C). Turning ON AIR_CONDITIONER10.
-[2025-12-15 23:53:35] | INFO     | AUTOMATION: High temperature detected (27,9 °C). Turning ON AIR_CONDITIONER14.
-[2025-12-15 23:53:35] | CRITICAL | CRITICAL: Device AIR_CONDITIONER10 failed (Durability: 496).
-[2025-12-15 23:53:35] | INFO     | New simulation hour: 7,0
-[2025-12-15 23:53:35] | INFO     | Father (Adult) se přesunul do místnosti: Bedroom 1.
-[2025-12-15 23:53:35] | INFO     | Mother (Adult) se přesunul do místnosti: Bedroom 1.
-[2025-12-15 23:53:35] | INFO     | Child2 (Child) zapnul zařízení: LIGHTS13.
-[2025-12-15 23:53:35] | HIGH     | AIR_CONDITIONER10 is broken and needs repair (Durability: 496).
-[2025-12-15 23:53:35] | INFO     | AUTOMATION: Temperature normalized (21,0 °C). Turning OFF AIR_CONDITIONER6.
-[2025-12-15 23:53:35] | INFO     | AUTOMATION: Temperature normalized (21,0 °C). Turning OFF AIR_CONDITIONER1.
-[2025-12-15 23:53:35] | INFO     | AUTOMATION: Temperature normalized (21,0 °C). Turning OFF AIR_CONDITIONER19.
-[2025-12-15 23:53:35] | INFO     | AUTOMATION: Temperature normalized (21,0 °C). Turning OFF AIR_CONDITIONER14.
-[2025-12-15 23:53:35] | INFO     | New simulation hour: 8,0
-[2025-12-15 23:53:35] | INFO     | Father (Adult) opravil zařízení: AIR_CONDITIONER10 (Max Durability).
-[2025-12-15 23:53:35] | INFO     | Child2 (Child) zapnul zařízení: WINDOW_SHADE15.
-[2025-12-15 23:53:35] | INFO     | Heavy rain (5,3). Window shades closed.
-[2025-12-15 23:53:35] | INFO     | AUTOMATION: High temperature detected (26,6 °C). Turning ON AIR_CONDITIONER6.
-[2025-12-15 23:53:35] | INFO     | AUTOMATION: High temperature detected (26,6 °C). Turning ON AIR_CONDITIONER1.
-[2025-12-15 23:53:35] | INFO     | AUTOMATION: High temperature detected (26,6 °C). Turning ON AIR_CONDITIONER19.
-[2025-12-15 23:53:35] | INFO     | AUTOMATION: High temperature detected (26,6 °C). Turning ON AIR_CONDITIONER10.
-[2025-12-15 23:53:35] | INFO     | AUTOMATION: High temperature detected (26,6 °C). Turning ON AIR_CONDITIONER14.
-[2025-12-15 23:53:35] | INFO     | New simulation hour: 9,0
-[2025-12-15 23:53:35] | INFO     | Father (Adult) vypnul zařízení: AIR_CONDITIONER10.
-[2025-12-15 23:53:35] | INFO     | Mother (Adult) se přesunul do místnosti: Bedroom 2.
-[2025-12-15 23:53:35] | INFO     | Child2 (Child) vypnul zařízení: LIGHTS13.
-[2025-12-15 23:53:35] | INFO     | AUTOMATION: High temperature detected (29,8 °C). Turning ON AIR_CONDITIONER10.
-[2025-12-15 23:53:35] | CRITICAL | CRITICAL: Device AIR_CONDITIONER10 failed (Durability: 500).
-[2025-12-15 23:53:35] | INFO     | New simulation hour: 10,0
-[2025-12-15 23:53:35] | INFO     | Father (Adult) opravil zařízení: AIR_CONDITIONER10 (Max Durability).
-[2025-12-15 23:53:35] | INFO     | Child1 (Child) zapnul zařízení: WINDOW_SHADE15.
-[2025-12-15 23:53:35] | INFO     | Child2 (Child) zapnul zařízení: LIGHTS13.
-[2025-12-15 23:53:35] | CRITICAL | CRITICAL: Device AIR_CONDITIONER14 failed (Durability: 493).
-[2025-12-15 23:53:35] | INFO     | New simulation hour: 11,0
-[2025-12-15 23:53:35] | INFO     | Father (Adult) se přesunul do místnosti: Bedroom 2.
-[2025-12-15 23:53:35] | INFO     | Mother (Adult) opravil zařízení: AIR_CONDITIONER14 (Max Durability).
-[2025-12-15 23:53:35] | INFO     | Heavy rain (8,4). Window shades closed.
-[2025-12-15 23:53:35] | INFO     | AUTOMATION: High temperature detected (25,5 °C). Turning ON AIR_CONDITIONER10.
-[2025-12-15 23:53:35] | INFO     | AUTOMATION: High temperature detected (25,5 °C). Turning ON AIR_CONDITIONER14.
-[2025-12-15 23:53:35] | INFO     | New simulation hour: 12,0
-[2025-12-15 23:53:35] | INFO     | Child2 (Child) se přesunul do místnosti: Kitchen.
-[2025-12-15 23:53:35] | INFO     | AUTOMATION: Temperature normalized (21,9 °C). Turning OFF AIR_CONDITIONER6.
-[2025-12-15 23:53:35] | INFO     | AUTOMATION: Temperature normalized (21,9 °C). Turning OFF AIR_CONDITIONER1.
-[2025-12-15 23:53:35] | INFO     | AUTOMATION: Temperature normalized (21,9 °C). Turning OFF AIR_CONDITIONER19.
-[2025-12-15 23:53:35] | INFO     | AUTOMATION: Temperature normalized (21,9 °C). Turning OFF AIR_CONDITIONER10.
-[2025-12-15 23:53:35] | INFO     | AUTOMATION: Temperature normalized (21,9 °C). Turning OFF AIR_CONDITIONER14.
+[2025-12-16 00:23:59] | INFO     | New simulation hour: 1,0
+[2025-12-16 00:23:59] | INFO     | Child1 (Child) zapnul zařízení: LIGHTS9.
+[2025-12-16 00:23:59] | INFO     | Child2 (Child) zapnul zařízení: WINDOW_SHADE15.
+[2025-12-16 00:23:59] | INFO     | Heavy rain (5,6). Window shades closed.
+[2025-12-16 00:23:59] | INFO     | AUTOMATION: Temperature normalized (25,0 °C). Turning OFF AIR_CONDITIONER6.
+[2025-12-16 00:23:59] | INFO     | AUTOMATION: Temperature normalized (25,0 °C). Turning OFF AIR_CONDITIONER1.
+[2025-12-16 00:23:59] | INFO     | AUTOMATION: Temperature normalized (25,0 °C). Turning OFF AIR_CONDITIONER19.
+[2025-12-16 00:23:59] | INFO     | AUTOMATION: Temperature normalized (25,0 °C). Turning OFF AIR_CONDITIONER10.
+[2025-12-16 00:23:59] | INFO     | AUTOMATION: Temperature normalized (25,0 °C). Turning OFF AIR_CONDITIONER14.
+[2025-12-16 00:23:59] | CRITICAL | CRITICAL: Device LIGHTS9 failed (Durability: 999).
+[2025-12-16 00:23:59] | INFO     | New simulation hour: 2,0
+[2025-12-16 00:23:59] | INFO     | Father (Adult) se přesunul do místnosti: Bedroom 1.
+[2025-12-16 00:23:59] | INFO     | Mother (Adult) se přesunul do místnosti: Bedroom 1.
+[2025-12-16 00:23:59] | INFO     | Child1 (Child) zapnul zařízení: TV12.
+[2025-12-16 00:23:59] | HIGH     | LIGHTS9 is broken and needs repair (Durability: 999).
+[2025-12-16 00:23:59] | INFO     | AUTOMATION: Temperature normalized (28,4 °C). Turning OFF AIR_CONDITIONER6.
+[2025-12-16 00:23:59] | INFO     | AUTOMATION: Temperature normalized (28,4 °C). Turning OFF AIR_CONDITIONER1.
+[2025-12-16 00:23:59] | INFO     | AUTOMATION: Temperature normalized (28,4 °C). Turning OFF AIR_CONDITIONER19.
+[2025-12-16 00:23:59] | INFO     | AUTOMATION: Temperature normalized (28,4 °C). Turning OFF AIR_CONDITIONER10.
+[2025-12-16 00:23:59] | INFO     | AUTOMATION: Temperature normalized (28,4 °C). Turning OFF AIR_CONDITIONER14.
+[2025-12-16 00:23:59] | INFO     | New simulation hour: 3,0
+[2025-12-16 00:23:59] | INFO     | Father (Adult) opravil zařízení: LIGHTS9 (Max Durability).
+[2025-12-16 00:23:59] | INFO     | Child1 (Child) vypnul zařízení: TV12.
+[2025-12-16 00:23:59] | INFO     | Child2 (Child) zapnul zařízení: WINDOW_SHADE15.
+[2025-12-16 00:23:59] | INFO     | Heavy rain (7,9). Window shades closed.
+[2025-12-16 00:23:59] | INFO     | AUTOMATION: Temperature normalized (25,5 °C). Turning OFF AIR_CONDITIONER6.
+[2025-12-16 00:23:59] | INFO     | AUTOMATION: Temperature normalized (25,5 °C). Turning OFF AIR_CONDITIONER1.
+[2025-12-16 00:23:59] | INFO     | AUTOMATION: Temperature normalized (25,5 °C). Turning OFF AIR_CONDITIONER19.
+[2025-12-16 00:23:59] | INFO     | AUTOMATION: Temperature normalized (25,5 °C). Turning OFF AIR_CONDITIONER10.
+[2025-12-16 00:23:59] | INFO     | AUTOMATION: Temperature normalized (25,5 °C). Turning OFF AIR_CONDITIONER14.
+[2025-12-16 00:23:59] | INFO     | New simulation hour: 4,0
+[2025-12-16 00:23:59] | INFO     | Father (Adult) zapnul zařízení: AIR_CONDITIONER10.
+[2025-12-16 00:23:59] | INFO     | Mother (Adult) zapnul zařízení: WINDOW_SHADE11.
+[2025-12-16 00:23:59] | INFO     | Child1 (Child) se přesunul do místnosti: Garden.
+[2025-12-16 00:23:59] | INFO     | Child2 (Child) se přesunul do místnosti: Living Room.
+[2025-12-16 00:23:59] | INFO     | Child2 (Child) zapnul zařízení: WINDOW_SHADE4.
+[2025-12-16 00:23:59] | INFO     | AUTOMATION: Temperature normalized (21,6 °C). Turning OFF AIR_CONDITIONER6.
+[2025-12-16 00:23:59] | INFO     | AUTOMATION: Temperature normalized (21,6 °C). Turning OFF AIR_CONDITIONER1.
+[2025-12-16 00:23:59] | INFO     | AUTOMATION: Temperature normalized (21,6 °C). Turning OFF AIR_CONDITIONER19.
+[2025-12-16 00:23:59] | INFO     | AUTOMATION: Temperature normalized (21,6 °C). Turning OFF AIR_CONDITIONER10.
+[2025-12-16 00:23:59] | INFO     | AUTOMATION: Temperature normalized (21,6 °C). Turning OFF AIR_CONDITIONER14.
+[2025-12-16 00:23:59] | INFO     | New simulation hour: 5,0
+[2025-12-16 00:23:59] | INFO     | Mother (Adult) vypnul zařízení: WINDOW_SHADE11.
+[2025-12-16 00:23:59] | INFO     | Child1 (Child) se přesunul do místnosti: Bedroom 1.
+[2025-12-16 00:23:59] | INFO     | Child1 (Child) zapnul zařízení: WINDOW_SHADE11.
+[2025-12-16 00:23:59] | INFO     | Child2 (Child) zapnul zařízení: TV0.
+[2025-12-16 00:23:59] | INFO     | Heavy rain (6,6). Window shades closed.
+[2025-12-16 00:23:59] | INFO     | Heavy rain (6,6). Window shades closed.
+[2025-12-16 00:23:59] | INFO     | AUTOMATION: Temperature normalized (26,2 °C). Turning OFF AIR_CONDITIONER6.
+[2025-12-16 00:23:59] | INFO     | AUTOMATION: Temperature normalized (26,2 °C). Turning OFF AIR_CONDITIONER1.
+[2025-12-16 00:23:59] | INFO     | AUTOMATION: Temperature normalized (26,2 °C). Turning OFF AIR_CONDITIONER19.
+[2025-12-16 00:23:59] | INFO     | AUTOMATION: Temperature normalized (26,2 °C). Turning OFF AIR_CONDITIONER10.
+[2025-12-16 00:23:59] | INFO     | AUTOMATION: Temperature normalized (26,2 °C). Turning OFF AIR_CONDITIONER14.
+[2025-12-16 00:23:59] | INFO     | New simulation hour: 6,0
+[2025-12-16 00:23:59] | INFO     | Mother (Adult) se přesunul do místnosti: Bathroom.
+[2025-12-16 00:23:59] | INFO     | Mother (Adult) zapnul zařízení: WASHER17.
+[2025-12-16 00:23:59] | INFO     | Child1 (Child) se přesunul do místnosti: Bathroom.
+[2025-12-16 00:23:59] | INFO     | Child2 (Child) vypnul zařízení: TV0.
+[2025-12-16 00:23:59] | INFO     | AUTOMATION: Temperature normalized (24,6 °C). Turning OFF AIR_CONDITIONER6.
+[2025-12-16 00:23:59] | INFO     | AUTOMATION: Temperature normalized (24,6 °C). Turning OFF AIR_CONDITIONER1.
+[2025-12-16 00:23:59] | INFO     | AUTOMATION: Temperature normalized (24,6 °C). Turning OFF AIR_CONDITIONER19.
+[2025-12-16 00:23:59] | INFO     | AUTOMATION: Temperature normalized (24,6 °C). Turning OFF AIR_CONDITIONER10.
+[2025-12-16 00:23:59] | INFO     | AUTOMATION: Temperature normalized (24,6 °C). Turning OFF AIR_CONDITIONER14.
+[2025-12-16 00:23:59] | INFO     | New simulation hour: 7,0
+[2025-12-16 00:23:59] | INFO     | Father (Adult) zapnul zařízení: AIR_CONDITIONER10.
+[2025-12-16 00:23:59] | INFO     | Child2 (Child) se přesunul do místnosti: Garden.
+[2025-12-16 00:23:59] | INFO     | Child2 (Child) zapnul zařízení: LIGHTS20.
+[2025-12-16 00:23:59] | INFO     | AUTOMATION: Temperature normalized (29,7 °C). Turning OFF AIR_CONDITIONER6.
+[2025-12-16 00:23:59] | INFO     | AUTOMATION: Temperature normalized (29,7 °C). Turning OFF AIR_CONDITIONER1.
+[2025-12-16 00:23:59] | INFO     | AUTOMATION: Temperature normalized (29,7 °C). Turning OFF AIR_CONDITIONER19.
+[2025-12-16 00:23:59] | INFO     | AUTOMATION: Temperature normalized (29,7 °C). Turning OFF AIR_CONDITIONER10.
+[2025-12-16 00:23:59] | INFO     | AUTOMATION: Temperature normalized (29,7 °C). Turning OFF AIR_CONDITIONER14.
+[2025-12-16 00:23:59] | INFO     | New simulation hour: 8,0
+[2025-12-16 00:23:59] | INFO     | Father (Adult) se přesunul do místnosti: Bedroom 2.
+[2025-12-16 00:23:59] | INFO     | Father (Adult) zapnul zařízení: AIR_CONDITIONER14.
+[2025-12-16 00:23:59] | INFO     | Child2 (Child) se přesunul do místnosti: Garden.
+[2025-12-16 00:23:59] | INFO     | AUTOMATION: Temperature normalized (28,9 °C). Turning OFF AIR_CONDITIONER6.
+[2025-12-16 00:23:59] | INFO     | AUTOMATION: Temperature normalized (28,9 °C). Turning OFF AIR_CONDITIONER1.
+[2025-12-16 00:23:59] | INFO     | AUTOMATION: Temperature normalized (28,9 °C). Turning OFF AIR_CONDITIONER19.
+[2025-12-16 00:23:59] | INFO     | AUTOMATION: Temperature normalized (28,9 °C). Turning OFF AIR_CONDITIONER10.
+[2025-12-16 00:23:59] | INFO     | AUTOMATION: Temperature normalized (28,9 °C). Turning OFF AIR_CONDITIONER14.
+[2025-12-16 00:23:59] | INFO     | New simulation hour: 9,0
+[2025-12-16 00:23:59] | INFO     | Father (Adult) se přesunul do místnosti: Bedroom 1.
+[2025-12-16 00:23:59] | INFO     | Father (Adult) zapnul zařízení: AIR_CONDITIONER10.
+[2025-12-16 00:23:59] | INFO     | Mother (Adult) se přesunul do místnosti: Living Room.
+[2025-12-16 00:23:59] | INFO     | Mother (Adult) zapnul zařízení: THERMOSTAT3.
+[2025-12-16 00:23:59] | INFO     | AUTOMATION: Temperature normalized (27,3 °C). Turning OFF AIR_CONDITIONER6.
+[2025-12-16 00:23:59] | INFO     | AUTOMATION: Temperature normalized (27,3 °C). Turning OFF AIR_CONDITIONER1.
+[2025-12-16 00:23:59] | INFO     | AUTOMATION: Temperature normalized (27,3 °C). Turning OFF AIR_CONDITIONER19.
+[2025-12-16 00:23:59] | INFO     | AUTOMATION: Temperature normalized (27,3 °C). Turning OFF AIR_CONDITIONER10.
+[2025-12-16 00:23:59] | INFO     | AUTOMATION: Temperature normalized (27,3 °C). Turning OFF AIR_CONDITIONER14.
+[2025-12-16 00:23:59] | INFO     | New simulation hour: 10,0
+[2025-12-16 00:23:59] | INFO     | Child2 (Child) vypnul zařízení: LIGHTS20.
+[2025-12-16 00:23:59] | INFO     | AUTOMATION: Temperature normalized (28,1 °C). Turning OFF AIR_CONDITIONER6.
+[2025-12-16 00:23:59] | INFO     | AUTOMATION: Temperature normalized (28,1 °C). Turning OFF AIR_CONDITIONER1.
+[2025-12-16 00:23:59] | INFO     | AUTOMATION: Temperature normalized (28,1 °C). Turning OFF AIR_CONDITIONER19.
+[2025-12-16 00:23:59] | INFO     | AUTOMATION: Temperature normalized (28,1 °C). Turning OFF AIR_CONDITIONER10.
+[2025-12-16 00:23:59] | INFO     | AUTOMATION: Temperature normalized (28,1 °C). Turning OFF AIR_CONDITIONER14.
+[2025-12-16 00:23:59] | INFO     | New simulation hour: 11,0
+[2025-12-16 00:23:59] | INFO     | Father (Adult) zapnul zařízení: AIR_CONDITIONER10.
+[2025-12-16 00:23:59] | INFO     | Child1 (Child) se přesunul do místnosti: Kitchen.
+[2025-12-16 00:23:59] | INFO     | Child2 (Child) zapnul zařízení: LIGHTS20.
+[2025-12-16 00:23:59] | INFO     | AUTOMATION: Temperature normalized (20,9 °C). Turning OFF AIR_CONDITIONER6.
+[2025-12-16 00:23:59] | INFO     | AUTOMATION: Temperature normalized (20,9 °C). Turning OFF AIR_CONDITIONER1.
+[2025-12-16 00:23:59] | INFO     | AUTOMATION: Temperature normalized (20,9 °C). Turning OFF AIR_CONDITIONER19.
+[2025-12-16 00:23:59] | INFO     | AUTOMATION: Temperature normalized (20,9 °C). Turning OFF AIR_CONDITIONER10.
+[2025-12-16 00:23:59] | INFO     | AUTOMATION: Temperature normalized (20,9 °C). Turning OFF AIR_CONDITIONER14.
+[2025-12-16 00:23:59] | INFO     | New simulation hour: 12,0
+[2025-12-16 00:23:59] | INFO     | Father (Adult) zapnul zařízení: TV12.
+[2025-12-16 00:23:59] | INFO     | AUTOMATION: Temperature normalized (25,9 °C). Turning OFF AIR_CONDITIONER6.
+[2025-12-16 00:23:59] | INFO     | AUTOMATION: Temperature normalized (25,9 °C). Turning OFF AIR_CONDITIONER1.
+[2025-12-16 00:23:59] | INFO     | AUTOMATION: Temperature normalized (25,9 °C). Turning OFF AIR_CONDITIONER19.
+[2025-12-16 00:23:59] | INFO     | AUTOMATION: Temperature normalized (25,9 °C). Turning OFF AIR_CONDITIONER10.
+[2025-12-16 00:23:59] | INFO     | AUTOMATION: Temperature normalized (25,9 °C). Turning OFF AIR_CONDITIONER14.
 
 ==================================================
-Celkový počet událostí: 74
+Celkový počet událostí: 114
 ==================================================
 
 [Vygenerováno systémem SmartHome Report System]

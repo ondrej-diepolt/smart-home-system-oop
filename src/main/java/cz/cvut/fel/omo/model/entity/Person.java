@@ -8,16 +8,13 @@ import lombok.Setter;
 import lombok.extern.java.Log;
 
 @Log
+@Getter
 public class Person extends Entity {
-    @Getter
     private SportEquipment currentEquipment;
-
-    @Getter
     private boolean isWaitingForEquipment = false;
 
     private Class<? extends SportEquipment> waitingForType;
 
-    @Getter
     @Setter
     private PersonState state;
 
@@ -125,10 +122,6 @@ public class Person extends Entity {
         }
         this.isWaitingForEquipment = false;
         this.waitingForType = null;
-    }
-
-    public Class<? extends SportEquipment> getWaitingForType() {
-        return waitingForType;
     }
 
     public void toChild(){

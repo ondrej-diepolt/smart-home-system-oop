@@ -3,7 +3,6 @@ package cz.cvut.fel.omo.model.house;
 import cz.cvut.fel.omo.model.entity.Entity;
 import cz.cvut.fel.omo.model.sensor.Sensor;
 import cz.cvut.fel.omo.model.device.Device;
-import cz.cvut.fel.omo.service.SmartHomeSystem;
 import lombok.Getter;
 
 import java.util.ArrayList;
@@ -15,7 +14,7 @@ public class House {
     private final List<Floor> floors;
     private final List<Entity> entities;
 
-    public House(String address, SmartHomeSystem smartHomeSystem) {
+    public House(String address) {
         this.address = address;
         this.entities = new ArrayList<>();
         this.floors = new ArrayList<>();

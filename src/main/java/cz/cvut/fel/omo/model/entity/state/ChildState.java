@@ -3,8 +3,6 @@ package cz.cvut.fel.omo.model.entity.state;
 import cz.cvut.fel.omo.model.device.factory.DeviceType;
 import cz.cvut.fel.omo.model.sports_equipment.*;
 
-import static cz.cvut.fel.omo.model.device.factory.DeviceType.*;
-
 
 public class ChildState implements PersonState {
 
@@ -31,11 +29,7 @@ public class ChildState implements PersonState {
             return false;
         }
 
-        if (equipmentType.equals(Skis.class)) {
-            return false;
-        }
-
-        return true;
+        return !equipmentType.equals(Skis.class);
     }
 
     @Override
@@ -49,23 +43,9 @@ public class ChildState implements PersonState {
             return false;
         }
 
-        // Child MŮŽE ovládat tyto bezpečná zařízení:
-        switch (deviceType) {
-            case TV:
-            case LIGHTS:
-            case WINDOW_SHADE:
-                return true;
-
-            // Child NEMŮŽE ovládat zařízení:
-            case STOVE:
-            case DISHWASHER:
-            case WASHER:
-            case AIR_CONDITIONER:
-            case THERMOSTAT:
-                return false;
-
-            default:
-                return false;
-        }
+        return switch (deviceType) {
+            case TV, LIGHTS, WINDOW_SHADE -> true;
+            case STOVE, DISHWASHER, WASHER, AIR_CONDITIONER, THERMOSTAT -> false;
+        };
     }
 }

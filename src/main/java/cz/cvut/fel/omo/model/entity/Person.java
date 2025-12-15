@@ -46,6 +46,14 @@ public class Person extends Entity {
             return;
         }
 
+        if (!this.state.canControlDevice(device.getType())) {
+            System.out.println(String.format("%s (%s) is not allowed to turn off %s",
+                    name,
+                    state.getStateName(),
+                    device.getName()));
+            return;
+        }
+
         device.turnOff();
         System.out.println(String.format("%s turned off %s", name, device.getName()));
     }

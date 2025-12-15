@@ -1,6 +1,6 @@
 package cz.cvut.fel.omo.model.device.state;
 
-import lombok.AllArgsConstructor;
+import cz.cvut.fel.omo.model.device.Device;
 import lombok.extern.java.Log;
 
 @Log
@@ -33,5 +33,11 @@ public class OnState implements DeviceState {
     @Override
     public String getStateName() {
         return "ON";
+    }
+
+    @Override
+    public void use(Device device, double tickHours) {
+        device.addEnergyConsumed(device.getPowerConsumption() * tickHours);
+        device.decreaseDurability();
     }
 }

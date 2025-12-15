@@ -1,4 +1,5 @@
 package cz.cvut.fel.omo.model.device.state;
+import cz.cvut.fel.omo.model.device.Device;
 import lombok.extern.java.Log;
 
 @Log
@@ -32,5 +33,10 @@ public class BrokenState implements DeviceState {
     @Override
     public String getStateName() {
         return "BROKEN";
+    }
+
+    @Override
+    public void use(Device device, double tickHours) {
+
     }
 }

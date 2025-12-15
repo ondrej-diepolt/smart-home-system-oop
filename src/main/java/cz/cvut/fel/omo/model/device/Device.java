@@ -7,6 +7,7 @@ import cz.cvut.fel.omo.model.house.Room;
 import cz.cvut.fel.omo.model.observer.Observable;
 import cz.cvut.fel.omo.model.observer.Observer;
 import lombok.Getter;
+import lombok.Setter;
 import lombok.extern.java.Log;
 
 import java.util.ArrayList;
@@ -17,7 +18,9 @@ import java.util.List;
 public abstract class Device implements Observable {
     private final int id;
     private final DeviceType type;
+    @Setter
     private String customName;
+    @Setter
     private Room room;
     private DeviceState state;
     private final List<Observer> observers;
@@ -26,12 +29,18 @@ public abstract class Device implements Observable {
     private int durability;
     private final int maxDurability;
 
+    private final double powerConsumption;
+
+    @Getter
+    private double energyConsumed = 0;
+
     public Device(int id, DeviceType type) {
         this.id = id;
         this.type = type;
         this.state = new OffState();
         this.maxDurability = getMaxDurabilityForType(type);
         this.durability = maxDurability;
+        this.powerConsumption = getPowerConsumptionForType(type);
         this.observers = new ArrayList<>();
     }
 
@@ -60,7 +69,7 @@ public abstract class Device implements Observable {
         }
     }
 
-    // State Hlavní Metody!
+    // State pattern
     public void turnOn() {
         DeviceState oldState = this.state;
         this.state = state.turnOn();
@@ -99,8 +108,6 @@ public abstract class Device implements Observable {
         }
     }
 
-    // State pomocné Metody!
-
     public String getStateName() {
         return state.getStateName();
     }
@@ -117,12 +124,11 @@ public abstract class Device implements Observable {
         return state.getStateName().equals("BROKEN");
     }
 
-    // Room managment
-
-    public void setRoom(Room room) {
-        this.room = room;
+    public void use(double tickHours) {
+        state.use(this,  tickHours);
     }
 
+    // Room managment
     public void moveToRoom(Room newRoom) {
         if (newRoom != null) {
             newRoom.addDevice(this);
@@ -132,47 +138,17 @@ public abstract class Device implements Observable {
     }
 
     // Name Managment
-
     public String getName() {
         return customName != null ? customName : (type.name() + id);
     }
 
-    public void setCustomName(String customName) {
-        this.customName = customName;
-    }
-
-    // TODO Spotřeba energie, životnost?
-    private static int getMaxDurabilityForType(DeviceType type) {
-        switch (type) {
-            case TV:
-            case LIGHTS:
-                return 1000;
-
-            case DISHWASHER:
-            case WASHER:
-            case AIR_CONDITIONER:
-                return 500;
-
-            case STOVE:
-            case THERMOSTAT:
-                return 700;
-
-            case WINDOW_SHADE:
-                return 1500;
-
-            default:
-                return 500;
-        }
+    // Consumption
+    public void addEnergyConsumed(double amount) {
+        energyConsumed += amount;
     }
 
     public void decreaseDurability() {
-        if (!isOn()) {
-            return;
-        }
-
-        if (isBroken()) {
-            return;
-        }
+        if (!isOn() || isBroken()) return;
 
         durability--;
 
@@ -181,5 +157,27 @@ public abstract class Device implements Observable {
             breakDevice();
             log.warning(String.format("%s has worn out and broke down!", getName()));
         }
+    }
+
+    private int getMaxDurabilityForType(DeviceType type) {
+        return switch (type) {
+            case TV, LIGHTS -> 1000;
+            case DISHWASHER, WASHER, AIR_CONDITIONER -> 500;
+            case STOVE, THERMOSTAT -> 700;
+            case WINDOW_SHADE -> 1500;
+        };
+    }
+
+    private double getPowerConsumptionForType(DeviceType type) {
+        return switch (type) {
+            case TV -> 0.1;
+            case LIGHTS -> 0.05;
+            case DISHWASHER -> 1.0;
+            case WASHER -> 0.5;
+            case AIR_CONDITIONER -> 2.5;
+            case STOVE -> 3.0;
+            case THERMOSTAT -> 0.01;
+            case WINDOW_SHADE -> 0.02;
+        };
     }
 }

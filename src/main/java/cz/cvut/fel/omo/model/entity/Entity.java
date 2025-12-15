@@ -1,8 +1,11 @@
 package cz.cvut.fel.omo.model.entity;
 
+import cz.cvut.fel.omo.model.event.EventSeverity;
+import cz.cvut.fel.omo.model.event.PersonEvent;
 import cz.cvut.fel.omo.model.house.Room;
 import cz.cvut.fel.omo.model.report.visitor.Visitable;
 import cz.cvut.fel.omo.model.report.visitor.Visitor;
+import cz.cvut.fel.omo.service.SmartHomeSystem;
 import lombok.Getter;
 import lombok.Setter;
 

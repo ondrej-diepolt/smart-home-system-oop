@@ -2,7 +2,12 @@ package cz.cvut.fel.omo.model.entity;
 
 import cz.cvut.fel.omo.model.device.Device;
 import cz.cvut.fel.omo.model.entity.state.PersonState;
+import cz.cvut.fel.omo.model.event.DeviceEvent;
+import cz.cvut.fel.omo.model.event.EventSeverity;
+import cz.cvut.fel.omo.model.event.PersonEvent;
+import cz.cvut.fel.omo.model.house.Room;
 import cz.cvut.fel.omo.model.sports_equipment.SportEquipment;
+import cz.cvut.fel.omo.service.SmartHomeSystem;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -21,14 +26,26 @@ public class Person extends Entity {
         this.state = state;
     }
 
-    // Device managment
+    public void moveToRoom(Room room) {
+        if (room == null) {
+            return;
+        }
+        SmartHomeSystem.getInstance().logEvent(
+                new PersonEvent(
+                        String.format("%s (%s) se přesunul do místnosti: %s.", name, getPersonStateName(), room.getName()),
+                        EventSeverity.INFO,
+                        name
+                )
+        );
+        this.setCurrentRoom(room);
+    }
+
     public void turnOnDevice(Device device) {
         if (device == null) {
             System.out.println(String.format("%s attempted to turn on null device", name));
             return;
         }
 
-        // Kontrola oprávnění
         if (!this.state.canControlDevice(device.getType())) {
             System.out.println(String.format("%s (%s) is not allowed to turn on %s",
                     name,
@@ -37,6 +54,13 @@ public class Person extends Entity {
             return;
         }
         device.turnOn();
+        SmartHomeSystem.getInstance().logEvent(
+            new DeviceEvent(
+                String.format("%s (%s) zapnul zařízení: %s.", name, getPersonStateName(), device.getName()),
+                EventSeverity.INFO,
+                device
+            )
+        );
         System.out.println(String.format("%s turned on %s", name, device.getName()));
     }
 
@@ -55,6 +79,13 @@ public class Person extends Entity {
         }
 
         device.turnOff();
+        SmartHomeSystem.getInstance().logEvent(
+            new DeviceEvent(
+                String.format("%s (%s) vypnul zařízení: %s.", name, getPersonStateName(), device.getName()),
+                EventSeverity.INFO,
+                device
+            )
+        );
         System.out.println(String.format("%s turned off %s", name, device.getName()));
     }
 
@@ -72,6 +103,13 @@ public class Person extends Entity {
         }
 
         device.repair();
+        SmartHomeSystem.getInstance().logEvent(
+            new DeviceEvent(
+                String.format("%s (%s) opravil zařízení: %s (Max Durability).", name, getPersonStateName(), device.getName()),
+                EventSeverity.HIGH,
+                device
+            )
+        );
         System.out.println(String.format("%s repaired %s", name, device.getName()));
     }
 

@@ -1,0 +1,60 @@
+==================================================
+ EVENT REPORT
+==================================================
+[2025-12-15 23:06:44] | INFO     | New simulation hour: 1,0
+[2025-12-15 23:06:44] | INFO     | Father (Adult) se přesunul do místnosti: Garden.
+[2025-12-15 23:06:44] | INFO     | Mother (Adult) se přesunul do místnosti: Bedroom 1.
+[2025-12-15 23:06:44] | INFO     | Mother (Adult) zapnul zařízení: TV12.
+[2025-12-15 23:06:44] | INFO     | Child1 (Child) zapnul zařízení: WINDOW_SHADE11.
+[2025-12-15 23:06:44] | MEDIUM   | Heavy rain (8,1). Window shades closed.
+[2025-12-15 23:06:44] | INFO     | New simulation hour: 2,0
+[2025-12-15 23:06:44] | INFO     | Father (Adult) se přesunul do místnosti: Kitchen.
+[2025-12-15 23:06:44] | INFO     | Father (Adult) zapnul zařízení: STOVE8.
+[2025-12-15 23:06:44] | INFO     | Mother (Adult) vypnul zařízení: TV12.
+[2025-12-15 23:06:44] | INFO     | Child1 (Child) zapnul zařízení: WINDOW_SHADE11.
+[2025-12-15 23:06:44] | MEDIUM   | AUTOMATION: High temperature detected (26,3 °C). Turning ON AIR_CONDITIONER6.
+[2025-12-15 23:06:44] | MEDIUM   | AUTOMATION: High temperature detected (26,3 °C). Turning ON AIR_CONDITIONER1.
+[2025-12-15 23:06:44] | MEDIUM   | AUTOMATION: High temperature detected (26,3 °C). Turning ON AIR_CONDITIONER19.
+[2025-12-15 23:06:44] | MEDIUM   | AUTOMATION: High temperature detected (26,3 °C). Turning ON AIR_CONDITIONER10.
+[2025-12-15 23:06:44] | MEDIUM   | AUTOMATION: High temperature detected (26,3 °C). Turning ON AIR_CONDITIONER14.
+[2025-12-15 23:06:44] | MEDIUM   | Warning: High wind (44,6 km/h). External protection engaged.
+[2025-12-15 23:06:44] | INFO     | New simulation hour: 3,0
+[2025-12-15 23:06:44] | INFO     | Mother (Adult) zapnul zařízení: LIGHTS9.
+[2025-12-15 23:06:44] | INFO     | Child1 (Child) zapnul zařízení: TV12.
+[2025-12-15 23:06:44] | INFO     | New simulation hour: 4,0
+[2025-12-15 23:06:44] | INFO     | Father (Adult) vypnul zařízení: STOVE8.
+[2025-12-15 23:06:44] | INFO     | Child1 (Child) zapnul zařízení: WINDOW_SHADE11.
+[2025-12-15 23:06:44] | INFO     | Child2 (Child) se přesunul do místnosti: Kitchen.
+[2025-12-15 23:06:44] | MEDIUM   | Heavy rain (10,0). Window shades closed.
+[2025-12-15 23:06:44] | INFO     | New simulation hour: 5,0
+[2025-12-15 23:06:44] | INFO     | Father (Adult) zapnul zařízení: DISHWASHER7.
+[2025-12-15 23:06:44] | INFO     | New simulation hour: 6,0
+[2025-12-15 23:06:44] | INFO     | Father (Adult) vypnul zařízení: DISHWASHER7.
+[2025-12-15 23:06:44] | INFO     | New simulation hour: 7,0
+[2025-12-15 23:06:44] | INFO     | Child2 (Child) zapnul zařízení: LIGHTS5.
+[2025-12-15 23:06:44] | INFO     | New simulation hour: 8,0
+[2025-12-15 23:06:44] | INFO     | Father (Adult) vypnul zařízení: LIGHTS5.
+[2025-12-15 23:06:44] | INFO     | Child1 (Child) se přesunul do místnosti: Bathroom.
+[2025-12-15 23:06:44] | INFO     | New simulation hour: 9,0
+[2025-12-15 23:06:44] | INFO     | Child1 (Child) zapnul zařízení: LIGHTS16.
+[2025-12-15 23:06:44] | INFO     | New simulation hour: 10,0
+[2025-12-15 23:06:44] | INFO     | Father (Adult) zapnul zařízení: STOVE8.
+[2025-12-15 23:06:44] | INFO     | New simulation hour: 11,0
+[2025-12-15 23:06:44] | INFO     | Father (Adult) se přesunul do místnosti: Bedroom 2.
+[2025-12-15 23:06:44] | INFO     | Father (Adult) zapnul zařízení: WINDOW_SHADE15.
+[2025-12-15 23:06:44] | MEDIUM   | AUTOMATION: Temperature normalized (20,3 °C). Turning OFF AIR_CONDITIONER6.
+[2025-12-15 23:06:44] | MEDIUM   | AUTOMATION: Temperature normalized (20,3 °C). Turning OFF AIR_CONDITIONER1.
+[2025-12-15 23:06:44] | MEDIUM   | AUTOMATION: Temperature normalized (20,3 °C). Turning OFF AIR_CONDITIONER19.
+[2025-12-15 23:06:44] | MEDIUM   | AUTOMATION: Temperature normalized (20,3 °C). Turning OFF AIR_CONDITIONER10.
+[2025-12-15 23:06:44] | MEDIUM   | AUTOMATION: Temperature normalized (20,3 °C). Turning OFF AIR_CONDITIONER14.
+[2025-12-15 23:06:44] | MEDIUM   | Warning: High wind (38,8 km/h). External protection engaged.
+[2025-12-15 23:06:44] | INFO     | New simulation hour: 12,0
+[2025-12-15 23:06:44] | INFO     | Father (Adult) zapnul zařízení: LIGHTS13.
+[2025-12-15 23:06:44] | INFO     | Child1 (Child) vypnul zařízení: LIGHTS16.
+[2025-12-15 23:06:44] | INFO     | Child2 (Child) zapnul zařízení: LIGHTS5.
+
+==================================================
+Celkový počet událostí: 51
+==================================================
+
+[Vygenerováno systémem SmartHome Report System]

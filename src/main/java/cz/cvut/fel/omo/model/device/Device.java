@@ -3,11 +3,14 @@ package cz.cvut.fel.omo.model.device;
 import cz.cvut.fel.omo.model.device.factory.DeviceType;
 import cz.cvut.fel.omo.model.device.state.DeviceState;
 import cz.cvut.fel.omo.model.device.state.OffState;
+import cz.cvut.fel.omo.model.event.DeviceEvent;
+import cz.cvut.fel.omo.model.event.EventSeverity;
 import cz.cvut.fel.omo.model.house.Room;
 import cz.cvut.fel.omo.model.observer.Observable;
 import cz.cvut.fel.omo.model.observer.Observer;
 import cz.cvut.fel.omo.model.report.visitor.Visitable;
 import cz.cvut.fel.omo.model.report.visitor.Visitor;
+import cz.cvut.fel.omo.service.SmartHomeSystem;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -92,6 +95,13 @@ public abstract class Device implements Observable, Visitable {
         DeviceState oldState = this.state;
         this.state = state.breakDevice();
         if (oldState != this.state) {
+            SmartHomeSystem.getInstance().logEvent(
+                new DeviceEvent(
+                    String.format("CRITICAL: Device %s failed (Durability: %d).", getName(), durability),
+                    EventSeverity.CRITICAL,
+                    this
+                )
+            );
             notifyObservers();
         }
     }

@@ -1,8 +1,10 @@
 package cz.cvut.fel.omo.model.sensor;
 
+import cz.cvut.fel.omo.model.house.Room;
 import cz.cvut.fel.omo.model.observer.Observable;
 import cz.cvut.fel.omo.model.observer.Observer;
 import lombok.Getter;
+import lombok.Setter;
 import lombok.extern.java.Log;
 
 import java.util.ArrayList;
@@ -13,6 +15,9 @@ public abstract class Sensor implements Observable {
     private final long id;
     @Getter
     private final String type;
+    @Getter
+    @Setter
+    private Room room;
     private final List<Observer> observers;
 
     private double currentValue;
@@ -53,6 +58,16 @@ public abstract class Sensor implements Observable {
     public void notifyObservers() {
         for (Observer observer : observers) {
             observer.update(this.type, this.currentValue);
+        }
+    }
+
+
+
+    public void moveToRoom(Room newRoom) {
+        if (newRoom != null) {
+            newRoom.addSensor(this);
+        } else if (this.room != null) {
+            this.room.removeSensor(this);
         }
     }
 }

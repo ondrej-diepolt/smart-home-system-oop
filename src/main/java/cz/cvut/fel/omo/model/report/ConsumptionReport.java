@@ -7,8 +7,4 @@ public class ConsumptionReport extends AbstractReport {
         super(content);
     }
 
-    @Override
-    public void accept(ReportVisitor visitor) {
-        visitor.visit(this);
-    }
 }

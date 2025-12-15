@@ -14,7 +14,7 @@ public class LowEventHandler extends EventHandler {
 
     @Override
     protected void process(Event event) {
-        log.warning("LOW PRIORITY: " + event.getMessage());
+        System.out.println("LOW PRIORITY: " + event.getMessage());
         // TODO: ACTION
     }
 }

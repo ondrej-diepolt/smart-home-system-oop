@@ -1,73 +1,45 @@
 package cz.cvut.fel.omo.service;
 
 import cz.cvut.fel.omo.model.device.Device;
-import cz.cvut.fel.omo.model.device.factory.DeviceFactory;
 import cz.cvut.fel.omo.model.device.factory.DeviceType;
+import cz.cvut.fel.omo.model.entity.Entity;
+import cz.cvut.fel.omo.model.entity.Person;
+import cz.cvut.fel.omo.model.event.DeviceEvent;
 import cz.cvut.fel.omo.model.event.Event;
+import cz.cvut.fel.omo.model.event.EventSeverity;
+import cz.cvut.fel.omo.model.event.TimeEvent;
 import cz.cvut.fel.omo.model.event.handler.*;
 import cz.cvut.fel.omo.model.house.House;
 import cz.cvut.fel.omo.model.house.Room;
 import cz.cvut.fel.omo.model.observer.Observer;
+import cz.cvut.fel.omo.model.report.visitor.TextFileReportVisitor;
 import cz.cvut.fel.omo.model.sensor.Sensor;
 import cz.cvut.fel.omo.model.sports_equipment.pool.SportEquipmentPool;
 import lombok.Getter;
-import lombok.extern.java.Log;
+import lombok.Setter;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Random;
 
-@Log
+@Getter
+@Setter
 public final class SmartHomeSystem implements Observer {
 
     private static SmartHomeSystem instance;
     private List<Event> events;
     private SportEquipmentPool sportEquipmentPool;
     private EventHandler eventChain;
-
-    @Getter
     private House house;
-    @Getter
+    private TextFileReportVisitor textFileReportVisitor;
     private int currentTick = 0;
+    private Random random = new Random();
 
     private SmartHomeSystem() {
-        this.events = new ArrayList<Event>();
+        this.events = new ArrayList<>();
         this.sportEquipmentPool = new SportEquipmentPool();
+        this.textFileReportVisitor = new TextFileReportVisitor();
         initializeEventChain();
-    }
-
-    /**
-     * Observer metoda - reaguje na změny v Observable objektech
-     * @param source typ zdroje ("TemperatureSensor", "TV", atd.)
-     * @param value nová hodnota (pro senzory) nebo stav (pro zařízení)
-     */
-    @Override
-    public void update(String source, double value) {
-        // Pro SENZORY: value = naměřená hodnota
-        if (source.contains("Sensor")) {
-            handleSensorUpdate(source, value);
-        }
-        // TODO Pro DEVICE:
-        else {
-            handleDeviceUpdate(source, value);
-        }
-    }
-
-    private void handleSensorUpdate(String sensorType, double value) {
-        log.info(String.format("Sensor update: %s = %.1f", sensorType, value));
-        // TODO Senzor logika
-    }
-
-    private void handleDeviceUpdate(String deviceInfo, double state) {
-        log.info(String.format("Device update: %s", deviceInfo));
-        // TODO: Parsovat deviceInfo a vytvořit DeviceEvent
-    }
-
-    // Vytváření objektu přes Device factory + rovnou přidání observeru
-    // TODO Dává to takhle smysl? :D
-    public Device createAndRegisterDevice(DeviceType type, Room room) {
-        Device device = DeviceFactory.createDevice(type, room);
-        device.registerObserver(this);
-        return device;
     }
 
     public static SmartHomeSystem getInstance() {
@@ -77,31 +49,96 @@ public final class SmartHomeSystem implements Observer {
         return instance;
     }
 
-    public void setHouse(House house) {
-        this.house = house;
-        log.info("House set for simulation: " + house.getAddress());
-        registerAllSensors();
+    @Override
+    public void update(String source, double value) {
+        if (source.contains("Sensor")) {
+            handleSensorUpdate(source, value);
+        }
+    }
+
+    private void handleSensorUpdate(String sensorType, double value) {
+        System.out.println(String.format("Sensor update: %s = %.1f", sensorType, value));
+
+        if (sensorType.equals("TemperatureSensor")) {
+            reactToTemperature(value);
+        } else if (sensorType.equals("RainSensor")) {
+            reactToRain(value);
+        } else if (sensorType.equals("WindSensor")) {
+            reactToWind(value);
+        }
+    }
+
+    private void reactToWind(double windSpeed) {
+        if (windSpeed > 30.0) {
+            System.out.println(String.format("AUTOMATION: Strong wind detected (%.1f km/h). Checking window shades.", windSpeed));
+
+            for (Device device : house.getAllDevices()) {
+                if (device.getType() == DeviceType.WINDOW_SHADE) {
+                    if (device.isOn()) {
+                        device.turnOff();
+                        System.out.println(String.format("AUTOMATION: Closing %s due to strong wind.", device.getName()));
+                        logEvent(new DeviceEvent(String.format("Warning: High wind (%.1f km/h). External protection engaged.", windSpeed), EventSeverity.MEDIUM, device));
+                    }
+                }
+            }
+        }
+    }
+
+    private void reactToTemperature(double temperature) {
+        for (Device device : house.getAllDevices()) {
+            if (device.getType() == DeviceType.AIR_CONDITIONER) {
+                if (temperature > 25.0 && device.isOff()) {
+                    device.turnOn();
+                    String message = String.format("AUTOMATION: High temperature detected (%.1f °C). Turning ON %s.", temperature, device.getName());
+                    System.out.println(message);
+
+                    logEvent(new DeviceEvent(message, EventSeverity.MEDIUM, device));
+                } else if (temperature < 22.0 && device.isOn()) {
+                    device.turnOff();
+                    String message = String.format("AUTOMATION: Temperature normalized (%.1f °C). Turning OFF %s.", temperature, device.getName());
+                    System.out.println(message);
+
+                    logEvent(new DeviceEvent(message, EventSeverity.MEDIUM, device));
+                }
+            }
+        }
+    }
+
+    private void reactToRain(double rainfall) {
+        if (rainfall > 5.0) {
+            System.out.println("AUTOMATION: Heavy rain detected (%.1f). Closing window shades.".formatted(rainfall));
+
+            for (Device device : house.getAllDevices()) {
+                if (device.getType() == DeviceType.WINDOW_SHADE) {
+                    if (device.isOn()) {
+                        device.turnOff();
+                        System.out.println(String.format("AUTOMATION: Closing %s due to rain.", rainfall, device.getName()));
+                        logEvent(new DeviceEvent(String.format("Heavy rain (%.1f). Window shades closed.", rainfall), EventSeverity.MEDIUM, device));
+                    }
+                }
+            }
+        }
     }
 
     public void registerSensor(Sensor sensor) {
         if (sensor == null) {
-            log.warning("Cannot register null sensor");
+            System.out.println("Cannot register null sensor");
             return;
         }
         sensor.registerObserver(this);
-        log.info(String.format("Sensor %s registered", sensor.getType()));
+        System.out.println(String.format("Sensor %s registered", sensor.getType()));
     }
 
     private void registerAllSensors() {
         if (house == null) {
-            log.warning("Cannot register sensors - house not set");
+            System.out.println("Cannot register sensors - house not set");
             return;
         }
 
         for (Sensor sensor : house.getAllSensors()) {
             registerSensor(sensor);
         }
-        log.info("All sensors registered");
+        System.out.println("All sensors registered");
     }
 
     private void initializeEventChain() {
@@ -124,11 +161,104 @@ public final class SmartHomeSystem implements Observer {
         eventChain.handle(event);
     }
 
-    public List<Event> getEvents() {
-        return new ArrayList<>(events);
+    public void generateReports() {
+        textFileReportVisitor.visit(house);
+        System.out.println("REPORTS GENERATED");
     }
 
-    public void simulate() {
+    public void startSimulation(int totalTicks, double tickHours) {
+        if (house == null) {
+            System.out.println("Cannot start simulation - house not set.");
+            return;
+        }
 
+        registerAllSensors();
+
+        for (currentTick = 1; currentTick <= totalTicks; currentTick++) {
+            System.out.println("\n==================================================");
+            System.out.printf("SIMULATION TICK: %d (Simulated Hour: %.1f)\n", currentTick, currentTick * tickHours);
+            System.out.println("==================================================");
+
+            logEvent(new TimeEvent(String.format("New simulation hour: %.1f", currentTick * tickHours), EventSeverity.INFO));
+
+            nextTick(tickHours);
+
+            if (random.nextDouble() < 0.05) {
+                simulateRandomBreakdown();
+            }
+        }
+    }
+
+    private void nextTick(double tickHours) {
+        actEntities(tickHours);
+        useAndDegradeDevices(tickHours);
+        measureSensors();
+    }
+
+    // ========== 2. FÁZE I: AKCE ENTIT ==========
+    private void actEntities(double tickHours) {
+        if (house.getEntities() == null) return;
+
+        for (Entity entity : house.getEntities()) {
+            if (entity instanceof Person person) {
+                // 1. Náhodný pohyb
+                if (random.nextDouble() < 0.2) { // 20% šance na pohyb
+                    List<Room> allRooms = house.getAllRooms(); // Předpokládá metodu getAllRooms v House
+                    if (allRooms != null && !allRooms.isEmpty()) {
+                        Room newRoom = allRooms.get(random.nextInt(allRooms.size()));
+                        person.moveToRoom(newRoom);
+                        System.out.println(String.format("%s moved to %s.", person.getName(), newRoom.getName()));
+                    }
+                }
+
+                // 2. Náhodné použití/oprava zařízení v místnosti
+                if (person.getCurrentRoom() != null && !person.getCurrentRoom().getDevices().isEmpty()) {
+                    Device randomDevice = person.getCurrentRoom().getDevices().get(
+                            random.nextInt(person.getCurrentRoom().getDevices().size()));
+
+                    if (randomDevice.isBroken() && person.getState().canRepairDevices()) {
+                        person.repairDevice(randomDevice);
+                    } else if (random.nextDouble() < 0.5) {
+                        if (randomDevice.isOn()) person.turnOffDevice(randomDevice);
+                        else person.turnOnDevice(randomDevice);
+                    }
+                }
+            }
+            // TODO: Logika pro Pet (pohyb, interakce)
+        }
+    }
+
+    // ========== 3. FÁZE II: POUŽITÍ A OPOTŘEBENÍ ZAŘÍZENÍ ==========
+    private void useAndDegradeDevices(double tickHours) {
+        if (house.getAllDevices() == null) return;
+
+        for (Device device : house.getAllDevices()) {
+            device.use(tickHours);
+
+            if (device.isBroken()) {
+                logEvent(new DeviceEvent(String.format("%s is broken and needs repair (Durability: %d).", device.getName(), device.getDurability()), EventSeverity.HIGH, device));
+            }
+        }
+    }
+
+    // ========== 4. FÁZE III: MĚŘENÍ SENZORŮ ==========
+    private void measureSensors() {
+        if (house.getAllSensors() == null) return;
+        for (Sensor sensor : house.getAllSensors()) {
+            sensor.measureData();
+        }
+    }
+
+    // ========== 5. NÁHODNÁ UDÁLOST (Ilustrace) ==========
+    private void simulateRandomBreakdown() {
+        List<Device> devices = house.getAllDevices();
+        if (devices == null || devices.isEmpty()) return;
+
+        Device randomDevice = devices.get(random.nextInt(devices.size()));
+
+        if (!randomDevice.isBroken() && randomDevice.isOn()) {
+            randomDevice.breakDevice();
+            logEvent(new DeviceEvent(String.format("CRITICAL: %s failed unexpectedly!", randomDevice.getName()), EventSeverity.CRITICAL, randomDevice));
+        }
     }
 }

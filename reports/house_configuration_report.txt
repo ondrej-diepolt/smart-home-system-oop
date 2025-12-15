@@ -1,0 +1,46 @@
+==================================================
+ HOUSE CONFIGURATION REPORT
+==================================================
+🏠 DŮM: ulice Prazska 15, Praha
+-> PATRO (Floor): 0
+--> MÍSTNOST (Room): Garden
+  - Sportovní Vybavení: Bike | ID: 0
+  - Sportovní Vybavení: Ball | ID: 0
+  - Sportovní Vybavení: Skis | ID: 0
+  - Entita (Osoba/Zvíře): Dog | Jméno: Dog
+  - Zařízení (Device): [LIGHTS] LIGHTS20 | ID: 20 | Spotřeba: 0.05W
+--> MÍSTNOST (Room): Kitchen
+  - Entita (Osoba/Zvíře): Father | Jméno: Father
+  - Entita (Osoba/Zvíře): Cat | Jméno: Cat
+  - Zařízení (Device): [LIGHTS] LIGHTS5 | ID: 5 | Spotřeba: 0.05W
+  - Zařízení (Device): [AIR_CONDITIONER] AIR_CONDITIONER6 | ID: 6 | Spotřeba: 2.5W
+  - Zařízení (Device): [DISHWASHER] DISHWASHER7 | ID: 7 | Spotřeba: 1.0W
+  - Zařízení (Device): [STOVE] STOVE8 | ID: 8 | Spotřeba: 3.0W
+--> MÍSTNOST (Room): Living Room
+  - Entita (Osoba/Zvíře): Mother | Jméno: Mother
+  - Zařízení (Device): [TV] TV0 | ID: 0 | Spotřeba: 0.1W
+  - Zařízení (Device): [AIR_CONDITIONER] AIR_CONDITIONER1 | ID: 1 | Spotřeba: 2.5W
+  - Zařízení (Device): [LIGHTS] LIGHTS2 | ID: 2 | Spotřeba: 0.05W
+  - Zařízení (Device): [THERMOSTAT] THERMOSTAT3 | ID: 3 | Spotřeba: 0.01W
+  - Zařízení (Device): [WINDOW_SHADE] WINDOW_SHADE4 | ID: 4 | Spotřeba: 0.02W
+-> PATRO (Floor): 1
+--> MÍSTNOST (Room): Bathroom
+  - Zařízení (Device): [LIGHTS] LIGHTS16 | ID: 16 | Spotřeba: 0.05W
+  - Zařízení (Device): [WASHER] WASHER17 | ID: 17 | Spotřeba: 0.5W
+  - Zařízení (Device): [WINDOW_SHADE] WINDOW_SHADE18 | ID: 18 | Spotřeba: 0.02W
+  - Zařízení (Device): [AIR_CONDITIONER] AIR_CONDITIONER19 | ID: 19 | Spotřeba: 2.5W
+--> MÍSTNOST (Room): Bedroom 1
+  - Entita (Osoba/Zvíře): Child1 | Jméno: Child1
+  - Zařízení (Device): [LIGHTS] LIGHTS9 | ID: 9 | Spotřeba: 0.05W
+  - Zařízení (Device): [AIR_CONDITIONER] AIR_CONDITIONER10 | ID: 10 | Spotřeba: 2.5W
+  - Zařízení (Device): [WINDOW_SHADE] WINDOW_SHADE11 | ID: 11 | Spotřeba: 0.02W
+  - Zařízení (Device): [TV] TV12 | ID: 12 | Spotřeba: 0.1W
+--> MÍSTNOST (Room): Bedroom 2
+  - Entita (Osoba/Zvíře): Child2 | Jméno: Child2
+  - Zařízení (Device): [LIGHTS] LIGHTS13 | ID: 13 | Spotřeba: 0.05W
+  - Zařízení (Device): [AIR_CONDITIONER] AIR_CONDITIONER14 | ID: 14 | Spotřeba: 2.5W
+  - Zařízení (Device): [WINDOW_SHADE] WINDOW_SHADE15 | ID: 15 | Spotřeba: 0.02W
+
+==================================================
+
+[Vygenerováno systémem SmartHome Report System]

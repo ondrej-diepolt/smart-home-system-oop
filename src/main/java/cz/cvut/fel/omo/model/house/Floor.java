@@ -1,15 +1,19 @@
 package cz.cvut.fel.omo.model.house;
 
+import cz.cvut.fel.omo.model.report.visitor.Visitable;
+import cz.cvut.fel.omo.model.report.visitor.Visitor;
 import cz.cvut.fel.omo.model.sensor.Sensor;
 import cz.cvut.fel.omo.model.device.Device;
 import lombok.Getter;
+import lombok.Setter;
 
 import java.util.ArrayList;
 import java.util.List;
 
-public class Floor {
+@Getter
+@Setter
+public class Floor implements Visitable {
     private final int number;
-    @Getter
     private final List<Room> rooms;
 
     public Floor(int number) {
@@ -39,5 +43,13 @@ public class Floor {
             allSensors.addAll(room.getSensors());
         }
         return allSensors;
+    }
+
+    @Override
+    public void accept(Visitor visitor) {
+        visitor.visit(this);
+        for (Room room : rooms) {
+            room.accept(visitor);
+        }
     }
 }

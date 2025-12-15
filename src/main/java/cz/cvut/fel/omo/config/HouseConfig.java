@@ -29,32 +29,32 @@ public class HouseConfig {
         Room garden = new Room("Garden");
 
         // Device and Sensor
-        livingRoom.getDevices().add(DeviceFactory.createDevice(DeviceType.TV));
-        livingRoom.getDevices().add(DeviceFactory.createDevice(DeviceType.AIR_CONDITIONER));
-        livingRoom.getDevices().add(DeviceFactory.createDevice(DeviceType.LIGHTS));
-        livingRoom.getDevices().add(DeviceFactory.createDevice(DeviceType.THERMOSTAT));
-        livingRoom.getDevices().add(DeviceFactory.createDevice(DeviceType.WINDOW_SHADE));
+        livingRoom.getDevices().add(DeviceFactory.createDevice(DeviceType.TV).setRoom(livingRoom));
+        livingRoom.getDevices().add(DeviceFactory.createDevice(DeviceType.AIR_CONDITIONER).setRoom(livingRoom));
+        livingRoom.getDevices().add(DeviceFactory.createDevice(DeviceType.LIGHTS).setRoom(livingRoom));
+        livingRoom.getDevices().add(DeviceFactory.createDevice(DeviceType.THERMOSTAT).setRoom(livingRoom));
+        livingRoom.getDevices().add(DeviceFactory.createDevice(DeviceType.WINDOW_SHADE).setRoom(livingRoom));
 
-        kitchen.getDevices().add(DeviceFactory.createDevice(DeviceType.LIGHTS));
-        kitchen.getDevices().add(DeviceFactory.createDevice(DeviceType.AIR_CONDITIONER));
-        kitchen.getDevices().add(DeviceFactory.createDevice(DeviceType.DISHWASHER));
-        kitchen.getDevices().add(DeviceFactory.createDevice(DeviceType.STOVE));
+        kitchen.getDevices().add(DeviceFactory.createDevice(DeviceType.LIGHTS).setRoom(kitchen));
+        kitchen.getDevices().add(DeviceFactory.createDevice(DeviceType.AIR_CONDITIONER).setRoom(kitchen));
+        kitchen.getDevices().add(DeviceFactory.createDevice(DeviceType.DISHWASHER).setRoom(kitchen));
+        kitchen.getDevices().add(DeviceFactory.createDevice(DeviceType.STOVE).setRoom(kitchen));
 
-        bedroom1.getDevices().add(DeviceFactory.createDevice(DeviceType.LIGHTS));
-        bedroom1.getDevices().add(DeviceFactory.createDevice(DeviceType.AIR_CONDITIONER));
-        bedroom1.getDevices().add(DeviceFactory.createDevice(DeviceType.WINDOW_SHADE));
-        bedroom1.getDevices().add(DeviceFactory.createDevice(DeviceType.TV));
+        bedroom1.getDevices().add(DeviceFactory.createDevice(DeviceType.LIGHTS).setRoom(bedroom1));
+        bedroom1.getDevices().add(DeviceFactory.createDevice(DeviceType.AIR_CONDITIONER).setRoom(bedroom1));
+        bedroom1.getDevices().add(DeviceFactory.createDevice(DeviceType.WINDOW_SHADE).setRoom(bedroom1));
+        bedroom1.getDevices().add(DeviceFactory.createDevice(DeviceType.TV).setRoom(bedroom1));
 
-        bedroom2.getDevices().add(DeviceFactory.createDevice(DeviceType.LIGHTS));
-        bedroom2.getDevices().add(DeviceFactory.createDevice(DeviceType.AIR_CONDITIONER));
-        bedroom2.getDevices().add(DeviceFactory.createDevice(DeviceType.WINDOW_SHADE));
+        bedroom2.getDevices().add(DeviceFactory.createDevice(DeviceType.LIGHTS).setRoom(bedroom2));
+        bedroom2.getDevices().add(DeviceFactory.createDevice(DeviceType.AIR_CONDITIONER).setRoom(bedroom2));
+        bedroom2.getDevices().add(DeviceFactory.createDevice(DeviceType.WINDOW_SHADE).setRoom(bedroom2));
 
-        bathroom.getDevices().add(DeviceFactory.createDevice(DeviceType.LIGHTS));
-        bathroom.getDevices().add(DeviceFactory.createDevice(DeviceType.WASHER));
-        bathroom.getDevices().add(DeviceFactory.createDevice(DeviceType.WINDOW_SHADE));
-        bathroom.getDevices().add(DeviceFactory.createDevice(DeviceType.AIR_CONDITIONER));
+        bathroom.getDevices().add(DeviceFactory.createDevice(DeviceType.LIGHTS).setRoom(bathroom));
+        bathroom.getDevices().add(DeviceFactory.createDevice(DeviceType.WASHER).setRoom(bedroom1));
+        bathroom.getDevices().add(DeviceFactory.createDevice(DeviceType.WINDOW_SHADE).setRoom(bedroom1));
+        bathroom.getDevices().add(DeviceFactory.createDevice(DeviceType.AIR_CONDITIONER).setRoom(bedroom1));
 
-        garden.getDevices().add(DeviceFactory.createDevice(DeviceType.LIGHTS));
+        garden.getDevices().add(DeviceFactory.createDevice(DeviceType.LIGHTS).setRoom(garden));
         garden.getSensors().add(SensorFactory.createSensor(SensorType.RAIN));
         garden.getSensors().add(SensorFactory.createSensor(SensorType.TEMPERATURE));
         garden.getSensors().add(SensorFactory.createSensor(SensorType.WIND));

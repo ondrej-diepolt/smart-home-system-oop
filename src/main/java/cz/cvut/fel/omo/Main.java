@@ -13,8 +13,8 @@ public class Main {
         SmartHomeSystem smartHomeSystem = SmartHomeSystem.getInstance();
         smartHomeSystem.setHouse(house);
 
-        int totalSimulationDays = 1;
-        int ticksPerDay = 12;
+        int totalSimulationDays = 2;
+        int ticksPerDay = 24;
         double hoursPerTick = 1.0;
 
         System.out.printf("Simulation for %d days, %d ticks per day.%n", totalSimulationDays, ticksPerDay);

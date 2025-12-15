@@ -106,7 +106,7 @@ public class Person extends Entity {
         SmartHomeSystem.getInstance().logEvent(
             new DeviceEvent(
                 String.format("%s (%s) opravil zařízení: %s (Max Durability).", name, getPersonStateName(), device.getName()),
-                EventSeverity.HIGH,
+                EventSeverity.INFO,
                 device
             )
         );

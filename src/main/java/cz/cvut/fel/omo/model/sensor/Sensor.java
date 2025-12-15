@@ -61,8 +61,6 @@ public abstract class Sensor implements Observable {
         }
     }
 
-
-
     public void moveToRoom(Room newRoom) {
         if (newRoom != null) {
             newRoom.addSensor(this);

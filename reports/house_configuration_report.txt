@@ -1,0 +1,46 @@
+==================================================
+ HOUSE CONFIGURATION REPORT
+==================================================
+🏠 HOUSE address: ulice Prazska 15, Praha
+-> Floor number: 0
+-> Room: Garden)
+   - Sportovní Vybavení: Skis | ID: 0
+   - Entity: Dog | Name: Dog
+- Device: [LIGHTS] LIGHTS20 | ID: 20 | Power: 0.05W
+-> Room: Kitchen)
+   - Entity: Father | Name: Father
+   - Entity: Cat | Name: Cat
+- Device: [LIGHTS] LIGHTS5 | ID: 5 | Power: 0.05W
+- Device: [AIR_CONDITIONER] AIR_CONDITIONER6 | ID: 6 | Power: 2.5W
+- Device: [DISHWASHER] DISHWASHER7 | ID: 7 | Power: 1.0W
+- Device: [STOVE] STOVE8 | ID: 8 | Power: 3.0W
+-> Room: Living Room)
+   - Sportovní Vybavení: Bike | ID: 0
+   - Sportovní Vybavení: Ball | ID: 0
+   - Entity: Mother | Name: Mother
+- Device: [TV] TV0 | ID: 0 | Power: 0.1W
+- Device: [AIR_CONDITIONER] AIR_CONDITIONER1 | ID: 1 | Power: 2.5W
+- Device: [LIGHTS] LIGHTS2 | ID: 2 | Power: 0.05W
+- Device: [THERMOSTAT] THERMOSTAT3 | ID: 3 | Power: 0.01W
+- Device: [WINDOW_SHADE] WINDOW_SHADE4 | ID: 4 | Power: 0.02W
+-> Floor number: 1
+-> Room: Bathroom)
+- Device: [LIGHTS] LIGHTS16 | ID: 16 | Power: 0.05W
+- Device: [WASHER] WASHER17 | ID: 17 | Power: 0.5W
+- Device: [WINDOW_SHADE] WINDOW_SHADE18 | ID: 18 | Power: 0.02W
+- Device: [AIR_CONDITIONER] AIR_CONDITIONER19 | ID: 19 | Power: 2.5W
+-> Room: Bedroom 1)
+   - Entity: Child1 | Name: Child1
+- Device: [LIGHTS] LIGHTS9 | ID: 9 | Power: 0.05W
+- Device: [AIR_CONDITIONER] AIR_CONDITIONER10 | ID: 10 | Power: 2.5W
+- Device: [WINDOW_SHADE] WINDOW_SHADE11 | ID: 11 | Power: 0.02W
+- Device: [TV] TV12 | ID: 12 | Power: 0.1W
+-> Room: Bedroom 2)
+   - Entity: Child2 | Name: Child2
+- Device: [LIGHTS] LIGHTS13 | ID: 13 | Power: 0.05W
+- Device: [AIR_CONDITIONER] AIR_CONDITIONER14 | ID: 14 | Power: 2.5W
+- Device: [WINDOW_SHADE] WINDOW_SHADE15 | ID: 15 | Power: 0.02W
+
+==================================================
+
+[Vygenerováno systémem SmartHome Report System]

@@ -6,6 +6,8 @@ import cz.cvut.fel.omo.model.device.state.OffState;
 import cz.cvut.fel.omo.model.house.Room;
 import cz.cvut.fel.omo.model.observer.Observable;
 import cz.cvut.fel.omo.model.observer.Observer;
+import cz.cvut.fel.omo.model.report.visitor.Visitable;
+import cz.cvut.fel.omo.model.report.visitor.Visitor;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.extern.java.Log;
@@ -15,7 +17,7 @@ import java.util.List;
 
 @Log
 @Getter
-public abstract class Device implements Observable {
+public abstract class Device implements Observable, Visitable {
     private final int id;
     private final DeviceType type;
     @Setter
@@ -179,5 +181,10 @@ public abstract class Device implements Observable {
             case THERMOSTAT -> 0.01;
             case WINDOW_SHADE -> 0.02;
         };
+    }
+
+    @Override
+    public void accept(Visitor visitor) {
+        visitor.visit(this);
     }
 }

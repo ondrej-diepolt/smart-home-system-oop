@@ -1,5 +1,6 @@
 package cz.cvut.fel.omo.model.report.visitor;
 
+import cz.cvut.fel.omo.model.house.House;
 import cz.cvut.fel.omo.model.report.ActivityAndUsageReport;
 import cz.cvut.fel.omo.model.report.ConsumptionReport;
 import cz.cvut.fel.omo.model.report.EventReport;
@@ -11,13 +12,19 @@ import java.io.PrintWriter;
 import java.nio.charset.StandardCharsets;
 
 public class TextFileReportVisitor implements ReportVisitor {
-    private final String outputDirectory;
 
-    public TextFileReportVisitor(String outputDirectory) {
-        this.outputDirectory = outputDirectory;
+    public TextFileReportVisitor() {
     }
 
     private void writeToFile(String filename, String content, String title) {
+        String outputDirectory = "reports";
+        File dir = new File(outputDirectory);
+
+        if (!dir.exists()) {
+            boolean created = dir.mkdir();
+            System.out.println("ℹ️ Vytvořen adresář pro reporty: " + outputDirectory + ", byl vytvoren: " + created);
+        }
+
         String fullPath = outputDirectory + File.separator + filename;
 
         try (PrintWriter writer = new PrintWriter(fullPath, StandardCharsets.UTF_8)) {
@@ -34,22 +41,24 @@ public class TextFileReportVisitor implements ReportVisitor {
     }
 
     @Override
-    public void visit(HouseConfigurationReport report) {
-        writeToFile("house_configuration_report.txt", report.getContent(), "HOUSE CONFIGURATION REPORT");
+    public void visit(House house) {
+        HouseConfigurationReport configVisitor = new HouseConfigurationReport();
+        house.accept(configVisitor);
+        writeToFile("house_configuration_report.txt", configVisitor.getStringBuilderResult(), "HOUSE CONFIGURATION REPORT");
     }
 
-    @Override
-    public void visit(EventReport report) {
-        writeToFile("event_report.txt", report.getContent(), "EVENT REPORT");
-    }
-
-    @Override
-    public void visit(ActivityAndUsageReport report) {
-        writeToFile("activity_and_usage_report.txt", report.getContent(), "ACTIVITY AND USAGE REPORT");
-    }
-
-    @Override
-    public void visit(ConsumptionReport report) {
-        writeToFile("consumption_report.txt", report.getContent(), "CONSUMPTION REPORT");
-    }
+//    @Override
+//    public void visit(EventReport report, House house) {
+//        writeToFile("event_report.txt", report.getContent(), "EVENT REPORT");
+//    }
+//
+//    @Override
+//    public void visit(ActivityAndUsageReport report, House house) {
+//        writeToFile("activity_and_usage_report.txt", report.getContent(), "ACTIVITY AND USAGE REPORT");
+//    }
+//
+//    @Override
+//    public void visit(ConsumptionReport report, House house) {
+//        writeToFile("consumption_report.txt", report.getContent(), "CONSUMPTION REPORT");
+//    }
 }

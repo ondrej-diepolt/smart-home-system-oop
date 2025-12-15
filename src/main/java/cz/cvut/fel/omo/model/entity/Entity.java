@@ -1,10 +1,12 @@
 package cz.cvut.fel.omo.model.entity;
 
 import cz.cvut.fel.omo.model.house.Room;
+import cz.cvut.fel.omo.model.report.visitor.Visitable;
+import cz.cvut.fel.omo.model.report.visitor.Visitor;
 import lombok.Getter;
 import lombok.Setter;
 
-public abstract class Entity {
+public abstract class Entity implements Visitable {
     @Getter
     protected String name;
     @Getter
@@ -13,5 +15,10 @@ public abstract class Entity {
 
     public Entity(String name) {
         this.name = name;
+    }
+
+    @Override
+    public void accept(Visitor visitor) {
+        visitor.visit(this);
     }
 }

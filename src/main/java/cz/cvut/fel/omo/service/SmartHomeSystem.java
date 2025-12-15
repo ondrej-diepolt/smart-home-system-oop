@@ -18,6 +18,7 @@ import java.util.List;
 
 @Log
 public final class SmartHomeSystem implements Observer {
+
     private static SmartHomeSystem instance;
     private List<Event> events;
     private SportEquipmentPool sportEquipmentPool;
@@ -125,5 +126,9 @@ public final class SmartHomeSystem implements Observer {
 
     public List<Event> getEvents() {
         return new ArrayList<>(events);
+    }
+
+    public void simulate() {
+
     }
 }

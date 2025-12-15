@@ -10,6 +10,7 @@ import cz.cvut.fel.omo.model.sports_equipment.SportEquipment;
 
 public class HouseConfigurationReport implements Visitor {
     private final StringBuilder builder = new StringBuilder();
+    private int depth = 0;
 
     public HouseConfigurationReport() {
     }
@@ -19,37 +20,52 @@ public class HouseConfigurationReport implements Visitor {
         return builder.toString();
     }
 
+    private void appendIndent() {
+        builder.append("  ".repeat(depth));
+    }
+
     @Override
     public void visit(House house) {
-        builder.append("🏠 HOUSE address: ").append(house.getAddress()).append("\n");
+        appendIndent();
+        builder.append("🏠 DŮM: ").append(house.getAddress()).append("\n");
+        depth++;
     }
 
     @Override
     public void visit(Floor floor) {
-        builder.append("-> Floor number: ").append(floor.getNumber()).append("\n");
+        depth--;
+        appendIndent();
+        builder.append("-> PATRO (Floor): ").append(floor.getNumber()).append("\n");
+        depth++;
     }
 
     @Override
     public void visit(Room room) {
-        builder.append("-> Room: ").append(room.getName()).append(")\n");
+        depth--;
+        appendIndent();
+        builder.append("--> MÍSTNOST (Room): ").append(room.getName()).append("\n");
+        depth++;
     }
 
     @Override
     public void visit(Device device) {
-        builder.append("- Device: [").append(device.getType()).append("] ").append(device.getName())
+        appendIndent();
+        builder.append("- Zařízení (Device): [").append(device.getType()).append("] ").append(device.getName())
                 .append(" | ID: ").append(device.getId())
-                .append(" | Power: ").append(device.getPowerConsumption()).append("W\n");
+                .append(" | Spotřeba: ").append(device.getPowerConsumption()).append("W\n");
     }
 
     @Override
     public void visit(Entity entity) {
-        builder.append("   - Entity: ").append(entity.getName())
-                .append(" | Name: ").append(entity.getName()).append("\n");
+        appendIndent();
+        builder.append("- Entita (Osoba/Zvíře): ").append(entity.getName())
+                .append(" | Jméno: ").append(entity.getName()).append("\n");
     }
 
     @Override
     public void visit(SportEquipment sportEquipment) {
-        builder.append("   - Sportovní Vybavení: ").append(sportEquipment.getName())
+        appendIndent();
+        builder.append("- Sportovní Vybavení: ").append(sportEquipment.getName())
                 .append(" | ID: ").append(sportEquipment.getId()).append("\n");
     }
 }

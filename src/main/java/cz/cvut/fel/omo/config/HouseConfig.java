@@ -69,8 +69,8 @@ public class HouseConfig {
         SportEquipment ball1 = ballFactory.create();
         SportEquipment skis1 = skisFactory.create();
 
-        livingRoom.addSportEquipment(bike1);
-        livingRoom.addSportEquipment(ball1);
+        garden.addSportEquipment(bike1);
+        garden.addSportEquipment(ball1);
         garden.addSportEquipment(skis1);
 
         sportPool.addEquipment(bike1);

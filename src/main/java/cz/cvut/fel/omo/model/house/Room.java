@@ -8,12 +8,10 @@ import cz.cvut.fel.omo.model.device.Device;
 import cz.cvut.fel.omo.model.sports_equipment.SportEquipment;
 import lombok.Getter;
 import lombok.Setter;
-import lombok.extern.java.Log;
 
 import java.util.ArrayList;
 import java.util.List;
 
-@Log
 @Getter
 public class Room implements Visitable {
 
@@ -39,7 +37,7 @@ public class Room implements Visitable {
 
     public void addDevice(Device device) {
         if (device == null) {
-            log.warning("Attempt to add null device");
+            System.out.println("Attempt to add null device");
             return;
         }
         Room oldRoom = device.getRoom();

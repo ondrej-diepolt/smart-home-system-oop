@@ -14,7 +14,7 @@ public class CriticalEventHandler extends EventHandler {
 
     @Override
     protected void process(Event event) {
-        log.severe("CRITICAL: " + event.getMessage());
+        System.out.println("CRITICAL: " + event.getMessage());
         // TODO: Emergency actions
     }
 }

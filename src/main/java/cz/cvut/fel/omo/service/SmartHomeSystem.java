@@ -1,8 +1,15 @@
 package cz.cvut.fel.omo.service;
 
+import cz.cvut.fel.omo.model.device.Device;
+import cz.cvut.fel.omo.model.entity.Entity;
+import cz.cvut.fel.omo.model.entity.Person;
+import cz.cvut.fel.omo.model.event.DeviceEvent;
 import cz.cvut.fel.omo.model.event.Event;
+import cz.cvut.fel.omo.model.event.EventSeverity;
+import cz.cvut.fel.omo.model.event.TimeEvent;
 import cz.cvut.fel.omo.model.event.handler.*;
 import cz.cvut.fel.omo.model.house.House;
+import cz.cvut.fel.omo.model.house.Room;
 import cz.cvut.fel.omo.model.observer.Observer;
 import cz.cvut.fel.omo.model.report.visitor.TextFileReportVisitor;
 import cz.cvut.fel.omo.model.sensor.Sensor;
@@ -13,6 +20,7 @@ import lombok.extern.java.Log;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Random;
 
 @Log
 @Getter
@@ -26,6 +34,7 @@ public final class SmartHomeSystem implements Observer {
     private House house;
     private TextFileReportVisitor textFileReportVisitor;
     private int currentTick = 0;
+    private Random random = new Random();
 
     private SmartHomeSystem() {
         this.events = new ArrayList<>();
@@ -52,32 +61,32 @@ public final class SmartHomeSystem implements Observer {
     }
 
     private void handleSensorUpdate(String sensorType, double value) {
-        log.info(String.format("Sensor update: %s = %.1f", sensorType, value));
+        System.out.println(String.format("Sensor update: %s = %.1f", sensorType, value));
     }
 
     private void handleDeviceUpdate(String deviceInfo, double state) {
-        log.info(String.format("Device update: %s, State: %s", deviceInfo, state));
+        System.out.println(String.format("Device update: %s, State: %s", deviceInfo, state));
     }
 
     public void registerSensor(Sensor sensor) {
         if (sensor == null) {
-            log.warning("Cannot register null sensor");
+            System.out.println("Cannot register null sensor");
             return;
         }
         sensor.registerObserver(this);
-        log.info(String.format("Sensor %s registered", sensor.getType()));
+        System.out.println(String.format("Sensor %s registered", sensor.getType()));
     }
 
     private void registerAllSensors() {
         if (house == null) {
-            log.warning("Cannot register sensors - house not set");
+            System.out.println("Cannot register sensors - house not set");
             return;
         }
 
         for (Sensor sensor : house.getAllSensors()) {
             registerSensor(sensor);
         }
-        log.info("All sensors registered");
+        System.out.println("All sensors registered");
     }
 
     private void initializeEventChain() {
@@ -102,10 +111,102 @@ public final class SmartHomeSystem implements Observer {
 
     public void generateReports() {
         textFileReportVisitor.visit(house);
-        System.out.println("HOUSE CONFIGURATION REPORT GENERATED");
+        System.out.println("REPORTS GENERATED");
     }
 
-    public void startSimulation(int i, double v) {
+    public void startSimulation(int totalTicks, double tickHours) {
+        if (house == null) {
+            System.out.println("Cannot start simulation - house not set.");
+            return;
+        }
 
+        registerAllSensors();
+
+        for (currentTick = 1; currentTick <= totalTicks; currentTick++) {
+            System.out.println("\n==================================================");
+            System.out.printf("SIMULATION TICK: %d (Simulated Hour: %.1f)\n", currentTick, currentTick * tickHours);
+            System.out.println("==================================================");
+
+            logEvent(new TimeEvent(String.format("New simulation hour: %.1f", currentTick * tickHours), EventSeverity.INFO));
+
+            nextTick(tickHours);
+
+            if (random.nextDouble() < 0.05) {
+                simulateRandomBreakdown();
+            }
+        }
+    }
+
+    private void nextTick(double tickHours) {
+        actEntities(tickHours);
+        useAndDegradeDevices(tickHours);
+        measureSensors();
+    }
+
+    // ========== 2. FÁZE I: AKCE ENTIT ==========
+    private void actEntities(double tickHours) {
+        if (house.getEntities() == null) return;
+
+        for (Entity entity : house.getEntities()) {
+            if (entity instanceof Person person) {
+                // 1. Náhodný pohyb
+                if (random.nextDouble() < 0.2) { // 20% šance na pohyb
+                    List<Room> allRooms = house.getAllRooms(); // Předpokládá metodu getAllRooms v House
+                    if (allRooms != null && !allRooms.isEmpty()) {
+                        Room newRoom = allRooms.get(random.nextInt(allRooms.size()));
+                        person.moveToRoom(newRoom);
+                        System.out.println(String.format("%s moved to %s.", person.getName(), newRoom.getName()));
+                    }
+                }
+
+                // 2. Náhodné použití/oprava zařízení v místnosti
+                if (person.getCurrentRoom() != null && !person.getCurrentRoom().getDevices().isEmpty()) {
+                    Device randomDevice = person.getCurrentRoom().getDevices().get(
+                            random.nextInt(person.getCurrentRoom().getDevices().size()));
+
+                    if (randomDevice.isBroken() && person.getState().canRepairDevices()) {
+                        person.repairDevice(randomDevice);
+                    } else if (random.nextDouble() < 0.5) {
+                        if (randomDevice.isOn()) person.turnOffDevice(randomDevice);
+                        else person.turnOnDevice(randomDevice);
+                    }
+                }
+            }
+            // TODO: Logika pro Pet (pohyb, interakce)
+        }
+    }
+
+    // ========== 3. FÁZE II: POUŽITÍ A OPOTŘEBENÍ ZAŘÍZENÍ ==========
+    private void useAndDegradeDevices(double tickHours) {
+        if (house.getAllDevices() == null) return;
+
+        for (Device device : house.getAllDevices()) {
+            device.use(tickHours);
+
+            if (device.isBroken()) {
+                logEvent(new DeviceEvent(String.format("%s is broken and needs repair (Durability: %d).", device.getName(), device.getDurability()), EventSeverity.HIGH, device));
+            }
+        }
+    }
+
+    // ========== 4. FÁZE III: MĚŘENÍ SENZORŮ ==========
+    private void measureSensors() {
+        if (house.getAllSensors() == null) return;
+        for (Sensor sensor : house.getAllSensors()) {
+            sensor.measureData();
+        }
+    }
+
+    // ========== 5. NÁHODNÁ UDÁLOST (Ilustrace) ==========
+    private void simulateRandomBreakdown() {
+        List<Device> devices = house.getAllDevices();
+        if (devices == null || devices.isEmpty()) return;
+
+        Device randomDevice = devices.get(random.nextInt(devices.size()));
+
+        if (!randomDevice.isBroken() && randomDevice.isOn()) {
+            randomDevice.breakDevice();
+            logEvent(new DeviceEvent(String.format("CRITICAL: %s failed unexpectedly!", randomDevice.getName()), EventSeverity.CRITICAL, randomDevice));
+        }
     }
 }

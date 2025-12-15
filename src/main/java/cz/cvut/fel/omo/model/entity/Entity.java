@@ -21,4 +21,11 @@ public abstract class Entity implements Visitable {
     public void accept(Visitor visitor) {
         visitor.visit(this);
     }
+
+    public void moveToRoom(Room room) {
+        if (room == null) {
+            return;
+        }
+        this.currentRoom = room;
+    }
 }

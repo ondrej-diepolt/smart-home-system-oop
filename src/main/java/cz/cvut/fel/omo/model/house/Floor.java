@@ -14,7 +14,6 @@ import java.util.List;
 @Setter
 public class Floor implements Visitable {
     private final int number;
-    @Getter
     private final List<Room> rooms;
 
     public Floor(int number) {

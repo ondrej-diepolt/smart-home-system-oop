@@ -14,7 +14,7 @@ public class HighEventHandler extends EventHandler {
 
     @Override
     protected void process(Event event) {
-        log.severe("HIGH PRIORITY: " + event.getMessage());
+        System.out.println("HIGH PRIORITY: " + event.getMessage());
         // TODO: ACTION CO SE BUDE DÍT
     }
 }

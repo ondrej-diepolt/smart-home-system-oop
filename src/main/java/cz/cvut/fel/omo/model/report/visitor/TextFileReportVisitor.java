@@ -45,20 +45,9 @@ public class TextFileReportVisitor implements ReportVisitor {
         HouseConfigurationReport configVisitor = new HouseConfigurationReport();
         house.accept(configVisitor);
         writeToFile("house_configuration_report.txt", configVisitor.getStringBuilderResult(), "HOUSE CONFIGURATION REPORT");
-    }
+        // writeToFile("event_report.txt", report.getContent(), "EVENT REPORT");
+        // writeToFile("activity_and_usage_report.txt", report.getContent(), "ACTIVITY AND USAGE REPORT");
+        // writeToFile("consumption_report.txt", report.getContent(), "CONSUMPTION REPORT");
 
-//    @Override
-//    public void visit(EventReport report, House house) {
-//        writeToFile("event_report.txt", report.getContent(), "EVENT REPORT");
-//    }
-//
-//    @Override
-//    public void visit(ActivityAndUsageReport report, House house) {
-//        writeToFile("activity_and_usage_report.txt", report.getContent(), "ACTIVITY AND USAGE REPORT");
-//    }
-//
-//    @Override
-//    public void visit(ConsumptionReport report, House house) {
-//        writeToFile("consumption_report.txt", report.getContent(), "CONSUMPTION REPORT");
-//    }
+    }
 }

@@ -3,12 +3,10 @@ package cz.cvut.fel.omo.model.sports_equipment.pool;
 import cz.cvut.fel.omo.model.entity.Person;
 import cz.cvut.fel.omo.model.sports_equipment.SportEquipment;
 import lombok.Getter;
-import lombok.extern.java.Log;
 
 import java.util.ArrayList;
 import java.util.List;
 
-@Log
 public class SportEquipmentPool {
     @Getter
     private List<SportEquipment> equipment;
@@ -21,17 +19,17 @@ public class SportEquipmentPool {
 
     public boolean borrowEquipmentForPerson(Person person, Class<? extends SportEquipment> type) {
         if (person == null || type == null) {
-            log.warning("Cannot borrow equipment: null person or type");
+            System.out.println("Cannot borrow equipment: null person or type");
             return false;
         }
 
         if (!person.getState().canUseSportEquipment(type)) {
-            log.warning(person.getName() + " is not allowed to use " + type.getSimpleName());
+            System.out.println(person.getName() + " is not allowed to use " + type.getSimpleName());
             return false;
         }
 
         if (person.hasEquipment()) {
-            log.warning(String.format("%s already has equipment", person.getName()));
+            System.out.println(String.format("%s already has equipment", person.getName()));
             return false;
         }
 
@@ -39,13 +37,13 @@ public class SportEquipmentPool {
 
         if (available != null) {
             person.gainEquipment(available);
-            log.info(String.format("%s borrowed %s", person.getName(), available.getName()));
+            System.out.println(String.format("%s borrowed %s", person.getName(), available.getName()));
             return true;
         }
 
         person.startWaitingFor(type);
         addToWaitingQueue(person);
-        log.info(String.format("%s added to waiting queue for %s",
+        System.out.println(String.format("%s added to waiting queue for %s",
                 person.getName(), type.getSimpleName()));
         return false;
     }
@@ -69,32 +67,32 @@ public class SportEquipmentPool {
 
     public void returnEquipmentFromPerson(Person person) {
         if (person == null) {
-            log.warning("Cannot return equipment: null person");
+            System.out.println("Cannot return equipment: null person");
             return;
         }
 
         SportEquipment returned = person.returnEquipment();
         if (returned == null) {
-            log.warning(String.format("%s has no equipment to return", person.getName()));
+            System.out.println(String.format("%s has no equipment to return", person.getName()));
             return;
         }
 
         returnEquipment(returned);
-        log.info(String.format("%s returned %s to pool", person.getName(), returned.getName()));
+        System.out.println(String.format("%s returned %s to pool", person.getName(), returned.getName()));
         notifyWaitingPersons(returned.getClass());
     }
 
     public void returnEquipment(SportEquipment item) {
         if (item == null) {
-            log.warning("Cannot return null equipment to pool");
+            System.out.println("Cannot return null equipment to pool");
             return;
         }
 
         if (equipment.contains(item)) {
             item.release();
-            log.info(String.format("Equipment %s returned to pool", item.getName()));
+            System.out.println(String.format("Equipment %s returned to pool", item.getName()));
         } else {
-            log.warning(String.format("Equipment %s is not part of this pool", item.getName()));
+            System.out.println(String.format("Equipment %s is not part of this pool", item.getName()));
         }
     }
 
@@ -107,7 +105,7 @@ public class SportEquipmentPool {
                 if (equipment != null) {
                     waitingPerson.gainEquipment(equipment);
                     waitingQueue.remove(waitingPerson);
-                    log.info(String.format("Waiting person %s got %s",
+                    System.out.println(String.format("Waiting person %s got %s",
                             waitingPerson.getName(), equipment.getName()));
                     return;
                 }

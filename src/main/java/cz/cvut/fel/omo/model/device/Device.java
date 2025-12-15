@@ -10,12 +10,10 @@ import cz.cvut.fel.omo.model.report.visitor.Visitable;
 import cz.cvut.fel.omo.model.report.visitor.Visitor;
 import lombok.Getter;
 import lombok.Setter;
-import lombok.extern.java.Log;
 
 import java.util.ArrayList;
 import java.util.List;
 
-@Log
 @Getter
 public abstract class Device implements Observable, Visitable {
     private final int id;
@@ -52,14 +50,14 @@ public abstract class Device implements Observable, Visitable {
     public void registerObserver(Observer observer) {
         if (observer != null && !observers.contains(observer)) {
             observers.add(observer);
-            log.info(String.format("Observer registered for %s", getName()));
+            System.out.println(String.format("Observer registered for %s", getName()));
         }
     }
 
     @Override
     public void removeObserver(Observer observer) {
         if (observers.remove(observer)) {
-            log.info(String.format("Observer removed from %s", getName()));
+            System.out.println(String.format("Observer removed from %s", getName()));
         }
     }
 
@@ -102,7 +100,7 @@ public abstract class Device implements Observable, Visitable {
         DeviceState oldState = this.state;
         this.state = state.repair();
         this.durability = maxDurability;
-        log.info(String.format("%s has been repaired to full durability (%d)",
+        System.out.println(String.format("%s has been repaired to full durability (%d)",
                 getName(), maxDurability));
 
         if (oldState != this.state) {
@@ -157,7 +155,7 @@ public abstract class Device implements Observable, Visitable {
         if (durability <= 0) {
             durability = 0;
             breakDevice();
-            log.warning(String.format("%s has worn out and broke down!", getName()));
+            System.out.println(String.format("%s has worn out and broke down!", getName()));
         }
     }
 

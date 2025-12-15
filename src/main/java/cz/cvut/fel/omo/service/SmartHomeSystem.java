@@ -14,6 +14,10 @@ import cz.cvut.fel.omo.model.house.Room;
 import cz.cvut.fel.omo.model.observer.Observer;
 import cz.cvut.fel.omo.model.report.visitor.TextFileReportVisitor;
 import cz.cvut.fel.omo.model.sensor.Sensor;
+import cz.cvut.fel.omo.model.sports_equipment.Ball;
+import cz.cvut.fel.omo.model.sports_equipment.Bike;
+import cz.cvut.fel.omo.model.sports_equipment.Skis;
+import cz.cvut.fel.omo.model.sports_equipment.SportEquipment;
 import cz.cvut.fel.omo.model.sports_equipment.pool.SportEquipmentPool;
 import lombok.Getter;
 import lombok.Setter;
@@ -30,7 +34,6 @@ public final class SmartHomeSystem implements Observer {
     private static SmartHomeSystem instance;
     private List<Event> events;
     private List<Event> activeRepairEvents;
-    private SportEquipmentPool sportEquipmentPool;
     private EventHandler eventChain;
     private House house;
     private TextFileReportVisitor textFileReportVisitor;
@@ -39,7 +42,6 @@ public final class SmartHomeSystem implements Observer {
 
     private SmartHomeSystem() {
         this.events = new ArrayList<>();
-        this.sportEquipmentPool = new SportEquipmentPool();
         this.textFileReportVisitor = new TextFileReportVisitor();
         this.activeRepairEvents = new ArrayList<>();
         initializeEventChain();
@@ -212,6 +214,8 @@ public final class SmartHomeSystem implements Observer {
     private void actEntities(double tickHours) {
         if (house.getEntities() == null) return;
 
+        SportEquipmentPool pool = house.getSportEquipmentPool();
+
         for (Entity entity : house.getEntities()) {
             if (entity instanceof Person person) {
 
@@ -254,6 +258,29 @@ public final class SmartHomeSystem implements Observer {
                     }
                 }
 
+                // ******************************************************
+                // *** NOVÝ BLOK: INTERAKCE SE SPORTOVNÍM VYBAVENÍM ***
+                // ******************************************************
+
+                // a) VRACENÍ: Pokud osoba má vybavení a náhodně se rozhodne ho vrátit (70% šance)
+                if (person.hasEquipment() && random.nextDouble() < 0.7) {
+                    pool.returnEquipmentFromPerson(person);
+                    continue; // Konec tahu
+                }
+
+                if (!person.hasEquipment() && random.nextDouble() < 0.1) {
+
+                    Class<? extends SportEquipment> desiredType = getRandomSportEquipmentType(random);
+
+                    if (desiredType != null) {
+                        boolean success = pool.borrowEquipmentForPerson(person, desiredType);
+
+                        if (success) {
+                            moveToEquipmentRoom(person);
+                            continue;
+                        }
+                    }
+                }
                 // 2. Náhodné akce (pouze pokud nebyla žádná urgentní oprava)
 
                 // Náhodný pohyb
@@ -276,9 +303,28 @@ public final class SmartHomeSystem implements Observer {
                         if (randomDevice.isOn()) person.turnOffDevice(randomDevice);
                         else person.turnOnDevice(randomDevice);
                     }
-                }
+                }}
+        }
+    }
+
+    private Class<? extends SportEquipment> getRandomSportEquipmentType(Random random) {
+        int choice = random.nextInt(3);
+
+        return switch (choice) {
+            case 0 -> Bike.class;
+            case 1 -> Skis.class;
+            case 2 -> Ball.class;
+            default -> null;
+        };
+    }
+
+    private void moveToEquipmentRoom(Person person) {
+        for (Room room : house.getAllRooms()) {
+            if ("Garden".equals(room.getName()) || "Garage".equals(room.getName())) {
+                person.moveToRoom(room);
+                System.out.println(String.format("%s moved to %s to use equipment.", person.getName(), room.getName()));
+                return;
             }
-            // TODO: Logika pro Pet (pohyb, interakce)
         }
     }
 

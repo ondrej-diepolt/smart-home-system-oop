@@ -1,7 +1,10 @@
 package cz.cvut.fel.omo.model.sports_equipment.pool;
 
 import cz.cvut.fel.omo.model.entity.Person;
+import cz.cvut.fel.omo.model.event.EventSeverity;
+import cz.cvut.fel.omo.model.event.PersonEvent;
 import cz.cvut.fel.omo.model.sports_equipment.SportEquipment;
+import cz.cvut.fel.omo.service.SmartHomeSystem;
 import lombok.Getter;
 
 import java.util.ArrayList;
@@ -37,14 +40,26 @@ public class SportEquipmentPool {
 
         if (available != null) {
             person.gainEquipment(available);
-            System.out.println(String.format("%s borrowed %s", person.getName(), available.getName()));
+
+            String message = String.format("%s borrowed %s.", person.getName(), available.getName());
+            System.out.println(message);
+
+            SmartHomeSystem.getInstance().logEvent(
+                new PersonEvent(message, EventSeverity.INFO, person.getName())
+            );
             return true;
         }
 
         person.startWaitingFor(type);
         addToWaitingQueue(person);
-        System.out.println(String.format("%s added to waiting queue for %s",
-                person.getName(), type.getSimpleName()));
+
+        String message = String.format("%s added to waiting queue for %s.",
+                person.getName(), type.getSimpleName());
+        System.out.println(message);
+
+        SmartHomeSystem.getInstance().logEvent(
+            new PersonEvent(message, EventSeverity.INFO, person.getName())
+        );
         return false;
     }
 
@@ -78,7 +93,12 @@ public class SportEquipmentPool {
         }
 
         returnEquipment(returned);
-        System.out.println(String.format("%s returned %s to pool", person.getName(), returned.getName()));
+
+        String message = String.format("%s returned %s to pool.", person.getName(), returned.getName());
+        System.out.println(message);
+        SmartHomeSystem.getInstance().logEvent(
+            new PersonEvent(message, EventSeverity.INFO, person.getName())
+        );
         notifyWaitingPersons(returned.getClass());
     }
 
@@ -105,8 +125,14 @@ public class SportEquipmentPool {
                 if (equipment != null) {
                     waitingPerson.gainEquipment(equipment);
                     waitingQueue.remove(waitingPerson);
-                    System.out.println(String.format("Waiting person %s got %s",
-                            waitingPerson.getName(), equipment.getName()));
+
+                    String message = String.format("Waiting person %s got %s from pool.",
+                            waitingPerson.getName(), equipment.getName());
+                    System.out.println(message);
+
+                    SmartHomeSystem.getInstance().logEvent(
+                            new PersonEvent(message, EventSeverity.INFO, waitingPerson.getName())
+                    );
                     return;
                 }
             }

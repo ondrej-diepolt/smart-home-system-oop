@@ -127,6 +127,7 @@ public class HouseConfig {
         house.addEntity(child2);
         house.addEntity(dog);
         house.addEntity(cat);
+        house.setSportEquipmentPool(sportPool);
 
 
         return house;

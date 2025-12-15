@@ -5,6 +5,7 @@ import cz.cvut.fel.omo.model.report.visitor.Visitable;
 import cz.cvut.fel.omo.model.report.visitor.Visitor;
 import cz.cvut.fel.omo.model.sensor.Sensor;
 import cz.cvut.fel.omo.model.device.Device;
+import cz.cvut.fel.omo.model.sports_equipment.pool.SportEquipmentPool;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -17,11 +18,13 @@ public class House implements Visitable {
     private final String address;
     private final List<Floor> floors;
     private final List<Entity> entities;
+    private SportEquipmentPool sportEquipmentPool;
 
     public House(String address) {
         this.address = address;
         this.entities = new ArrayList<>();
         this.floors = new ArrayList<>();
+        this.sportEquipmentPool = new SportEquipmentPool();
     }
 
     public void addFloor(Floor floor) {

@@ -1,6 +1,7 @@
 package cz.cvut.fel.omo.service;
 
 import cz.cvut.fel.omo.model.device.Device;
+import cz.cvut.fel.omo.model.device.factory.DeviceType;
 import cz.cvut.fel.omo.model.entity.Entity;
 import cz.cvut.fel.omo.model.entity.Person;
 import cz.cvut.fel.omo.model.event.DeviceEvent;
@@ -16,13 +17,11 @@ import cz.cvut.fel.omo.model.sensor.Sensor;
 import cz.cvut.fel.omo.model.sports_equipment.pool.SportEquipmentPool;
 import lombok.Getter;
 import lombok.Setter;
-import lombok.extern.java.Log;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
 
-@Log
 @Getter
 @Setter
 public final class SmartHomeSystem implements Observer {
@@ -55,17 +54,70 @@ public final class SmartHomeSystem implements Observer {
         if (source.contains("Sensor")) {
             handleSensorUpdate(source, value);
         }
-        else {
-            handleDeviceUpdate(source, value);
-        }
     }
 
     private void handleSensorUpdate(String sensorType, double value) {
         System.out.println(String.format("Sensor update: %s = %.1f", sensorType, value));
+
+        if (sensorType.equals("TemperatureSensor")) {
+            reactToTemperature(value);
+        } else if (sensorType.equals("RainSensor")) {
+            reactToRain(value);
+        } else if (sensorType.equals("WindSensor")) {
+            reactToWind(value);
+        }
     }
 
-    private void handleDeviceUpdate(String deviceInfo, double state) {
-        System.out.println(String.format("Device update: %s, State: %s", deviceInfo, state));
+    private void reactToWind(double windSpeed) {
+        if (windSpeed > 30.0) {
+            System.out.println(String.format("AUTOMATION: Strong wind detected (%.1f km/h). Checking window shades.", windSpeed));
+
+            for (Device device : house.getAllDevices()) {
+                if (device.getType() == DeviceType.WINDOW_SHADE) {
+                    if (device.isOn()) {
+                        device.turnOff();
+                        System.out.println(String.format("AUTOMATION: Closing %s due to strong wind.", device.getName()));
+                        logEvent(new DeviceEvent(String.format("Warning: High wind (%.1f km/h). External protection engaged.", windSpeed), EventSeverity.MEDIUM, device));
+                    }
+                }
+            }
+        }
+    }
+
+    private void reactToTemperature(double temperature) {
+        for (Device device : house.getAllDevices()) {
+            if (device.getType() == DeviceType.AIR_CONDITIONER) {
+                if (temperature > 25.0 && device.isOff()) {
+                    device.turnOn();
+                    String message = String.format("AUTOMATION: High temperature detected (%.1f °C). Turning ON %s.", temperature, device.getName());
+                    System.out.println(message);
+
+                    logEvent(new DeviceEvent(message, EventSeverity.MEDIUM, device));
+                } else if (temperature < 22.0 && device.isOn()) {
+                    device.turnOff();
+                    String message = String.format("AUTOMATION: Temperature normalized (%.1f °C). Turning OFF %s.", temperature, device.getName());
+                    System.out.println(message);
+
+                    logEvent(new DeviceEvent(message, EventSeverity.MEDIUM, device));
+                }
+            }
+        }
+    }
+
+    private void reactToRain(double rainfall) {
+        if (rainfall > 5.0) {
+            System.out.println("AUTOMATION: Heavy rain detected (%.1f). Closing window shades.".formatted(rainfall));
+
+            for (Device device : house.getAllDevices()) {
+                if (device.getType() == DeviceType.WINDOW_SHADE) {
+                    if (device.isOn()) {
+                        device.turnOff();
+                        System.out.println(String.format("AUTOMATION: Closing %s due to rain.", rainfall, device.getName()));
+                        logEvent(new DeviceEvent(String.format("Heavy rain (%.1f). Window shades closed.", rainfall), EventSeverity.MEDIUM, device));
+                    }
+                }
+            }
+        }
     }
 
     public void registerSensor(Sensor sensor) {

@@ -14,7 +14,7 @@ public class MediumEventHandler extends EventHandler {
 
     @Override
     protected void process(Event event) {
-        log.warning("MEDIUM PRIORITY: " + event.getMessage());
+        System.out.println("MEDIUM PRIORITY: " + event.getMessage());
         // TODO: ACTION
     }
 }

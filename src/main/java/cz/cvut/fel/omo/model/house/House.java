@@ -1,5 +1,6 @@
 package cz.cvut.fel.omo.model.house;
 
+import cz.cvut.fel.omo.model.entity.Entity;
 import cz.cvut.fel.omo.model.sensor.Sensor;
 import cz.cvut.fel.omo.model.device.Device;
 import cz.cvut.fel.omo.service.SmartHomeSystem;
@@ -12,9 +13,11 @@ import java.util.List;
 public class House {
     private final String address;
     private final List<Floor> floors;
+    private final List<Entity> entities;
 
     public House(String address, SmartHomeSystem smartHomeSystem) {
         this.address = address;
+        this.entities = new ArrayList<>();
         this.floors = new ArrayList<>();
     }
 
@@ -24,6 +27,13 @@ public class House {
 
     public void removeFloor(Floor floor) {
         floors.remove(floor);
+    }
+
+    public void addEntity(Entity entity) {
+        entities.add(entity);
+    }
+    public void removeEntity(Entity entity) {
+        entities.remove(entity);
     }
 
     public List<Device> getAllDevices() {

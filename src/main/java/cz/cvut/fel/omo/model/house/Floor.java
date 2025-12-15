@@ -2,13 +2,15 @@ package cz.cvut.fel.omo.model.house;
 
 import cz.cvut.fel.omo.model.sensor.Sensor;
 import cz.cvut.fel.omo.model.device.Device;
+import lombok.Getter;
 
 import java.util.ArrayList;
 import java.util.List;
 
 public class Floor {
-    private int number;
-    private List<Room> rooms;
+    private final int number;
+    @Getter
+    private final List<Room> rooms;
 
     public Floor(int number) {
         this.number = number;

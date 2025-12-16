@@ -96,9 +96,8 @@ public final class SmartHomeSystem implements Observer {
                     device.turnOn();
                     String message = String.format("AUTOMATION: High temperature detected (%.1f °C). Turning ON %s.", temperature, device.getName());
                     System.out.println(message);
-
                     logEvent(new DeviceEvent(message, EventSeverity.INFO, device));
-                } else {
+                } else if (temperature < 30.0 && device.isOn()) {
                     device.turnOff();
                     String message = String.format("AUTOMATION: Temperature normalized (%.1f °C). Turning OFF %s.", temperature, device.getName());
                     System.out.println(message);

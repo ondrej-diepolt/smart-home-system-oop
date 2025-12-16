@@ -11,7 +11,7 @@ public class TemperatureSensor extends Sensor {
     @Override
     public void measureData() {
         Random random = new Random();
-        double temperature = 20.0 + (10.0 * random.nextDouble());
+        double temperature = 15.0 + (25.0 * random.nextDouble());
         setCurrentValue(Math.round(temperature * 10.0) / 10.0);
     }
 }

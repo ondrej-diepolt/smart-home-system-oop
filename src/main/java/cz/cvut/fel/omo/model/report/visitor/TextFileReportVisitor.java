@@ -12,11 +12,17 @@ import java.io.IOException;
 import java.io.PrintWriter;
 import java.nio.charset.StandardCharsets;
 
+/**
+ * Visitor that generates all reports and writes them into text files.
+ */
 public class TextFileReportVisitor implements ReportVisitor {
 
     public TextFileReportVisitor() {
     }
 
+    /**
+     * Writes report content into a text file.
+     */
     private void writeToFile(String filename, String content, String title) {
         String outputDirectory = "reports";
         File dir = new File(outputDirectory);
@@ -41,8 +47,22 @@ public class TextFileReportVisitor implements ReportVisitor {
         }
     }
 
+    /**
+     * Generates all available reports for the given house
+     * and saves them as text files.
+     * <p>
+     * This method creates and executes:
+     * <ul>
+     *   <li>House configuration report</li>
+     *   <li>Event report</li>
+     *   <li>Activity and usage report</li>
+     *   <li>Consumption report</li>
+     * </ul>
+     *
+     * @param house house instance for which reports are generated
+     */
     @Override
-    public void visit(House house) {
+    public void reportVisit(House house) {
         HouseConfigurationReport configVisitor = new HouseConfigurationReport();
         house.accept(configVisitor);
         writeToFile("house_configuration_report.txt", configVisitor.getStringBuilderResult(), "HOUSE CONFIGURATION REPORT");

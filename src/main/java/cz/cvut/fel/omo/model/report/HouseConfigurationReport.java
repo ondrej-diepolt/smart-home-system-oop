@@ -8,6 +8,13 @@ import cz.cvut.fel.omo.model.house.Room;
 import cz.cvut.fel.omo.model.report.visitor.Visitor;
 import cz.cvut.fel.omo.model.sports_equipment.SportEquipment;
 
+/**
+ * Visitor implementation that generates a textual report
+ * describing the configuration of the house.
+ * <p>
+ * The report includes house structure (floors, rooms),
+ * devices, entities and sport equipment.
+ */
 public class HouseConfigurationReport implements Visitor {
     private final StringBuilder builder = new StringBuilder();
     private int depth = 0;
@@ -15,11 +22,17 @@ public class HouseConfigurationReport implements Visitor {
     public HouseConfigurationReport() {
     }
 
+    /**
+     * Returns the generated report content.
+     *
+     * @return formatted configuration report
+     */
     public String getStringBuilderResult() {
         builder.append("\n==================================================");
         return builder.toString();
     }
 
+    /** Appends indentation based on current depth level. */
     private void appendIndent() {
         builder.append("  ".repeat(depth));
     }

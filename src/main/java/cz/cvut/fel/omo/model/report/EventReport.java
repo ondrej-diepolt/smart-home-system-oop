@@ -6,16 +6,24 @@ import cz.cvut.fel.omo.service.SmartHomeSystem;
 
 import java.time.format.DateTimeFormatter;
 
+/**
+ * Generates a report of all events recorded in the smart home system.
+ */
 public class EventReport {
     private final StringBuilder builder = new StringBuilder();
     private static final DateTimeFormatter FORMATTER = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
 
+    /**
+     * Generates and returns the event report.
+     *
+     * @return formatted event report
+     */
     public String getStringBuilderResult() {
-
         generateReport();
         return builder.toString();
     }
 
+    /** Generates the report content from system events. */
     private void generateReport() {
         SmartHomeSystem system = SmartHomeSystem.getInstance();
 

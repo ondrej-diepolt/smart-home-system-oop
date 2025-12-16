@@ -162,7 +162,7 @@ public final class SmartHomeSystem implements Observer {
     }
 
     public void generateReports() {
-        textFileReportVisitor.visit(house);
+        textFileReportVisitor.reportVisit(house);
         System.out.println("REPORTS GENERATED");
     }
 

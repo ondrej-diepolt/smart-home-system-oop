@@ -12,21 +12,40 @@ import lombok.Setter;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * Represents a Room inside a floor, containing devices, sensors,
+ * sport equipment, and living entities (people/animals).
+ * Implements the Visitable interface for the Visitor pattern.
+ */
 @Getter
+@Setter
 public class Room implements Visitable {
-
-    @Getter
+    /**
+     * List of devices located in the room.
+     */
     private final List<Device> devices;
+    /**
+     * Name of the room.
+     */
     private final String name;
-    @Getter
+    /**
+     * List of sensors installed in the room.
+     */
     private final List<Sensor> sensors;
-    @Getter
-    @Setter
+    /**
+     * List of sport equipment available in the room.
+     */
     private List<SportEquipment> sportsEquipment;
-    @Getter
-    @Setter
+    /**
+     * List of living entities (people or animals) currently in the room.
+     */
     private List<Entity> livingEntities;
 
+    /**
+     * Constructs a Room with a specified name.
+     *
+     * @param name the name of the room
+     */
     public Room(String name) {
         this.name = name;
         this.devices = new ArrayList<>();
@@ -35,6 +54,12 @@ public class Room implements Visitable {
         this.sportsEquipment = new ArrayList<>();
     }
 
+    /**
+     * Adds a device to the room. If the device was in another room,
+     * it is removed from that room first.
+     *
+     * @param device the device to add
+     */
     public void addDevice(Device device) {
         if (device == null) {
             System.out.println("Attempt to add null device");
@@ -51,12 +76,22 @@ public class Room implements Visitable {
         }
     }
 
+    /**
+     * Removes a device from the room.
+     *
+     * @param device the device to remove
+     */
     public void removeDevice(Device device) {
         if (devices.remove(device)) {
             device.setRoom(null);
         }
     }
 
+    /**
+     * Adds a sensor to the room and sets this room as its location.
+     *
+     * @param sensor the sensor to add
+     */
     public void addSensor(Sensor sensor) {
         if (!sensors.contains(sensor)) {
             sensors.add(sensor);
@@ -64,27 +99,53 @@ public class Room implements Visitable {
         }
     }
 
+    /**
+     * Removes a sensor from the room and clears its room reference.
+     *
+     * @param sensor the sensor to remove
+     */
     public void removeSensor(Sensor sensor) {
         sensors.remove(sensor);
         sensor.setRoom(null);
     }
 
+    /**
+     * Adds sport equipment to the room if not already present.
+     *
+     * @param sportEquipment the sport equipment to add
+     */
     public void addSportEquipment(SportEquipment sportEquipment) {
         if (!sportsEquipment.contains(sportEquipment)) {
             sportsEquipment.add(sportEquipment);
         }
     }
 
+    /**
+     * Removes sport equipment from the room.
+     *
+     * @param sportEquipment the sport equipment to remove
+     */
     public void removeSportEquipment(SportEquipment sportEquipment) {
         sportsEquipment.remove(sportEquipment);
     }
 
+    /**
+     * Adds a living entity (person or animal) to the room.
+     *
+     * @param entity the entity to add
+     */
     public void addLivingEntity(Entity entity) {
         if (entity != null && !livingEntities.contains(entity)) {
             livingEntities.add(entity);
         }
     }
 
+    /**
+     * Accepts a visitor, implementing the Visitor pattern.
+     * Visits this room and all contained sport equipment, living entities, and devices.
+     *
+     * @param visitor the visitor to accept
+     */
     @Override
     public void accept(Visitor visitor) {
         visitor.visit(this);

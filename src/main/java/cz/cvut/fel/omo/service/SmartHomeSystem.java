@@ -28,20 +28,54 @@ import java.util.Comparator;
 import java.util.List;
 import java.util.Random;
 
+/**
+ * Singleton class representing the smart home system.
+ * It observes sensors, manages events, controls devices,
+ * and simulates activities within a smart house environment.
+ */
 @Getter
 @Setter
 public final class SmartHomeSystem implements Observer {
-
+    /**
+     * Singleton instance of SmartHomeSystem.
+     */
     private static SmartHomeSystem instance;
+    /**
+     * List of all events in the system.
+     */
     private List<Event> events;
+    /**
+     * List of currently active repair events.
+     */
     private List<Event> activeRepairEvents;
+    /**
+     * Report object to track activity and device usage.
+     */
     private ActivityAndUsageReport activityAndUsageReport;
+    /**
+     * Chain of responsibility handler for event severity processing.
+     */
     private EventHandler eventChain;
+    /**
+     * Reference to the House object controlled by this system.
+     */
     private House house;
+    /**
+     * Visitor for generating text file reports.
+     */
     private TextFileReportVisitor textFileReportVisitor;
+    /**
+     * Current simulation tick count.
+     */
     private int currentTick = 0;
+    /**
+     * Random number generator for simulating events and choices.
+     */
     private Random random = new Random();
 
+    /**
+     * Private constructor for singleton pattern.
+     */
     private SmartHomeSystem() {
         this.events = new ArrayList<>();
         this.textFileReportVisitor = new TextFileReportVisitor();
@@ -50,6 +84,10 @@ public final class SmartHomeSystem implements Observer {
         initializeEventChain();
     }
 
+    /**
+     * Returns the singleton instance of SmartHomeSystem.
+     * @return instance of SmartHomeSystem
+     */
     public static SmartHomeSystem getInstance() {
         if (instance == null) {
             instance = new SmartHomeSystem();
@@ -57,6 +95,11 @@ public final class SmartHomeSystem implements Observer {
         return instance;
     }
 
+    /**
+     * Receives updates from sensors and reacts accordingly.
+     * @param source sensor type/source string
+     * @param value measured value from sensor
+     */
     @Override
     public void update(String source, double value) {
         if (source.contains("Sensor")) {
@@ -64,6 +107,11 @@ public final class SmartHomeSystem implements Observer {
         }
     }
 
+    /**
+     * Handles sensor updates by delegating to specific reaction methods.
+     * @param sensorType type of sensor (e.g. TemperatureSensor)
+     * @param value sensor value
+     */
     private void handleSensorUpdate(String sensorType, double value) {
         System.out.println(String.format("Sensor update: %s = %.1f", sensorType, value));
 
@@ -74,52 +122,79 @@ public final class SmartHomeSystem implements Observer {
         }
     }
 
+    /**
+     * Reacts to wind sensor data.
+     * If wind speed is above threshold, closes window shades.
+     * @param windSpeed wind speed in km/h
+     */
     private void reactToWind(double windSpeed) {
         if (windSpeed > 30.0) {
             System.out.println(String.format("AUTOMATION: Strong wind detected (%.1f km/h). Checking window shades.", windSpeed));
-
-            for (Device device : house.getAllDevices()) {
-                if (device.getType() == DeviceType.WINDOW_SHADE) {
-                    if (device.isOn()) {
-                        device.turnOff();
-                        logEvent(new DeviceEvent(String.format("Warning: High wind (%.1f km/h). External protection engaged.", windSpeed), EventSeverity.INFO, device));
-                    }
-                }
-            }
+            closeWindowShadesDueToWeather(windSpeed, "Warning: High wind (%.1f km/h). External protection engaged.");
         }
     }
 
+    /**
+     * Reacts to temperature sensor data.
+     * Turns air conditioners on or off based on temperature.
+     * @param temperature temperature in degrees Celsius
+     */
     private void reactToTemperature(double temperature) {
         for (Device device : house.getAllDevices()) {
             if (device.getType() == DeviceType.AIR_CONDITIONER) {
                 if (temperature > 30.0 && device.isOff()) {
                     device.turnOn();
-                    String message = String.format("AUTOMATION: High temperature detected (%.1f °C). Turning ON %s.", temperature, device.getName());
-                    logEvent(new DeviceEvent(message, EventSeverity.INFO, device));
+                    logDeviceAction(device, "High temperature detected (%.1f °C). Turning ON %s.", temperature, device.getName());
                 } else if (temperature < 30.0 && device.isOn()) {
                     device.turnOff();
-                    String message = String.format("AUTOMATION: Temperature normalized (%.1f °C). Turning OFF %s.", temperature, device.getName());
-                    logEvent(new DeviceEvent(message, EventSeverity.INFO, device));
+                    logDeviceAction(device, "Temperature normalized (%.1f °C). Turning OFF %s.", temperature, device.getName());
                 }
             }
         }
     }
 
+    /**
+     * Reacts to rain sensor data.
+     * Closes window shades when heavy rain is detected.
+     * @param rainfall rainfall amount
+     */
     private void reactToRain(double rainfall) {
         if (rainfall > 5.0) {
             System.out.println("AUTOMATION: Heavy rain detected (%.1f). Closing window shades.".formatted(rainfall));
+            closeWindowShadesDueToWeather(rainfall, "Heavy rain (%.1f). Window shades closed.");
+        }
+    }
 
-            for (Device device : house.getAllDevices()) {
-                if (device.getType() == DeviceType.WINDOW_SHADE) {
-                    if (device.isOn()) {
-                        device.turnOff();
-                        logEvent(new DeviceEvent(String.format("Heavy rain (%.1f). Window shades closed.", rainfall), EventSeverity.INFO, device));
-                    }
-                }
+    /**
+     * Closes all window shades that are currently on due to weather condition.
+     * @param value measured weather parameter (e.g., wind speed, rainfall)
+     * @param messageTemplate message template for logging the event
+     */
+    private void closeWindowShadesDueToWeather(double value, String messageTemplate) {
+        for (Device device : house.getAllDevices()) {
+            if (device.getType() == DeviceType.WINDOW_SHADE && device.isOn()) {
+                device.turnOff();
+                logEvent(new DeviceEvent(String.format(messageTemplate, value), EventSeverity.INFO, device));
             }
         }
     }
 
+    /**
+     * Logs a device-related action with a formatted message.
+     * @param device device involved in the action
+     * @param message format string for the message
+     * @param values values for the format string
+     */
+    private void logDeviceAction(Device device, String message, Object... values) {
+        String formattedMessage = String.format(message, values);
+        System.out.println("AUTOMATION: " + formattedMessage);
+        logEvent(new DeviceEvent(formattedMessage, EventSeverity.INFO, device));
+    }
+
+    /**
+     * Registers a sensor to this observer system.
+     * @param sensor sensor to be registered
+     */
     public void registerSensor(Sensor sensor) {
         if (sensor == null) {
             System.out.println("Cannot register null sensor");
@@ -129,6 +204,9 @@ public final class SmartHomeSystem implements Observer {
         System.out.println(String.format("Sensor %s registered", sensor.getType()));
     }
 
+    /**
+     * Registers all sensors present in the house.
+     */
     private void registerAllSensors() {
         if (house == null) {
             System.out.println("Cannot register sensors - house not set");
@@ -141,6 +219,10 @@ public final class SmartHomeSystem implements Observer {
         System.out.println("All sensors registered");
     }
 
+    /**
+     * Initializes the chain of responsibility for event handling.
+     * Sets up the order of event severity handlers.
+     */
     private void initializeEventChain() {
         EventHandler critical = new CriticalEventHandler();
         EventHandler high = new HighEventHandler();
@@ -156,16 +238,28 @@ public final class SmartHomeSystem implements Observer {
         this.eventChain = critical;
     }
 
+    /**
+     * Adds an event to the event list and processes it through the handler chain.
+     * @param event event to be logged
+     */
     public void logEvent(Event event) {
         events.add(event);
         eventChain.handle(event);
     }
 
+    /**
+     * Generates reports of the house.
+     */
     public void generateReports() {
-        textFileReportVisitor.visit(house);
+        textFileReportVisitor.reportVisit(house);
         System.out.println("REPORTS GENERATED");
     }
 
+    /**
+     * Starts the smart home simulation.
+     * @param totalTicks total number of simulation ticks
+     * @param tickHours duration of each tick in simulated hours
+     */
     public void startSimulation(int totalTicks, double tickHours) {
         if (house == null) {
             System.out.println("Cannot start simulation - house not set.");
@@ -189,12 +283,21 @@ public final class SmartHomeSystem implements Observer {
         }
     }
 
+    /**
+     * Advances the simulation by one tick.
+     * Entities act, devices are used and degraded, sensors are measured.
+     * @param tickHours length of the tick in hours
+     */
     private void nextTick(double tickHours) {
         actEntities(tickHours);
         useAndDegradeDevices(tickHours);
         measureSensors();
     }
 
+    /**
+     * Finds the highest severity repair event from active repair events.
+     * @return the DeviceEvent that needs repair or null if none found
+     */
     private DeviceEvent findRepairEvent() {
         if (activeRepairEvents.isEmpty()) return null;
 
@@ -205,7 +308,11 @@ public final class SmartHomeSystem implements Observer {
                 .orElse(null);
     }
 
-    // ========== 2. FÁZE I: AKCE ENTIT ==========
+    /**
+     * Makes all entities act in the simulation tick.
+     * Includes repairs, sport equipment handling, random movement, and device toggling.
+     * @param tickHours length of the simulation tick
+     */
     private void actEntities(double tickHours) {
         if (house.getEntities() == null) return;
 
@@ -213,104 +320,115 @@ public final class SmartHomeSystem implements Observer {
 
         for (Entity entity : house.getEntities()) {
             if (entity instanceof Person person) {
+                if (tryHandleRepairForPerson(person)) continue;
+                if (tryHandleSportEquipmentForPerson(person, pool)) continue;
+                handleRandomActionsForPerson(person);
+            }
+        }
+    }
 
-                // 1. PRIORITNÍ BLOK: OPRAVA ŘÍZENÁ UDÁLOSTMI (Chain of Responsibility)
-                if (person.getState().canRepairDevices()) {
-                    DeviceEvent repairEvent = findRepairEvent();
+    /**
+     * Attempts to handle repair tasks for a person.
+     * @param person person performing repair actions
+     * @return true if the person performed a repair related action, false otherwise
+     */
+    private boolean tryHandleRepairForPerson(Person person) {
+        if (!person.getState().canRepairDevices()) return false;
 
-                    if (repairEvent != null) {
-                        Device brokenDevice = repairEvent.getDevice();
+        DeviceEvent repairEvent = findRepairEvent();
+        if (repairEvent == null) return false;
 
-                        // a) KONTROLA PLATNOSTI A OCHRANA PŘED NullPointerException
-                        if (brokenDevice.getRoom() == null) {
-                            System.err.println(String.format("WARNING: Device %s (ID: %s) has NULL Room. Removing event.",
-                                    brokenDevice.getName(), brokenDevice.getId()));
-                            activeRepairEvents.remove(repairEvent);
-                            continue;
-                        }
+        Device brokenDevice = repairEvent.getDevice();
 
-                        // b) Kontrola, zda událost není zastaralá (zařízení již opraveno)
-                        if (!brokenDevice.isBroken()) {
-                            activeRepairEvents.remove(repairEvent);
-                            continue;
-                        }
+        if (brokenDevice.getRoom() == null) {
+            System.err.println(String.format("WARNING: Device %s (ID: %s) has NULL Room. Removing event.",
+                    brokenDevice.getName(), brokenDevice.getId()));
+            activeRepairEvents.remove(repairEvent);
+            return true;
+        }
 
-                        // c) POHYB k zařízení
-                        if (person.getCurrentRoom() != brokenDevice.getRoom()) {
-                            person.moveToRoom(brokenDevice.getRoom());
-                            System.out.println(String.format("PRIORITY: %s is heading to %s to repair %s.",
-                                    person.getName(), brokenDevice.getRoom().getName(), brokenDevice.getName()));
-                            continue; // Konec tahu po přesunu
-                        }
+        if (!brokenDevice.isBroken()) {
+            activeRepairEvents.remove(repairEvent);
+            return true;
+        }
 
-                        // d) OPRAVA a VYŘEŠENÍ UDÁLOSTI
-                        person.repairDevice(brokenDevice);
-                        activeRepairEvents.remove(repairEvent);
-                        System.out.println(String.format("EVENT RESOLVED: %s repaired %s, clearing event from queue.",
-                                person.getName(), brokenDevice.getName()));
+        if (person.getCurrentRoom() != brokenDevice.getRoom()) {
+            person.moveToRoom(brokenDevice.getRoom());
+            System.out.println(String.format("PRIORITY: %s is heading to %s to repair %s.",
+                    person.getName(), brokenDevice.getRoom().getName(), brokenDevice.getName()));
+            return true;
+        }
 
-                        continue; // Konec tahu
-                    }
+        person.repairDevice(brokenDevice);
+        activeRepairEvents.remove(repairEvent);
+        System.out.println(String.format("EVENT RESOLVED: %s repaired %s, clearing event from queue.",
+                person.getName(), brokenDevice.getName()));
+        return true;
+    }
+
+    /**
+     * Handles borrowing and returning sport equipment for a person.
+     * @param person person involved
+     * @param pool sport equipment pool
+     * @return true if an equipment action was performed, false otherwise
+     */
+    private boolean tryHandleSportEquipmentForPerson(Person person, SportEquipmentPool pool) {
+        if (person.hasEquipment() && random.nextDouble() < 0.7) {
+            pool.returnEquipmentFromPerson(person);
+            activityAndUsageReport.recordPersonActivity(person, "Returned sport equipment");
+            return true;
+        }
+
+        if (!person.hasEquipment() && random.nextDouble() < 0.1) {
+            Class<? extends SportEquipment> desiredType = getRandomSportEquipmentType(random);
+            if (desiredType != null) {
+                boolean success = pool.borrowEquipmentForPerson(person, desiredType);
+                if (success) {
+                    moveToEquipmentRoom(person);
+                    activityAndUsageReport.recordPersonActivity(person, "Borrowed sport equipment: " + desiredType.getSimpleName());
+                    return true;
                 }
+            }
+        }
+        return false;
+    }
 
-                // ******************************************************
-                // *** NOVÝ BLOK: INTERAKCE SE SPORTOVNÍM VYBAVENÍM ***
-                // ******************************************************
+    /**
+     * Handles random movements and device toggling actions by a person.
+     * @param person person performing actions
+     */
+    private void handleRandomActionsForPerson(Person person) {
+        if (random.nextDouble() < 0.2) {
+            List<Room> allRooms = house.getAllRooms();
+            if (allRooms != null && !allRooms.isEmpty()) {
+                Room newRoom = allRooms.get(random.nextInt(allRooms.size()));
+                person.moveToRoom(newRoom);
+                activityAndUsageReport.recordPersonActivity(person, "Moved to " + newRoom.getName());
+                System.out.println(String.format("%s moved to %s.", person.getName(), newRoom.getName()));
+            }
+        }
 
-                // a) VRACENÍ: Pokud osoba má vybavení a náhodně se rozhodne ho vrátit (70% šance)
-                if (person.hasEquipment() && random.nextDouble() < 0.7) {
-                    pool.returnEquipmentFromPerson(person);
-                    activityAndUsageReport.recordPersonActivity(person, "Returned sport equipment");
-                    continue; // Konec tahu
-                }
+        if (person.getCurrentRoom() != null && !person.getCurrentRoom().getDevices().isEmpty()) {
+            Device randomDevice = person.getCurrentRoom().getDevices().get(
+                    random.nextInt(person.getCurrentRoom().getDevices().size()));
 
-                if (!person.hasEquipment() && random.nextDouble() < 0.1) {
-
-                    Class<? extends SportEquipment> desiredType = getRandomSportEquipmentType(random);
-
-                    if (desiredType != null) {
-                        boolean success = pool.borrowEquipmentForPerson(person, desiredType);
-
-                        if (success) {
-                            moveToEquipmentRoom(person);
-                            activityAndUsageReport.recordPersonActivity(person, "Borrowed sport equipment: " + desiredType.getSimpleName());
-                            continue;
-                        }
-                    }
-                }
-                // 2. Náhodné akce (pouze pokud nebyla žádná urgentní oprava)
-
-                // Náhodný pohyb
-                if (random.nextDouble() < 0.2) {
-                    List<Room> allRooms = house.getAllRooms();
-                    if (allRooms != null && !allRooms.isEmpty()) {
-                        Room newRoom = allRooms.get(random.nextInt(allRooms.size()));
-                        person.moveToRoom(newRoom);
-                        activityAndUsageReport.recordPersonActivity(person, "Moved to " + newRoom.getName());
-                        System.out.println(String.format("%s moved to %s.", person.getName(), newRoom.getName()));
-                    }
-                }
-
-                // Náhodné použití/toggle zařízení
-                if (person.getCurrentRoom() != null && !person.getCurrentRoom().getDevices().isEmpty()) {
-                    Device randomDevice = person.getCurrentRoom().getDevices().get(
-                            random.nextInt(person.getCurrentRoom().getDevices().size()));
-
-                    // POUZE ZAPÍNÁNÍ/VYPÍNÁNÍ FUNKČNÍHO ZAŘÍZENÍ (žádné náhodné opravy)
-                    if (!randomDevice.isBroken() && random.nextDouble() < 0.5) {
-                        if (randomDevice.isOn()){
-                            person.turnOffDevice(randomDevice);
-                            activityAndUsageReport.recordPersonActivity(person, "Turned OFF device " + randomDevice.getName());
-                        }else{
-                            person.turnOnDevice(randomDevice);
-                            activityAndUsageReport.recordPersonActivity(person, "Turned ON device " + randomDevice.getName());
-                        }
-                    }
+            if (!randomDevice.isBroken() && random.nextDouble() < 0.5) {
+                if (randomDevice.isOn()){
+                    person.turnOffDevice(randomDevice);
+                    activityAndUsageReport.recordPersonActivity(person, "Turned OFF device " + randomDevice.getName());
+                } else {
+                    person.turnOnDevice(randomDevice);
+                    activityAndUsageReport.recordPersonActivity(person, "Turned ON device " + randomDevice.getName());
                 }
             }
         }
     }
 
+    /**
+     * Returns a random sport equipment type class.
+     * @param random random number generator
+     * @return class of a sport equipment type
+     */
     private Class<? extends SportEquipment> getRandomSportEquipmentType(Random random) {
         int choice = random.nextInt(3);
 
@@ -322,6 +440,10 @@ public final class SmartHomeSystem implements Observer {
         };
     }
 
+    /**
+     * Moves a person to the Garden or Garage room for equipment usage.
+     * @param person person to move
+     */
     private void moveToEquipmentRoom(Person person) {
         for (Room room : house.getAllRooms()) {
             if ("Garden".equals(room.getName()) || "Garage".equals(room.getName())) {
@@ -332,7 +454,11 @@ public final class SmartHomeSystem implements Observer {
         }
     }
 
-    // ========== 3. FÁZE II: POUŽITÍ A OPOTŘEBENÍ ZAŘÍZENÍ ==========
+    /**
+     * Uses and degrades all devices over the tick period.
+     * Records device usage and logs any devices that become broken.
+     * @param tickHours duration of the tick in hours
+     */
     private void useAndDegradeDevices(double tickHours) {
         if (house.getAllDevices() == null) return;
 
@@ -347,7 +473,9 @@ public final class SmartHomeSystem implements Observer {
         }
     }
 
-    // ========== 4. FÁZE III: MĚŘENÍ SENZORŮ ==========
+    /**
+     * Triggers measurement on all sensors in the house.
+     */
     private void measureSensors() {
         if (house.getAllSensors() == null) return;
         for (Sensor sensor : house.getAllSensors()) {
@@ -355,7 +483,9 @@ public final class SmartHomeSystem implements Observer {
         }
     }
 
-    // ========== 5. NÁHODNÁ UDÁLOST (Ilustrace) ==========
+    /**
+     * Simulates a random device breakdown by picking a random device that is on and not broken.
+     */
     private void simulateRandomBreakdown() {
         List<Device> devices = house.getAllDevices();
         if (devices == null || devices.isEmpty()) return;

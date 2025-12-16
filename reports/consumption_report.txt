@@ -4,43 +4,43 @@
 🏠 DŮM: ulice Prazska 15, Praha
 -> PATRO (Floor): 0
 --> MÍSTNOST (Room): Garden
-  - Zařízení: [LIGHTS] LIGHTS20 | Spotřebováno: 0,05 kWh
---> SOUČET MÍSTNOSTI: 0,05 kWh
+  - Zařízení: [LIGHTS] LIGHTS20 | Spotřebováno: 0,20 kWh
+--> SOUČET MÍSTNOSTI: 0,20 kWh
 --> MÍSTNOST (Room): Kitchen
-  - Zařízení: [LIGHTS] LIGHTS5 | Spotřebováno: 0,00 kWh
+  - Zařízení: [LIGHTS] LIGHTS5 | Spotřebováno: 0,55 kWh
   - Zařízení: [AIR_CONDITIONER] AIR_CONDITIONER6 | Spotřebováno: 10,00 kWh
   - Zařízení: [DISHWASHER] DISHWASHER7 | Spotřebováno: 0,00 kWh
-  - Zařízení: [STOVE] STOVE8 | Spotřebováno: 0,00 kWh
---> SOUČET MÍSTNOSTI: 10,00 kWh
+  - Zařízení: [STOVE] STOVE8 | Spotřebováno: 3,00 kWh
+--> SOUČET MÍSTNOSTI: 13,55 kWh
 --> MÍSTNOST (Room): Living Room
-  - Zařízení: [TV] TV0 | Spotřebováno: 1,00 kWh
-  - Zařízení: [AIR_CONDITIONER] AIR_CONDITIONER1 | Spotřebováno: 12,50 kWh
+  - Zařízení: [TV] TV0 | Spotřebováno: 0,60 kWh
+  - Zařízení: [AIR_CONDITIONER] AIR_CONDITIONER1 | Spotřebováno: 10,00 kWh
   - Zařízení: [LIGHTS] LIGHTS2 | Spotřebováno: 0,05 kWh
-  - Zařízení: [THERMOSTAT] THERMOSTAT3 | Spotřebováno: 0,00 kWh
-  - Zařízení: [WINDOW_SHADE] WINDOW_SHADE4 | Spotřebováno: 0,06 kWh
---> SOUČET MÍSTNOSTI: 13,61 kWh
--> SOUČET PATRA: 23,66 kWh
+  - Zařízení: [THERMOSTAT] THERMOSTAT3 | Spotřebováno: 0,07 kWh
+  - Zařízení: [WINDOW_SHADE] WINDOW_SHADE4 | Spotřebováno: 0,12 kWh
+--> SOUČET MÍSTNOSTI: 10,84 kWh
+-> SOUČET PATRA: 24,59 kWh
 -> PATRO (Floor): 1
 --> MÍSTNOST (Room): Bathroom
-  - Zařízení: [LIGHTS] LIGHTS16 | Spotřebováno: 0,05 kWh
-  - Zařízení: [WASHER] WASHER17 | Spotřebováno: 0,50 kWh
-  - Zařízení: [WINDOW_SHADE] WINDOW_SHADE18 | Spotřebováno: 0,00 kWh
+  - Zařízení: [LIGHTS] LIGHTS16 | Spotřebováno: 0,45 kWh
+  - Zařízení: [WASHER] WASHER17 | Spotřebováno: 2,00 kWh
+  - Zařízení: [WINDOW_SHADE] WINDOW_SHADE18 | Spotřebováno: 0,06 kWh
   - Zařízení: [AIR_CONDITIONER] AIR_CONDITIONER19 | Spotřebováno: 10,00 kWh
---> SOUČET MÍSTNOSTI: 10,55 kWh
+--> SOUČET MÍSTNOSTI: 12,51 kWh
 --> MÍSTNOST (Room): Bedroom 1
-  - Zařízení: [LIGHTS] LIGHTS9 | Spotřebováno: 0,15 kWh
+  - Zařízení: [LIGHTS] LIGHTS9 | Spotřebováno: 0,00 kWh
   - Zařízení: [AIR_CONDITIONER] AIR_CONDITIONER10 | Spotřebováno: 10,00 kWh
   - Zařízení: [WINDOW_SHADE] WINDOW_SHADE11 | Spotřebováno: 0,02 kWh
-  - Zařízení: [TV] TV12 | Spotřebováno: 0,00 kWh
---> SOUČET MÍSTNOSTI: 10,17 kWh
+  - Zařízení: [TV] TV12 | Spotřebováno: 1,10 kWh
+--> SOUČET MÍSTNOSTI: 11,12 kWh
 --> MÍSTNOST (Room): Bedroom 2
-  - Zařízení: [LIGHTS] LIGHTS13 | Spotřebováno: 0,50 kWh
+  - Zařízení: [LIGHTS] LIGHTS13 | Spotřebováno: 0,45 kWh
   - Zařízení: [AIR_CONDITIONER] AIR_CONDITIONER14 | Spotřebováno: 10,00 kWh
   - Zařízení: [WINDOW_SHADE] WINDOW_SHADE15 | Spotřebováno: 0,00 kWh
---> SOUČET MÍSTNOSTI: 10,50 kWh
--> SOUČET PATRA: 31,22 kWh
+--> SOUČET MÍSTNOSTI: 10,45 kWh
+-> SOUČET PATRA: 34,08 kWh
 
 ==================================================
-CELKOVÁ SPOTŘEBA DOMU: 54,88 kWh
+CELKOVÁ SPOTŘEBA DOMU: 58,67 kWh
 
 [Vygenerováno systémem SmartHome Report System]

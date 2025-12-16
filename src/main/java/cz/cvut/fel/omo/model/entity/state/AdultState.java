@@ -2,6 +2,9 @@ package cz.cvut.fel.omo.model.entity.state;
 import cz.cvut.fel.omo.model.device.factory.DeviceType;
 import cz.cvut.fel.omo.model.sports_equipment.SportEquipment;
 
+/**
+ * Represents the "Adult" state of a person, allowing full capabilities.
+ */
 public class AdultState implements PersonState {
 
     public AdultState(){}

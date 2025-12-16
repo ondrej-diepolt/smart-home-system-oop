@@ -7,11 +7,51 @@ import cz.cvut.fel.omo.model.house.House;
 import cz.cvut.fel.omo.model.house.Room;
 import cz.cvut.fel.omo.model.sports_equipment.SportEquipment;
 
+/**
+ * Visitor interface for report generation.
+ * <p>
+ * Part of the Visitor design pattern.
+ */
 public interface Visitor {
-    public void visit(House house);
-    public void visit(Floor floor);
-    public void visit(Room room);
-    public void visit(Device device);
-    public void visit(Entity entity);
-    public void visit(SportEquipment sportEquipment);
+    /**
+     * Visits a house element.
+     *
+     * @param house visited house
+     */
+    void visit(House house);
+
+    /**
+     * Visits a floor element.
+     *
+     * @param floor visited floor
+     */
+    void visit(Floor floor);
+
+    /**
+     * Visits a room element.
+     *
+     * @param room visited room
+     */
+    void visit(Room room);
+
+    /**
+     * Visits a device element.
+     *
+     * @param device visited device
+     */
+    void visit(Device device);
+
+    /**
+     * Visits an entity (person or animal).
+     *
+     * @param entity visited entity
+     */
+    void visit(Entity entity);
+
+    /**
+     * Visits a sport equipment element.
+     *
+     * @param sportEquipment visited sport equipment
+     */
+    void visit(SportEquipment sportEquipment);
 }

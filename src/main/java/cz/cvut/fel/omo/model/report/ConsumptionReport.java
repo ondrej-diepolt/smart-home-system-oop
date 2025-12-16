@@ -11,6 +11,10 @@ import cz.cvut.fel.omo.model.sports_equipment.SportEquipment;
 import java.util.HashMap;
 import java.util.Map;
 
+/**
+ * Visitor that calculates and reports energy consumption
+ * for the house, floors and rooms.
+ */
 public class ConsumptionReport implements Visitor {
     private final StringBuilder builder = new StringBuilder();
     private int depth = 0;
@@ -22,6 +26,11 @@ public class ConsumptionReport implements Visitor {
     private Floor currentFloor = null;
     private Room currentRoom = null;
 
+    /**
+     * Returns the generated consumption report.
+     *
+     * @return formatted consumption report
+     */
     public String getStringBuilderResult() {
         if (currentRoom != null) {
             printRoomSummary(currentRoom);
@@ -35,6 +44,12 @@ public class ConsumptionReport implements Visitor {
         return builder.toString();
     }
 
+    /**
+     * Prints the total energy consumption summary
+     * for the given room.
+     *
+     * @param room room whose consumption is summarized
+     */
     private void printRoomSummary(Room room) {
         double consumption = roomConsumption.getOrDefault(room, 0.0);
         depth--;
@@ -43,6 +58,12 @@ public class ConsumptionReport implements Visitor {
         depth++;
     }
 
+    /**
+     * Prints the total energy consumption summary
+     * for the given floor.
+     *
+     * @param floor floor whose consumption is summarized
+     */
     private void printFloorSummary(Floor floor) {
         double consumption = floorConsumption.getOrDefault(floor, 0.0);
         depth--;
@@ -51,6 +72,10 @@ public class ConsumptionReport implements Visitor {
         depth++;
     }
 
+    /**
+     * Appends indentation based on the current depth
+     * of the house hierarchy.
+     */
     private void appendIndent() {
         builder.append("  ".repeat(depth));
     }

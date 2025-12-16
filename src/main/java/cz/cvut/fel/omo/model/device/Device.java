@@ -144,11 +144,6 @@ public abstract class Device implements Observable, Visitable {
         }
     }
 
-    public Device setRoom(Room newRoom) {
-        room = newRoom;
-        return this;
-    }
-
     // Name Managment
     public String getName() {
         return customName != null ? customName : (type.name() + id);

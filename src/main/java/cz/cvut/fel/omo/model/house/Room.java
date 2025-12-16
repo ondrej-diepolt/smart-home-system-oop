@@ -60,13 +60,13 @@ public class Room implements Visitable {
     public void addSensor(Sensor sensor) {
         if (!sensors.contains(sensor)) {
             sensors.add(sensor);
-            // TODO: sensor.setRoom(this) až bude Sensor třída
+            sensor.setRoom(this);
         }
     }
 
     public void removeSensor(Sensor sensor) {
         sensors.remove(sensor);
-        // TODO: sensor.setRoom(null)
+        sensor.setRoom(null);
     }
 
     public void addSportEquipment(SportEquipment sportEquipment) {

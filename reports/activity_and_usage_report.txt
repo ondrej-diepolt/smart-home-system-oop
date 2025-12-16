@@ -2,56 +2,64 @@
  ACTIVITY AND USAGE REPORT
 ==================================================
 Device Usage Counts:
-LIGHTS2: 8
-TV12: 10
-LIGHTS9: 11
-AIR_CONDITIONER1: 7
-TV0: 1
-WINDOW_SHADE15: 1
+LIGHTS2: 1
+LIGHTS16: 1
+WASHER17: 1
+LIGHTS9: 3
+AIR_CONDITIONER1: 5
+TV0: 10
 AIR_CONDITIONER14: 4
 WINDOW_SHADE11: 1
-AIR_CONDITIONER10: 6
-AIR_CONDITIONER6: 6
-LIGHTS13: 3
-WINDOW_SHADE4: 2
-AIR_CONDITIONER19: 6
+AIR_CONDITIONER10: 4
+AIR_CONDITIONER6: 4
+LIGHTS13: 10
+LIGHTS20: 1
+WINDOW_SHADE4: 3
+AIR_CONDITIONER19: 4
 
 Person Activities:
 Mother:
   - Turned ON device AIR_CONDITIONER1
   - Moved to Living Room
-  - Turned ON device LIGHTS2
-  - Turned OFF device LIGHTS2
-Child2:
-  - Turned ON device AIR_CONDITIONER14
-  - Turned ON device WINDOW_SHADE15
-  - Moved to Garden
-  - Turned OFF device LIGHTS20
-  - Moved to Kitchen
-  - Moved to Kitchen
-  - Turned ON device STOVE8
-  - Turned ON device DISHWASHER7
-Child1:
-  - Turned ON device TV12
-  - Turned ON device LIGHTS9
-  - Turned ON device WINDOW_SHADE11
-  - Moved to Living Room
   - Turned ON device WINDOW_SHADE4
-  - Turned ON device LIGHTS2
-  - Turned OFF device AIR_CONDITIONER1
-  - Moved to Living Room
   - Turned ON device TV0
-  - Turned OFF device TV0
-  - Moved to Bedroom 2
+  - Moved to Bedroom 1
   - Moved to Living Room
-  - Moved to Living Room
-  - Turned OFF device AIR_CONDITIONER1
   - Turned ON device WINDOW_SHADE4
-Father:
+  - Moved to Bathroom
+  - Turned ON device WASHER17
+  - Turned OFF device WASHER17
+  - Turned ON device LIGHTS16
+Child2:
+  - Turned ON device LIGHTS13
   - Borrowed sport equipment: Ball
   - Returned sport equipment
+  - Moved to Living Room
+  - Turned OFF device AIR_CONDITIONER1
+  - Moved to Garden
+  - Turned OFF device LIGHTS20
+  - Turned OFF device LIGHTS20
+Child1:
+  - Turned ON device LIGHTS9
+  - Turned ON device WINDOW_SHADE11
+  - Turned OFF device LIGHTS9
+  - Moved to Garden
   - Turned ON device LIGHTS20
-  - Turned ON device LIGHTS13
+  - Turned OFF device LIGHTS20
+  - Turned ON device LIGHTS20
+  - Turned ON device LIGHTS20
+  - Borrowed sport equipment: Bike
+  - Moved to Living Room
+  - Turned ON device WINDOW_SHADE4
+  - Turned ON device LIGHTS2
+Father:
+  - Moved to Bathroom
+  - Moved to Bedroom 2
+  - Turned ON device AIR_CONDITIONER14
+  - Turned OFF device AIR_CONDITIONER14
+  - Turned ON device AIR_CONDITIONER14
+  - Turned OFF device LIGHTS13
+  - Turned OFF device AIR_CONDITIONER14
 
 ==================================================
 

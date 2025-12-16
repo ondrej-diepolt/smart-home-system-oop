@@ -1,29 +1,30 @@
 package cz.cvut.fel.omo.model.device.state;
 import cz.cvut.fel.omo.model.device.Device;
 
+/**
+ * Represents the "off" state of a device.
+ * In this state, the device is powered off and does not consume energy or decrease durability.
+ * The device can be turned on or broken from this state.
+ */
 public class OffState implements DeviceState {
 
     @Override
     public DeviceState turnOn() {
-        //System.out.println("Device turning ON");
         return new OnState();
     }
 
     @Override
     public DeviceState turnOff() {
-        //System.out.println("Device cannot be turned ON, it is already OFF");
         return this;
     }
 
     @Override
     public DeviceState breakDevice() {
-        //System.out.println("Device is BROKEN!");
         return new BrokenState();
     }
 
     @Override
     public DeviceState repair() {
-        //System.out.println("Device is not broken, no repair needed");
         return this;
     }
 
@@ -34,6 +35,5 @@ public class OffState implements DeviceState {
 
     @Override
     public void use(Device device, double tickHours) {
-
     }
 }

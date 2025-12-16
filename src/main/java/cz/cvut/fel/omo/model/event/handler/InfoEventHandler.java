@@ -18,9 +18,7 @@ public class InfoEventHandler extends EventHandler {
     protected void process(Event event) {
         if (event.getSeverity() == EventSeverity.INFO) {
             System.out.println(event.getMessage());
-            // TODO: Log info, asi Notify někoho
         } else {
-            // Info handler jako Fallback handler
             System.out.println("UNHANDLED: " + event.getMessage() + " (severity: " + event.getSeverity() + ")");
         }
     }

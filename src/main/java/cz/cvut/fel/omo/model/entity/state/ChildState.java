@@ -3,7 +3,9 @@ package cz.cvut.fel.omo.model.entity.state;
 import cz.cvut.fel.omo.model.device.factory.DeviceType;
 import cz.cvut.fel.omo.model.sports_equipment.*;
 
-
+/**
+ * Represents the "Child" state of a person, restricting some actions.
+ */
 public class ChildState implements PersonState {
 
     public ChildState() {}

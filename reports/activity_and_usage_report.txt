@@ -2,64 +2,45 @@
  ACTIVITY AND USAGE REPORT
 ==================================================
 Device Usage Counts:
-LIGHTS2: 1
-LIGHTS16: 1
-WASHER17: 1
-LIGHTS9: 3
-AIR_CONDITIONER1: 5
-TV0: 10
-AIR_CONDITIONER14: 4
-WINDOW_SHADE11: 1
-AIR_CONDITIONER10: 4
-AIR_CONDITIONER6: 4
-LIGHTS13: 10
-LIGHTS20: 1
-WINDOW_SHADE4: 3
-AIR_CONDITIONER19: 4
+LIGHTS16: 5
+TV12: 9
+LIGHTS13: 8
+WINDOW_SHADE4: 5
+LIGHTS20: 6
+WINDOW_SHADE15: 7
 
 Person Activities:
 Mother:
-  - Turned ON device AIR_CONDITIONER1
-  - Moved to Living Room
   - Turned ON device WINDOW_SHADE4
-  - Turned ON device TV0
-  - Moved to Bedroom 1
+  - Turned OFF device WINDOW_SHADE4
+  - Borrowed sport equipment: Skis
   - Moved to Living Room
-  - Turned ON device WINDOW_SHADE4
-  - Moved to Bathroom
-  - Turned ON device WASHER17
-  - Turned OFF device WASHER17
-  - Turned ON device LIGHTS16
-Child2:
-  - Turned ON device LIGHTS13
-  - Borrowed sport equipment: Ball
   - Returned sport equipment
-  - Moved to Living Room
-  - Turned OFF device AIR_CONDITIONER1
   - Moved to Garden
   - Turned OFF device LIGHTS20
-  - Turned OFF device LIGHTS20
-Child1:
-  - Turned ON device LIGHTS9
-  - Turned ON device WINDOW_SHADE11
-  - Turned OFF device LIGHTS9
-  - Moved to Garden
-  - Turned ON device LIGHTS20
-  - Turned OFF device LIGHTS20
-  - Turned ON device LIGHTS20
-  - Turned ON device LIGHTS20
-  - Borrowed sport equipment: Bike
   - Moved to Living Room
   - Turned ON device WINDOW_SHADE4
-  - Turned ON device LIGHTS2
-Father:
+  - Borrowed sport equipment: Ball
+Child2:
+  - Turned ON device WINDOW_SHADE15
+  - Turned ON device LIGHTS13
   - Moved to Bathroom
-  - Moved to Bedroom 2
-  - Turned ON device AIR_CONDITIONER14
-  - Turned OFF device AIR_CONDITIONER14
-  - Turned ON device AIR_CONDITIONER14
-  - Turned OFF device LIGHTS13
-  - Turned OFF device AIR_CONDITIONER14
+  - Turned ON device LIGHTS16
+  - Moved to Living Room
+Child1:
+  - Moved to Garden
+  - Turned ON device LIGHTS20
+  - Turned OFF device LIGHTS20
+  - Borrowed sport equipment: Bike
+  - Returned sport equipment
+  - Turned ON device LIGHTS20
+  - Turned ON device LIGHTS20
+  - Turned ON device LIGHTS20
+Father:
+  - Moved to Bedroom 1
+  - Turned ON device TV12
+  - Moved to Garden
+  - Turned OFF device LIGHTS20
 
 ==================================================
 

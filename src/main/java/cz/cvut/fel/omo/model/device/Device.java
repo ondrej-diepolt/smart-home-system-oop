@@ -224,6 +224,12 @@ public abstract class Device implements Observable, Visitable {
         }
     }
 
+    public Device setRoom(Room newRoom) {
+        room = newRoom;
+        return this;
+    }
+
+
     /**
      * Returns the device name, custom name if set, otherwise default type + id.
      *

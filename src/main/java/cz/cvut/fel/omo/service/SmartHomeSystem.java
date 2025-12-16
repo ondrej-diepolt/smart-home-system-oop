@@ -144,10 +144,10 @@ public final class SmartHomeSystem implements Observer {
             if (device.getType() == DeviceType.AIR_CONDITIONER) {
                 if (temperature > 30.0 && device.isOff()) {
                     device.turnOn();
-                    logDeviceAction(device, "High temperature detected (%.1f °C). Turning ON %s.", temperature);
+                    logDeviceAction(device, "High temperature detected (%.1f °C). Turning ON %s.", temperature, device.getName());
                 } else if (temperature < 30.0 && device.isOn()) {
                     device.turnOff();
-                    logDeviceAction(device, "Temperature normalized (%.1f °C). Turning OFF %s.", temperature);
+                    logDeviceAction(device, "Temperature normalized (%.1f °C). Turning OFF %s.", temperature, device.getName());
                 }
             }
         }

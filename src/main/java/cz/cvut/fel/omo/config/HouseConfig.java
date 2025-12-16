@@ -78,7 +78,9 @@ public class HouseConfig {
         bathroom.getDevices().add(DeviceFactory.createDevice(DeviceType.AIR_CONDITIONER).setRoom(bedroom1));
 
         garden.getDevices().add(DeviceFactory.createDevice(DeviceType.LIGHTS).setRoom(garden));
-
+        garden.getSensors().add(SensorFactory.createSensor(SensorType.RAIN));
+        garden.getSensors().add(SensorFactory.createSensor(SensorType.TEMPERATURE));
+        garden.getSensors().add(SensorFactory.createSensor(SensorType.WIND));
 
         // Sport Equipment
         SportEquipmentPool sportPool = new SportEquipmentPool();

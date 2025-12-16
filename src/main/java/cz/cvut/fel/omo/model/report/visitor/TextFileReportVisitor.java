@@ -5,6 +5,7 @@ import cz.cvut.fel.omo.model.report.ActivityAndUsageReport;
 import cz.cvut.fel.omo.model.report.ConsumptionReport;
 import cz.cvut.fel.omo.model.report.EventReport;
 import cz.cvut.fel.omo.model.report.HouseConfigurationReport;
+import cz.cvut.fel.omo.service.SmartHomeSystem;
 
 import java.io.File;
 import java.io.IOException;
@@ -48,11 +49,13 @@ public class TextFileReportVisitor implements ReportVisitor {
 
         EventReport eventVisitor = new EventReport();
         writeToFile("event_report.txt", eventVisitor.getStringBuilderResult(), "EVENT REPORT");
-        // writeToFile("activity_and_usage_report.txt", report.getContent(), "ACTIVITY AND USAGE REPORT");
+
+        SmartHomeSystem smartHomeSystem = SmartHomeSystem.getInstance();
+        ActivityAndUsageReport activityReportVisitor = smartHomeSystem.getActivityAndUsageReport();
+        writeToFile("activity_and_usage_report.txt", activityReportVisitor.getStringBuilderResult(), "ACTIVITY AND USAGE REPORT");
 
         ConsumptionReport consumptionVisitor = new ConsumptionReport();
         house.accept(consumptionVisitor);
         writeToFile("consumption_report.txt", consumptionVisitor.getStringBuilderResult(), "CONSUMPTION REPORT");
-
     }
 }

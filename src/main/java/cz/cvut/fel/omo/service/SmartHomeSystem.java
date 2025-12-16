@@ -12,6 +12,7 @@ import cz.cvut.fel.omo.model.event.handler.*;
 import cz.cvut.fel.omo.model.house.House;
 import cz.cvut.fel.omo.model.house.Room;
 import cz.cvut.fel.omo.model.observer.Observer;
+import cz.cvut.fel.omo.model.report.ActivityAndUsageReport;
 import cz.cvut.fel.omo.model.report.visitor.TextFileReportVisitor;
 import cz.cvut.fel.omo.model.sensor.Sensor;
 import cz.cvut.fel.omo.model.sports_equipment.Ball;
@@ -34,6 +35,7 @@ public final class SmartHomeSystem implements Observer {
     private static SmartHomeSystem instance;
     private List<Event> events;
     private List<Event> activeRepairEvents;
+    private ActivityAndUsageReport activityAndUsageReport;
     private EventHandler eventChain;
     private House house;
     private TextFileReportVisitor textFileReportVisitor;
@@ -44,6 +46,7 @@ public final class SmartHomeSystem implements Observer {
         this.events = new ArrayList<>();
         this.textFileReportVisitor = new TextFileReportVisitor();
         this.activeRepairEvents = new ArrayList<>();
+        this.activityAndUsageReport = new ActivityAndUsageReport();
         initializeEventChain();
     }
 
@@ -64,12 +67,10 @@ public final class SmartHomeSystem implements Observer {
     private void handleSensorUpdate(String sensorType, double value) {
         System.out.println(String.format("Sensor update: %s = %.1f", sensorType, value));
 
-        if (sensorType.equals("TemperatureSensor")) {
-            reactToTemperature(value);
-        } else if (sensorType.equals("RainSensor")) {
-            reactToRain(value);
-        } else if (sensorType.equals("WindSensor")) {
-            reactToWind(value);
+        switch (sensorType) {
+            case "TemperatureSensor" -> reactToTemperature(value);
+            case "RainSensor" -> reactToRain(value);
+            case "WindSensor" -> reactToWind(value);
         }
     }
 
@@ -259,6 +260,7 @@ public final class SmartHomeSystem implements Observer {
                 // a) VRACENÍ: Pokud osoba má vybavení a náhodně se rozhodne ho vrátit (70% šance)
                 if (person.hasEquipment() && random.nextDouble() < 0.7) {
                     pool.returnEquipmentFromPerson(person);
+                    activityAndUsageReport.recordPersonActivity(person, "Returned sport equipment");
                     continue; // Konec tahu
                 }
 
@@ -271,6 +273,7 @@ public final class SmartHomeSystem implements Observer {
 
                         if (success) {
                             moveToEquipmentRoom(person);
+                            activityAndUsageReport.recordPersonActivity(person, "Borrowed sport equipment: " + desiredType.getSimpleName());
                             continue;
                         }
                     }
@@ -283,6 +286,7 @@ public final class SmartHomeSystem implements Observer {
                     if (allRooms != null && !allRooms.isEmpty()) {
                         Room newRoom = allRooms.get(random.nextInt(allRooms.size()));
                         person.moveToRoom(newRoom);
+                        activityAndUsageReport.recordPersonActivity(person, "Moved to " + newRoom.getName());
                         System.out.println(String.format("%s moved to %s.", person.getName(), newRoom.getName()));
                     }
                 }
@@ -294,10 +298,16 @@ public final class SmartHomeSystem implements Observer {
 
                     // POUZE ZAPÍNÁNÍ/VYPÍNÁNÍ FUNKČNÍHO ZAŘÍZENÍ (žádné náhodné opravy)
                     if (!randomDevice.isBroken() && random.nextDouble() < 0.5) {
-                        if (randomDevice.isOn()) person.turnOffDevice(randomDevice);
-                        else person.turnOnDevice(randomDevice);
+                        if (randomDevice.isOn()){
+                            person.turnOffDevice(randomDevice);
+                            activityAndUsageReport.recordPersonActivity(person, "Turned OFF device " + randomDevice.getName());
+                        }else{
+                            person.turnOnDevice(randomDevice);
+                            activityAndUsageReport.recordPersonActivity(person, "Turned ON device " + randomDevice.getName());
+                        }
                     }
-                }}
+                }
+            }
         }
     }
 
@@ -328,7 +338,9 @@ public final class SmartHomeSystem implements Observer {
 
         for (Device device : house.getAllDevices()) {
             device.use(tickHours);
-
+            if (device.isOn()) {
+                activityAndUsageReport.recordDeviceUsage(device);
+            }
             if (device.isBroken()) {
                 logEvent(new DeviceEvent(String.format("%s is broken and needs repair (Durability: %d).", device.getName(), device.getDurability()), EventSeverity.HIGH, device));
             }

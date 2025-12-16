@@ -13,18 +13,12 @@ import java.util.ArrayList;
 import java.util.List;
 
 @Getter
+@Setter
 public class Room implements Visitable {
-
-    @Getter
     private final List<Device> devices;
     private final String name;
-    @Getter
     private final List<Sensor> sensors;
-    @Getter
-    @Setter
     private List<SportEquipment> sportsEquipment;
-    @Getter
-    @Setter
     private List<Entity> livingEntities;
 
     public Room(String name) {

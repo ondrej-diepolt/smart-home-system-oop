@@ -1,58 +1,66 @@
 ==================================================
  EVENT REPORT
 ==================================================
-[2025-12-16 20:24:52] | INFO     | New simulation hour: 1,0
-[2025-12-16 20:24:52] | INFO     | Mother (Adult) zapnul zařízení: WINDOW_SHADE4.
-[2025-12-16 20:24:52] | INFO     | Child1 (Child) se přesunul do místnosti: Garden.
-[2025-12-16 20:24:52] | INFO     | Child1 (Child) zapnul zařízení: LIGHTS20.
-[2025-12-16 20:24:52] | INFO     | New simulation hour: 2,0
-[2025-12-16 20:24:52] | INFO     | Mother (Adult) vypnul zařízení: WINDOW_SHADE4.
-[2025-12-16 20:24:52] | INFO     | Child1 (Child) vypnul zařízení: LIGHTS20.
-[2025-12-16 20:24:52] | INFO     | New simulation hour: 3,0
-[2025-12-16 20:24:52] | INFO     | Child1 borrowed Bike.
-[2025-12-16 20:24:52] | INFO     | Child1 (Child) se přesunul do místnosti: Garden.
-[2025-12-16 20:24:52] | INFO     | New simulation hour: 4,0
-[2025-12-16 20:24:52] | INFO     | Father (Adult) se přesunul do místnosti: Bedroom 1.
-[2025-12-16 20:24:52] | INFO     | Father (Adult) zapnul zařízení: TV12.
-[2025-12-16 20:24:52] | INFO     | Child2 (Child) zapnul zařízení: WINDOW_SHADE15.
-[2025-12-16 20:24:52] | INFO     | New simulation hour: 5,0
-[2025-12-16 20:24:52] | INFO     | Father (Adult) se přesunul do místnosti: Garden.
-[2025-12-16 20:24:52] | INFO     | Mother borrowed Skis.
-[2025-12-16 20:24:52] | INFO     | Mother (Adult) se přesunul do místnosti: Garden.
-[2025-12-16 20:24:52] | INFO     | Child1 returned Bike to pool.
-[2025-12-16 20:24:52] | INFO     | Child2 (Child) zapnul zařízení: LIGHTS13.
-[2025-12-16 20:24:52] | INFO     | New simulation hour: 6,0
-[2025-12-16 20:24:52] | INFO     | Mother (Adult) se přesunul do místnosti: Living Room.
-[2025-12-16 20:24:52] | INFO     | Child1 (Child) zapnul zařízení: LIGHTS20.
-[2025-12-16 20:24:52] | INFO     | New simulation hour: 7,0
-[2025-12-16 20:24:52] | INFO     | Mother returned Skis to pool.
-[2025-12-16 20:24:52] | INFO     | Child2 (Child) se přesunul do místnosti: Bathroom.
-[2025-12-16 20:24:52] | INFO     | Child2 (Child) zapnul zařízení: LIGHTS16.
-[2025-12-16 20:24:52] | INFO     | New simulation hour: 8,0
-[2025-12-16 20:24:52] | INFO     | Mother (Adult) se přesunul do místnosti: Garden.
-[2025-12-16 20:24:52] | INFO     | Mother (Adult) vypnul zařízení: LIGHTS20.
-[2025-12-16 20:24:52] | INFO     | Child1 (Child) zapnul zařízení: LIGHTS20.
-[2025-12-16 20:24:52] | INFO     | New simulation hour: 9,0
-[2025-12-16 20:24:52] | INFO     | Mother (Adult) se přesunul do místnosti: Living Room.
-[2025-12-16 20:24:52] | INFO     | Mother (Adult) zapnul zařízení: WINDOW_SHADE4.
-[2025-12-16 20:24:52] | INFO     | New simulation hour: 10,0
-[2025-12-16 20:24:52] | INFO     | Father (Adult) vypnul zařízení: LIGHTS20.
-[2025-12-16 20:24:52] | INFO     | Mother borrowed Ball.
-[2025-12-16 20:24:52] | INFO     | Mother (Adult) se přesunul do místnosti: Garden.
-[2025-12-16 20:24:52] | CRITICAL | CRITICAL: Device WINDOW_SHADE15 failed (Durability: 1493).
-[2025-12-16 20:24:52] | INFO     | New simulation hour: 11,0
-[2025-12-16 20:24:52] | INFO     | Father (Adult) se přesunul do místnosti: Bedroom 2.
-[2025-12-16 20:24:52] | INFO     | Mother (Adult) se přesunul do místnosti: Bedroom 2.
-[2025-12-16 20:24:52] | INFO     | Child2 (Child) se přesunul do místnosti: Living Room.
-[2025-12-16 20:24:52] | HIGH     | WINDOW_SHADE15 is broken and needs repair (Durability: 1493).
-[2025-12-16 20:24:52] | CRITICAL | CRITICAL: Device LIGHTS16 failed (Durability: 995).
-[2025-12-16 20:24:52] | INFO     | New simulation hour: 12,0
-[2025-12-16 20:24:52] | INFO     | Father (Adult) opravil zařízení: WINDOW_SHADE15 (Max Durability).
-[2025-12-16 20:24:52] | INFO     | Child1 (Child) zapnul zařízení: LIGHTS20.
-[2025-12-16 20:24:52] | HIGH     | LIGHTS16 is broken and needs repair (Durability: 995).
+[2025-12-16 20:35:57] | INFO     | New simulation hour: 1,0
+[2025-12-16 20:35:57] | INFO     | Mother (Adult) zapnul zařízení: THERMOSTAT3.
+[2025-12-16 20:35:57] | INFO     | Child1 (Child) zapnul zařízení: TV12.
+[2025-12-16 20:35:57] | INFO     | Child2 (Child) se přesunul do místnosti: Bedroom 1.
+[2025-12-16 20:35:57] | INFO     | Child2 (Child) zapnul zařízení: LIGHTS9.
+[2025-12-16 20:35:57] | CRITICAL | CRITICAL: Device THERMOSTAT3 failed (Durability: 699).
+[2025-12-16 20:35:57] | INFO     | New simulation hour: 2,0
+[2025-12-16 20:35:57] | INFO     | Father (Adult) se přesunul do místnosti: Living Room.
+[2025-12-16 20:35:57] | INFO     | Mother (Adult) opravil zařízení: THERMOSTAT3 (Max Durability).
+[2025-12-16 20:35:57] | INFO     | Child1 (Child) vypnul zařízení: LIGHTS9.
+[2025-12-16 20:35:57] | CRITICAL | CRITICAL: Device TV12 failed (Durability: 998).
+[2025-12-16 20:35:57] | INFO     | New simulation hour: 3,0
+[2025-12-16 20:35:57] | INFO     | Father (Adult) se přesunul do místnosti: Bedroom 1.
+[2025-12-16 20:35:57] | INFO     | Mother (Adult) se přesunul do místnosti: Bedroom 1.
+[2025-12-16 20:35:57] | HIGH     | TV12 is broken and needs repair (Durability: 998).
+[2025-12-16 20:35:57] | INFO     | New simulation hour: 4,0
+[2025-12-16 20:35:57] | INFO     | Father (Adult) opravil zařízení: TV12 (Max Durability).
+[2025-12-16 20:35:57] | INFO     | New simulation hour: 5,0
+[2025-12-16 20:35:57] | INFO     | Mother (Adult) zapnul zařízení: AIR_CONDITIONER10.
+[2025-12-16 20:35:57] | INFO     | Child2 (Child) se přesunul do místnosti: Kitchen.
+[2025-12-16 20:35:57] | CRITICAL | CRITICAL: Device AIR_CONDITIONER10 failed (Durability: 499).
+[2025-12-16 20:35:57] | INFO     | New simulation hour: 6,0
+[2025-12-16 20:35:57] | INFO     | Father (Adult) opravil zařízení: AIR_CONDITIONER10 (Max Durability).
+[2025-12-16 20:35:57] | INFO     | Mother borrowed Ball.
+[2025-12-16 20:35:57] | INFO     | Mother (Adult) se přesunul do místnosti: Garden.
+[2025-12-16 20:35:57] | INFO     | Child1 (Child) zapnul zařízení: LIGHTS9.
+[2025-12-16 20:35:57] | INFO     | New simulation hour: 7,0
+[2025-12-16 20:35:57] | INFO     | Father (Adult) zapnul zařízení: WINDOW_SHADE11.
+[2025-12-16 20:35:57] | INFO     | Mother returned Ball to pool.
+[2025-12-16 20:35:57] | INFO     | New simulation hour: 8,0
+[2025-12-16 20:35:57] | INFO     | Mother (Adult) zapnul zařízení: LIGHTS20.
+[2025-12-16 20:35:57] | INFO     | Child1 (Child) vypnul zařízení: LIGHTS9.
+[2025-12-16 20:35:57] | INFO     | Child2 borrowed Bike.
+[2025-12-16 20:35:57] | INFO     | Child2 (Child) se přesunul do místnosti: Garden.
+[2025-12-16 20:35:57] | INFO     | New simulation hour: 9,0
+[2025-12-16 20:35:57] | INFO     | Father added to waiting queue for Bike.
+[2025-12-16 20:35:57] | INFO     | Father (Adult) vypnul zařízení: WINDOW_SHADE11.
+[2025-12-16 20:35:57] | INFO     | Mother (Adult) vypnul zařízení: LIGHTS20.
+[2025-12-16 20:35:57] | INFO     | Child2 (Child) se přesunul do místnosti: Bedroom 2.
+[2025-12-16 20:35:57] | INFO     | Child2 (Child) zapnul zařízení: WINDOW_SHADE15.
+[2025-12-16 20:35:57] | INFO     | New simulation hour: 10,0
+[2025-12-16 20:35:57] | INFO     | Father (Adult) zapnul zařízení: AIR_CONDITIONER10.
+[2025-12-16 20:35:57] | INFO     | Mother borrowed Ball.
+[2025-12-16 20:35:57] | INFO     | Mother (Adult) se přesunul do místnosti: Garden.
+[2025-12-16 20:35:57] | INFO     | Child1 (Child) se přesunul do místnosti: Garden.
+[2025-12-16 20:35:57] | INFO     | Child2 returned Bike to pool.
+[2025-12-16 20:35:57] | INFO     | Waiting person Father got Bike from pool.
+[2025-12-16 20:35:57] | INFO     | New simulation hour: 11,0
+[2025-12-16 20:35:57] | INFO     | Father (Adult) zapnul zařízení: LIGHTS9.
+[2025-12-16 20:35:57] | INFO     | Mother returned Ball to pool.
+[2025-12-16 20:35:57] | INFO     | Child1 borrowed Ball.
+[2025-12-16 20:35:57] | INFO     | Child1 (Child) se přesunul do místnosti: Garden.
+[2025-12-16 20:35:57] | INFO     | New simulation hour: 12,0
+[2025-12-16 20:35:57] | INFO     | Father (Adult) zapnul zařízení: TV12.
+[2025-12-16 20:35:57] | INFO     | Mother (Adult) zapnul zařízení: LIGHTS20.
+[2025-12-16 20:35:57] | INFO     | Child1 (Child) vypnul zařízení: LIGHTS20.
+[2025-12-16 20:35:57] | INFO     | Child2 (Child) vypnul zařízení: WINDOW_SHADE15.
 
 ==================================================
-Celkový počet událostí: 49
+Celkový počet událostí: 57
 ==================================================
 
 [Vygenerováno systémem SmartHome Report System]

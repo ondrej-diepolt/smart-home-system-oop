@@ -144,12 +144,10 @@ public final class SmartHomeSystem implements Observer {
             if (device.getType() == DeviceType.AIR_CONDITIONER) {
                 if (temperature > 30.0 && device.isOff()) {
                     device.turnOn();
-                    String message = String.format("AUTOMATION: High temperature detected (%.1f °C). Turning ON %s.", temperature, device.getName());
-                    logEvent(new DeviceEvent(message, EventSeverity.INFO, device));
+                    logDeviceAction(device, "High temperature detected (%.1f °C). Turning ON %s.", temperature);
                 } else if (temperature < 30.0 && device.isOn()) {
                     device.turnOff();
-                    String message = String.format("AUTOMATION: Temperature normalized (%.1f °C). Turning OFF %s.", temperature, device.getName());
-                    logEvent(new DeviceEvent(message, EventSeverity.INFO, device));
+                    logDeviceAction(device, "Temperature normalized (%.1f °C). Turning OFF %s.", temperature);
                 }
             }
         }
@@ -179,6 +177,18 @@ public final class SmartHomeSystem implements Observer {
                 logEvent(new DeviceEvent(String.format(messageTemplate, value), EventSeverity.INFO, device));
             }
         }
+    }
+
+    /**
+     * Logs a device-related action with a formatted message.
+     * @param device device involved in the action
+     * @param message format string for the message
+     * @param values values for the format string
+     */
+    private void logDeviceAction(Device device, String message, Object... values) {
+        String formattedMessage = String.format(message, values);
+        System.out.println("AUTOMATION: " + formattedMessage);
+        logEvent(new DeviceEvent(formattedMessage, EventSeverity.INFO, device));
     }
 
     /**

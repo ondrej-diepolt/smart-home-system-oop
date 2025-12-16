@@ -2,45 +2,50 @@
  ACTIVITY AND USAGE REPORT
 ==================================================
 Device Usage Counts:
-LIGHTS16: 5
-TV12: 9
-LIGHTS13: 8
-WINDOW_SHADE4: 5
-LIGHTS20: 6
-WINDOW_SHADE15: 7
+THERMOSTAT3: 1
+WINDOW_SHADE11: 2
+TV12: 3
+AIR_CONDITIONER10: 4
+LIGHTS9: 5
+LIGHTS20: 1
+WINDOW_SHADE15: 3
 
 Person Activities:
 Mother:
-  - Turned ON device WINDOW_SHADE4
-  - Turned OFF device WINDOW_SHADE4
-  - Borrowed sport equipment: Skis
-  - Moved to Living Room
-  - Returned sport equipment
-  - Moved to Garden
-  - Turned OFF device LIGHTS20
-  - Moved to Living Room
-  - Turned ON device WINDOW_SHADE4
+  - Turned ON device THERMOSTAT3
+  - Turned ON device AIR_CONDITIONER10
   - Borrowed sport equipment: Ball
-Child2:
-  - Turned ON device WINDOW_SHADE15
-  - Turned ON device LIGHTS13
-  - Moved to Bathroom
-  - Turned ON device LIGHTS16
-  - Moved to Living Room
-Child1:
-  - Moved to Garden
-  - Turned ON device LIGHTS20
-  - Turned OFF device LIGHTS20
-  - Borrowed sport equipment: Bike
   - Returned sport equipment
   - Turned ON device LIGHTS20
-  - Turned ON device LIGHTS20
-  - Turned ON device LIGHTS20
-Father:
-  - Moved to Bedroom 1
-  - Turned ON device TV12
-  - Moved to Garden
   - Turned OFF device LIGHTS20
+  - Borrowed sport equipment: Ball
+  - Returned sport equipment
+  - Turned ON device LIGHTS20
+Child2:
+  - Moved to Bedroom 1
+  - Turned ON device LIGHTS9
+  - Moved to Kitchen
+  - Turned ON device AIR_CONDITIONER6
+  - Borrowed sport equipment: Bike
+  - Moved to Bedroom 2
+  - Turned ON device WINDOW_SHADE15
+  - Returned sport equipment
+  - Turned ON device AIR_CONDITIONER14
+  - Turned OFF device WINDOW_SHADE15
+Child1:
+  - Turned ON device TV12
+  - Turned OFF device LIGHTS9
+  - Turned ON device LIGHTS9
+  - Turned OFF device LIGHTS9
+  - Moved to Garden
+  - Borrowed sport equipment: Ball
+  - Turned OFF device LIGHTS20
+Father:
+  - Turned ON device WINDOW_SHADE11
+  - Turned OFF device WINDOW_SHADE11
+  - Turned ON device AIR_CONDITIONER10
+  - Turned ON device LIGHTS9
+  - Turned ON device TV12
 
 ==================================================
 

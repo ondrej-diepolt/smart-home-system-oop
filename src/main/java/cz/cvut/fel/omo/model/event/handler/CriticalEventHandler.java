@@ -16,7 +16,7 @@ public class CriticalEventHandler extends EventHandler {
 
     @Override
     protected void process(Event event) {
-        System.out.println("CRITICAL: " + event.getMessage());
+        System.out.println(event.getMessage());
         if (event instanceof DeviceEvent) {
             SmartHomeSystem.getInstance().getActiveRepairEvents().add(event);
             System.out.println("-> CRITICAL EVENT logged for repair queue.");

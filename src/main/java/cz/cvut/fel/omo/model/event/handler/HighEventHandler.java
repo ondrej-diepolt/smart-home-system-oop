@@ -16,7 +16,7 @@ public class HighEventHandler extends EventHandler {
 
     @Override
     protected void process(Event event) {
-        System.out.println("HIGH PRIORITY: " + event.getMessage());
+        System.out.println(event.getMessage());
         if (event instanceof DeviceEvent) {
             SmartHomeSystem.getInstance().getActiveRepairEvents().add(event);
             System.out.println("-> HIGH EVENT logged for repair queue.");

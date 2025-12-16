@@ -81,7 +81,6 @@ public final class SmartHomeSystem implements Observer {
                 if (device.getType() == DeviceType.WINDOW_SHADE) {
                     if (device.isOn()) {
                         device.turnOff();
-                        System.out.println(String.format("AUTOMATION: Closing %s due to strong wind.", device.getName()));
                         logEvent(new DeviceEvent(String.format("Warning: High wind (%.1f km/h). External protection engaged.", windSpeed), EventSeverity.INFO, device));
                     }
                 }
@@ -95,13 +94,10 @@ public final class SmartHomeSystem implements Observer {
                 if (temperature > 30.0 && device.isOff()) {
                     device.turnOn();
                     String message = String.format("AUTOMATION: High temperature detected (%.1f °C). Turning ON %s.", temperature, device.getName());
-                    System.out.println(message);
                     logEvent(new DeviceEvent(message, EventSeverity.INFO, device));
                 } else if (temperature < 30.0 && device.isOn()) {
                     device.turnOff();
                     String message = String.format("AUTOMATION: Temperature normalized (%.1f °C). Turning OFF %s.", temperature, device.getName());
-                    System.out.println(message);
-
                     logEvent(new DeviceEvent(message, EventSeverity.INFO, device));
                 }
             }
@@ -116,7 +112,6 @@ public final class SmartHomeSystem implements Observer {
                 if (device.getType() == DeviceType.WINDOW_SHADE) {
                     if (device.isOn()) {
                         device.turnOff();
-                        System.out.println(String.format("AUTOMATION: Closing %s due to rain.", rainfall, device.getName()));
                         logEvent(new DeviceEvent(String.format("Heavy rain (%.1f). Window shades closed.", rainfall), EventSeverity.INFO, device));
                     }
                 }

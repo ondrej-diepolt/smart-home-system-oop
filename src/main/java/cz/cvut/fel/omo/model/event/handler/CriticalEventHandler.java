@@ -4,9 +4,11 @@ import cz.cvut.fel.omo.model.event.DeviceEvent;
 import cz.cvut.fel.omo.model.event.Event;
 import cz.cvut.fel.omo.model.event.EventSeverity;
 import cz.cvut.fel.omo.service.SmartHomeSystem;
-import lombok.extern.java.Log;
 
-@Log
+/**
+ * Handler for critical severity events.
+ * Logs critical device events and adds them to the repair queue.
+ */
 public class CriticalEventHandler extends EventHandler {
 
     @Override

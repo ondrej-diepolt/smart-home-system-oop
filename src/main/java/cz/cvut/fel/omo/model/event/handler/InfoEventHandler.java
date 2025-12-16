@@ -2,9 +2,11 @@ package cz.cvut.fel.omo.model.event.handler;
 
 import cz.cvut.fel.omo.model.event.Event;
 import cz.cvut.fel.omo.model.event.EventSeverity;
-import lombok.extern.java.Log;
 
-@Log
+/**
+ * Handler for informational events.
+ * Acts as a fallback handler to log info events or unhandled events.
+ */
 public class InfoEventHandler extends EventHandler {
 
     @Override

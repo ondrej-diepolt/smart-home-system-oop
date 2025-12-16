@@ -2,12 +2,23 @@ package cz.cvut.fel.omo.model.sensor;
 
 import java.util.Random;
 
+/**
+ * Sensor measuring ambient temperature.
+ */
 public class TemperatureSensor extends Sensor {
 
+    /**
+     * Creates a temperature sensor.
+     *
+     * @param id unique sensor identifier
+     */
     public TemperatureSensor(long id) {
         super(id, "TemperatureSensor");
     }
 
+    /**
+     * Measures temperature in a simulated range.
+     */
     @Override
     public void measureData() {
         Random random = new Random();

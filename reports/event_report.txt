@@ -1,87 +1,92 @@
 ==================================================
  EVENT REPORT
 ==================================================
-[2025-12-17 12:11:47] | INFO     | New simulation hour: 1,0
-[2025-12-17 12:11:47] | INFO     | Mother borrowed Bike.
-[2025-12-17 12:11:47] | INFO     | Mother (Adult) se přesunul do místnosti: Garden.
-[2025-12-17 12:11:47] | INFO     | Child1 (Child) se přesunul do místnosti: Kitchen.
-[2025-12-17 12:11:47] | INFO     | Child2 (Child) zapnul zařízení: WINDOW_SHADE15.
-[2025-12-17 12:11:47] | INFO     | Heavy rain (7,8). Window shades closed.
-[2025-12-17 12:11:47] | INFO     | New simulation hour: 2,0
-[2025-12-17 12:11:47] | INFO     | Father (Adult) zapnul zařízení: STOVE8.
-[2025-12-17 12:11:47] | INFO     | Mother returned Bike to pool.
-[2025-12-17 12:11:47] | INFO     | High temperature detected (34,8 °C). Turning ON AIR_CONDITIONER6.
-[2025-12-17 12:11:47] | INFO     | High temperature detected (34,8 °C). Turning ON AIR_CONDITIONER1.
-[2025-12-17 12:11:47] | INFO     | High temperature detected (34,8 °C). Turning ON AIR_CONDITIONER19.
-[2025-12-17 12:11:47] | INFO     | High temperature detected (34,8 °C). Turning ON AIR_CONDITIONER10.
-[2025-12-17 12:11:47] | INFO     | High temperature detected (34,8 °C). Turning ON AIR_CONDITIONER14.
-[2025-12-17 12:11:47] | CRITICAL | CRITICAL: Device AIR_CONDITIONER10 failed (Durability: 500).
-[2025-12-17 12:11:47] | INFO     | New simulation hour: 3,0
-[2025-12-17 12:11:47] | INFO     | Father (Adult) se přesunul do místnosti: Bedroom 1.
-[2025-12-17 12:11:47] | INFO     | Mother (Adult) se přesunul do místnosti: Bedroom 1.
-[2025-12-17 12:11:47] | INFO     | Child1 borrowed Bike.
-[2025-12-17 12:11:47] | INFO     | Child1 (Child) se přesunul do místnosti: Garden.
-[2025-12-17 12:11:47] | HIGH     | AIR_CONDITIONER10 is broken and needs repair (Durability: 500).
-[2025-12-17 12:11:47] | INFO     | Temperature normalized (21,7 °C). Turning OFF AIR_CONDITIONER6.
-[2025-12-17 12:11:47] | INFO     | Temperature normalized (21,7 °C). Turning OFF AIR_CONDITIONER1.
-[2025-12-17 12:11:47] | INFO     | Temperature normalized (21,7 °C). Turning OFF AIR_CONDITIONER19.
-[2025-12-17 12:11:47] | INFO     | Temperature normalized (21,7 °C). Turning OFF AIR_CONDITIONER14.
-[2025-12-17 12:11:47] | INFO     | New simulation hour: 4,0
-[2025-12-17 12:11:47] | INFO     | Father (Adult) opravil zařízení: AIR_CONDITIONER10 (Max Durability).
-[2025-12-17 12:11:47] | INFO     | Child1 returned Bike to pool.
-[2025-12-17 12:11:47] | INFO     | New simulation hour: 5,0
-[2025-12-17 12:11:47] | INFO     | Child1 borrowed Bike.
-[2025-12-17 12:11:47] | INFO     | Child1 (Child) se přesunul do místnosti: Garden.
-[2025-12-17 12:11:47] | INFO     | New simulation hour: 6,0
-[2025-12-17 12:11:47] | INFO     | Child1 returned Bike to pool.
-[2025-12-17 12:11:47] | INFO     | New simulation hour: 7,0
-[2025-12-17 12:11:47] | INFO     | Father (Adult) zapnul zařízení: AIR_CONDITIONER10.
-[2025-12-17 12:11:47] | INFO     | Child2 (Child) se přesunul do místnosti: Living Room.
-[2025-12-17 12:11:47] | INFO     | Temperature normalized (22,0 °C). Turning OFF AIR_CONDITIONER10.
-[2025-12-17 12:11:47] | INFO     | New simulation hour: 8,0
-[2025-12-17 12:11:47] | INFO     | Mother (Adult) zapnul zařízení: AIR_CONDITIONER10.
-[2025-12-17 12:11:47] | INFO     | Child1 (Child) zapnul zařízení: LIGHTS20.
-[2025-12-17 12:11:47] | INFO     | Child2 (Child) se přesunul do místnosti: Garden.
-[2025-12-17 12:11:47] | INFO     | High temperature detected (32,8 °C). Turning ON AIR_CONDITIONER6.
-[2025-12-17 12:11:47] | INFO     | High temperature detected (32,8 °C). Turning ON AIR_CONDITIONER1.
-[2025-12-17 12:11:47] | INFO     | High temperature detected (32,8 °C). Turning ON AIR_CONDITIONER19.
-[2025-12-17 12:11:47] | INFO     | High temperature detected (32,8 °C). Turning ON AIR_CONDITIONER14.
-[2025-12-17 12:11:47] | CRITICAL | CRITICAL: Device LIGHTS20 failed (Durability: 999).
-[2025-12-17 12:11:47] | INFO     | New simulation hour: 9,0
-[2025-12-17 12:11:47] | INFO     | Father (Adult) se přesunul do místnosti: Garden.
-[2025-12-17 12:11:47] | INFO     | Mother (Adult) se přesunul do místnosti: Garden.
-[2025-12-17 12:11:47] | HIGH     | LIGHTS20 is broken and needs repair (Durability: 999).
-[2025-12-17 12:11:47] | INFO     | Temperature normalized (15,2 °C). Turning OFF AIR_CONDITIONER6.
-[2025-12-17 12:11:47] | INFO     | Temperature normalized (15,2 °C). Turning OFF AIR_CONDITIONER1.
-[2025-12-17 12:11:47] | INFO     | Temperature normalized (15,2 °C). Turning OFF AIR_CONDITIONER19.
-[2025-12-17 12:11:47] | INFO     | Temperature normalized (15,2 °C). Turning OFF AIR_CONDITIONER10.
-[2025-12-17 12:11:47] | INFO     | Temperature normalized (15,2 °C). Turning OFF AIR_CONDITIONER14.
-[2025-12-17 12:11:47] | INFO     | New simulation hour: 10,0
-[2025-12-17 12:11:47] | INFO     | Father (Adult) opravil zařízení: LIGHTS20 (Max Durability).
-[2025-12-17 12:11:47] | INFO     | Child1 (Child) se přesunul do místnosti: Bedroom 1.
-[2025-12-17 12:11:47] | INFO     | Child2 (Child) zapnul zařízení: LIGHTS20.
-[2025-12-17 12:11:47] | INFO     | New simulation hour: 11,0
-[2025-12-17 12:11:47] | INFO     | Father (Adult) vypnul zařízení: LIGHTS20.
-[2025-12-17 12:11:47] | INFO     | Mother (Adult) se přesunul do místnosti: Bedroom 2.
-[2025-12-17 12:11:47] | INFO     | Mother (Adult) zapnul zařízení: WINDOW_SHADE15.
-[2025-12-17 12:11:47] | INFO     | Child1 borrowed Ball.
-[2025-12-17 12:11:47] | INFO     | Child1 (Child) se přesunul do místnosti: Garden.
-[2025-12-17 12:11:47] | INFO     | Child2 borrowed Bike.
-[2025-12-17 12:11:47] | INFO     | Child2 (Child) se přesunul do místnosti: Garden.
-[2025-12-17 12:11:47] | INFO     | Heavy rain (5,9). Window shades closed.
-[2025-12-17 12:11:47] | INFO     | New simulation hour: 12,0
-[2025-12-17 12:11:47] | INFO     | Mother added to waiting queue for Ball.
-[2025-12-17 12:11:47] | INFO     | Child1 returned Ball to pool.
-[2025-12-17 12:11:47] | INFO     | Waiting person Mother got Ball from pool.
-[2025-12-17 12:11:47] | INFO     | Child2 returned Bike to pool.
-[2025-12-17 12:11:47] | INFO     | High temperature detected (37,4 °C). Turning ON AIR_CONDITIONER6.
-[2025-12-17 12:11:47] | INFO     | High temperature detected (37,4 °C). Turning ON AIR_CONDITIONER1.
-[2025-12-17 12:11:47] | INFO     | High temperature detected (37,4 °C). Turning ON AIR_CONDITIONER19.
-[2025-12-17 12:11:47] | INFO     | High temperature detected (37,4 °C). Turning ON AIR_CONDITIONER10.
-[2025-12-17 12:11:47] | INFO     | High temperature detected (37,4 °C). Turning ON AIR_CONDITIONER14.
 
-==================================================
-Celkový počet událostí: 78
-==================================================
+| Time                | Severity | Type        | Device        | Message
+---------------------------------------------------------------------
+| 2025-12-17 16:17:20 | INFO     | TimeEvent   | -             | New simulation hour: 1,0
+| 2025-12-17 16:17:20 | INFO     | PersonEvent | -             | Father borrowed Skis.
+| 2025-12-17 16:17:20 | INFO     | PersonEvent | -             | Father (Adult) se přesunul do místnosti: Garden.
+| 2025-12-17 16:17:20 | INFO     | DeviceEvent | WINDOW_SHADE15 | Child2 (Child) zapnul zařízení: WINDOW_SHADE15.
+| 2025-12-17 16:17:20 | INFO     | DeviceEvent | WINDOW_SHADE15 | Heavy rain (6,5). Window shades closed.
+| 2025-12-17 16:17:20 | INFO     | TimeEvent   | -             | New simulation hour: 2,0
+| 2025-12-17 16:17:20 | INFO     | DeviceEvent | WINDOW_SHADE4 | Mother (Adult) zapnul zařízení: WINDOW_SHADE4.
+| 2025-12-17 16:17:20 | INFO     | PersonEvent | -             | Child1 (Child) se přesunul do místnosti: Living Room.
+| 2025-12-17 16:17:20 | INFO     | DeviceEvent | LIGHTS2       | Child1 (Child) zapnul zařízení: LIGHTS2.
+| 2025-12-17 16:17:20 | INFO     | PersonEvent | -             | Child2 (Child) se přesunul do místnosti: Kitchen.
+| 2025-12-17 16:17:20 | INFO     | DeviceEvent | WINDOW_SHADE4 | Heavy rain (9,6). Window shades closed.
+| 2025-12-17 16:17:20 | INFO     | TimeEvent   | -             | New simulation hour: 3,0
+| 2025-12-17 16:17:20 | INFO     | DeviceEvent | LIGHTS20      | Father (Adult) zapnul zařízení: LIGHTS20.
+| 2025-12-17 16:17:20 | INFO     | DeviceEvent | AIR_CONDITIONER1 | Mother (Adult) zapnul zařízení: AIR_CONDITIONER1.
+| 2025-12-17 16:17:20 | INFO     | DeviceEvent | LIGHTS2       | Child1 (Child) vypnul zařízení: LIGHTS2.
+| 2025-12-17 16:17:20 | INFO     | PersonEvent | -             | Child2 (Child) se přesunul do místnosti: Bathroom.
+| 2025-12-17 16:17:20 | INFO     | DeviceEvent | AIR_CONDITIONER1 | Temperature normalized (23,9 °C). Turning OFF AIR_CONDITIONER1.
+| 2025-12-17 16:17:20 | INFO     | TimeEvent   | -             | New simulation hour: 4,0
+| 2025-12-17 16:17:20 | INFO     | PersonEvent | -             | Father returned Skis to pool.
+| 2025-12-17 16:17:20 | INFO     | DeviceEvent | THERMOSTAT3   | Mother (Adult) zapnul zařízení: THERMOSTAT3.
+| 2025-12-17 16:17:20 | INFO     | DeviceEvent | AIR_CONDITIONER6 | High temperature detected (37,2 °C). Turning ON AIR_CONDITIONER6.
+| 2025-12-17 16:17:20 | INFO     | DeviceEvent | AIR_CONDITIONER1 | High temperature detected (37,2 °C). Turning ON AIR_CONDITIONER1.
+| 2025-12-17 16:17:20 | INFO     | DeviceEvent | AIR_CONDITIONER19 | High temperature detected (37,2 °C). Turning ON AIR_CONDITIONER19.
+| 2025-12-17 16:17:20 | INFO     | DeviceEvent | AIR_CONDITIONER10 | High temperature detected (37,2 °C). Turning ON AIR_CONDITIONER10.
+| 2025-12-17 16:17:20 | INFO     | DeviceEvent | AIR_CONDITIONER14 | High temperature detected (37,2 °C). Turning ON AIR_CONDITIONER14.
+| 2025-12-17 16:17:20 | INFO     | TimeEvent   | -             | New simulation hour: 5,0
+| 2025-12-17 16:17:20 | INFO     | DeviceEvent | LIGHTS2       | Child1 (Child) zapnul zařízení: LIGHTS2.
+| 2025-12-17 16:17:20 | INFO     | DeviceEvent | AIR_CONDITIONER6 | Temperature normalized (22,0 °C). Turning OFF AIR_CONDITIONER6.
+| 2025-12-17 16:17:20 | INFO     | DeviceEvent | AIR_CONDITIONER1 | Temperature normalized (22,0 °C). Turning OFF AIR_CONDITIONER1.
+| 2025-12-17 16:17:20 | INFO     | DeviceEvent | AIR_CONDITIONER19 | Temperature normalized (22,0 °C). Turning OFF AIR_CONDITIONER19.
+| 2025-12-17 16:17:20 | INFO     | DeviceEvent | AIR_CONDITIONER10 | Temperature normalized (22,0 °C). Turning OFF AIR_CONDITIONER10.
+| 2025-12-17 16:17:20 | INFO     | DeviceEvent | AIR_CONDITIONER14 | Temperature normalized (22,0 °C). Turning OFF AIR_CONDITIONER14.
+| 2025-12-17 16:17:20 | INFO     | TimeEvent   | -             | New simulation hour: 6,0
+| 2025-12-17 16:17:20 | INFO     | DeviceEvent | LIGHTS20      | Father (Adult) vypnul zařízení: LIGHTS20.
+| 2025-12-17 16:17:20 | INFO     | DeviceEvent | LIGHTS2       | Mother (Adult) vypnul zařízení: LIGHTS2.
+| 2025-12-17 16:17:20 | INFO     | DeviceEvent | WINDOW_SHADE4 | Child1 (Child) zapnul zařízení: WINDOW_SHADE4.
+| 2025-12-17 16:17:20 | INFO     | DeviceEvent | WINDOW_SHADE18 | Child2 (Child) zapnul zařízení: WINDOW_SHADE18.
+| 2025-12-17 16:17:20 | INFO     | DeviceEvent | AIR_CONDITIONER6 | High temperature detected (35,2 °C). Turning ON AIR_CONDITIONER6.
+| 2025-12-17 16:17:20 | INFO     | DeviceEvent | AIR_CONDITIONER1 | High temperature detected (35,2 °C). Turning ON AIR_CONDITIONER1.
+| 2025-12-17 16:17:20 | INFO     | DeviceEvent | AIR_CONDITIONER19 | High temperature detected (35,2 °C). Turning ON AIR_CONDITIONER19.
+| 2025-12-17 16:17:20 | INFO     | DeviceEvent | AIR_CONDITIONER10 | High temperature detected (35,2 °C). Turning ON AIR_CONDITIONER10.
+| 2025-12-17 16:17:20 | INFO     | DeviceEvent | AIR_CONDITIONER14 | High temperature detected (35,2 °C). Turning ON AIR_CONDITIONER14.
+| 2025-12-17 16:17:20 | INFO     | DeviceEvent | WINDOW_SHADE4 | Warning: High wind (44,6 km/h). External protection engaged.
+| 2025-12-17 16:17:20 | INFO     | DeviceEvent | WINDOW_SHADE18 | Warning: High wind (44,6 km/h). External protection engaged.
+| 2025-12-17 16:17:20 | INFO     | TimeEvent   | -             | New simulation hour: 7,0
+| 2025-12-17 16:17:20 | INFO     | DeviceEvent | LIGHTS20      | Father (Adult) zapnul zařízení: LIGHTS20.
+| 2025-12-17 16:17:20 | INFO     | DeviceEvent | LIGHTS2       | Mother (Adult) zapnul zařízení: LIGHTS2.
+| 2025-12-17 16:17:20 | INFO     | PersonEvent | -             | Child1 (Child) se přesunul do místnosti: Garden.
+| 2025-12-17 16:17:20 | INFO     | DeviceEvent | LIGHTS20      | Child1 (Child) vypnul zařízení: LIGHTS20.
+| 2025-12-17 16:17:20 | INFO     | DeviceEvent | AIR_CONDITIONER6 | Temperature normalized (18,9 °C). Turning OFF AIR_CONDITIONER6.
+| 2025-12-17 16:17:20 | INFO     | DeviceEvent | AIR_CONDITIONER1 | Temperature normalized (18,9 °C). Turning OFF AIR_CONDITIONER1.
+| 2025-12-17 16:17:20 | INFO     | DeviceEvent | AIR_CONDITIONER19 | Temperature normalized (18,9 °C). Turning OFF AIR_CONDITIONER19.
+| 2025-12-17 16:17:20 | INFO     | DeviceEvent | AIR_CONDITIONER10 | Temperature normalized (18,9 °C). Turning OFF AIR_CONDITIONER10.
+| 2025-12-17 16:17:20 | INFO     | DeviceEvent | AIR_CONDITIONER14 | Temperature normalized (18,9 °C). Turning OFF AIR_CONDITIONER14.
+| 2025-12-17 16:17:20 | INFO     | TimeEvent   | -             | New simulation hour: 8,0
+| 2025-12-17 16:17:20 | INFO     | PersonEvent | -             | Father borrowed Ball.
+| 2025-12-17 16:17:20 | INFO     | PersonEvent | -             | Father (Adult) se přesunul do místnosti: Garden.
+| 2025-12-17 16:17:20 | INFO     | TimeEvent   | -             | New simulation hour: 9,0
+| 2025-12-17 16:17:20 | INFO     | PersonEvent | -             | Father returned Ball to pool.
+| 2025-12-17 16:17:20 | INFO     | DeviceEvent | LIGHTS2       | Mother (Adult) vypnul zařízení: LIGHTS2.
+| 2025-12-17 16:17:20 | INFO     | DeviceEvent | AIR_CONDITIONER6 | High temperature detected (38,2 °C). Turning ON AIR_CONDITIONER6.
+| 2025-12-17 16:17:20 | INFO     | DeviceEvent | AIR_CONDITIONER1 | High temperature detected (38,2 °C). Turning ON AIR_CONDITIONER1.
+| 2025-12-17 16:17:20 | INFO     | DeviceEvent | AIR_CONDITIONER19 | High temperature detected (38,2 °C). Turning ON AIR_CONDITIONER19.
+| 2025-12-17 16:17:20 | INFO     | DeviceEvent | AIR_CONDITIONER10 | High temperature detected (38,2 °C). Turning ON AIR_CONDITIONER10.
+| 2025-12-17 16:17:20 | INFO     | DeviceEvent | AIR_CONDITIONER14 | High temperature detected (38,2 °C). Turning ON AIR_CONDITIONER14.
+| 2025-12-17 16:17:20 | INFO     | TimeEvent   | -             | New simulation hour: 10,0
+| 2025-12-17 16:17:20 | INFO     | PersonEvent | -             | Mother (Adult) se přesunul do místnosti: Kitchen.
+| 2025-12-17 16:17:20 | INFO     | DeviceEvent | LIGHTS5       | Mother (Adult) zapnul zařízení: LIGHTS5.
+| 2025-12-17 16:17:20 | INFO     | DeviceEvent | LIGHTS20      | Child1 (Child) zapnul zařízení: LIGHTS20.
+| 2025-12-17 16:17:20 | INFO     | DeviceEvent | AIR_CONDITIONER6 | Temperature normalized (27,5 °C). Turning OFF AIR_CONDITIONER6.
+| 2025-12-17 16:17:20 | INFO     | DeviceEvent | AIR_CONDITIONER1 | Temperature normalized (27,5 °C). Turning OFF AIR_CONDITIONER1.
+| 2025-12-17 16:17:20 | INFO     | DeviceEvent | AIR_CONDITIONER19 | Temperature normalized (27,5 °C). Turning OFF AIR_CONDITIONER19.
+| 2025-12-17 16:17:20 | INFO     | DeviceEvent | AIR_CONDITIONER10 | Temperature normalized (27,5 °C). Turning OFF AIR_CONDITIONER10.
+| 2025-12-17 16:17:20 | INFO     | DeviceEvent | AIR_CONDITIONER14 | Temperature normalized (27,5 °C). Turning OFF AIR_CONDITIONER14.
+| 2025-12-17 16:17:20 | INFO     | TimeEvent   | -             | New simulation hour: 11,0
+| 2025-12-17 16:17:20 | INFO     | PersonEvent | -             | Father borrowed Skis.
+| 2025-12-17 16:17:20 | INFO     | PersonEvent | -             | Father (Adult) se přesunul do místnosti: Garden.
+| 2025-12-17 16:17:20 | INFO     | PersonEvent | -             | Child1 (Child) se přesunul do místnosti: Bedroom 1.
+| 2025-12-17 16:17:20 | INFO     | TimeEvent   | -             | New simulation hour: 12,0
+| 2025-12-17 16:17:20 | CRITICAL | DeviceEvent | THERMOSTAT3   | CRITICAL: Device THERMOSTAT3 failed (Durability: 691).
+---------------------------------------------------------------------
+Total events: 80
+=====================================================================
+
 
 [Vygenerováno systémem SmartHome Report System]

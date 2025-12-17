@@ -1,10 +1,12 @@
 package cz.cvut.fel.omo.model.report;
 
 
+import cz.cvut.fel.omo.model.event.DeviceEvent;
 import cz.cvut.fel.omo.model.event.Event;
 import cz.cvut.fel.omo.service.SmartHomeSystem;
 
 import java.time.format.DateTimeFormatter;
+import java.util.List;
 
 /**
  * Generates a report of all events recorded in the smart home system.
@@ -26,18 +28,37 @@ public class EventReport {
     /** Generates the report content from system events. */
     private void generateReport() {
         SmartHomeSystem system = SmartHomeSystem.getInstance();
+        List<Event> events = system.getEvents();
 
-        for (Event event : system.getEvents()) {
-            String formattedTime = event.getTimestamp().format(FORMATTER);
+        builder.append("\n");
+        builder.append(String.format(
+                "| %-19s | %-8s | %-11s | %-13s | %s\n",
+                "Time", "Severity", "Type", "Device", "Message"
+        ));
+        builder.append("---------------------------------------------------------------------\n");
 
-            builder.append(String.format("[%s] | %-8s | %s\n",
-                    formattedTime,
-                    event.getSeverity().toString(),
+        for (Event event : events) {
+            String time = event.getTimestamp().format(FORMATTER);
+            String severity = event.getSeverity().toString();
+            String type = event.getClass().getSimpleName();
+
+            String deviceName = "-";
+            if (event instanceof DeviceEvent deviceEvent) {
+                deviceName = deviceEvent.getDevice().getName();
+            }
+
+            builder.append(String.format(
+                    "| %-19s | %-8s | %-11s | %-13s | %s\n",
+                    time,
+                    severity,
+                    type,
+                    deviceName,
                     event.getMessage()
             ));
         }
-        builder.append("\n==================================================\n");
-        builder.append(String.format("Celkový počet událostí: %d", system.getEvents().size()));
-        builder.append("\n==================================================");
+
+        builder.append("---------------------------------------------------------------------\n");
+        builder.append("Total events: ").append(events.size()).append("\n");
+        builder.append("=====================================================================\n");
     }
 }

@@ -91,14 +91,20 @@ public class HouseConfig {
         SportEquipment bike1 = bikeFactory.create();
         SportEquipment ball1 = ballFactory.create();
         SportEquipment skis1 = skisFactory.create();
+        SportEquipment bike2 = bikeFactory.create();
+        SportEquipment bike3 = bikeFactory.create();
 
         garden.addSportEquipment(bike1);
         garden.addSportEquipment(ball1);
         garden.addSportEquipment(skis1);
+        garden.addSportEquipment(bike2);
+        garden.addSportEquipment(bike3);
 
         sportPool.addEquipment(bike1);
         sportPool.addEquipment(ball1);
         sportPool.addEquipment(skis1);
+        sportPool.addEquipment(bike2);
+        sportPool.addEquipment(bike3);
 
         // Entities
         Person father = new Person("Father", new AdultState());
@@ -121,7 +127,6 @@ public class HouseConfig {
 
         kitchen.getLivingEntities().add(father);
         kitchen.getLivingEntities().add(cat);
-
         livingRoom.getLivingEntities().add(mother);
         bedroom1.getLivingEntities().add(child1);
         bedroom2.getLivingEntities().add(child2);

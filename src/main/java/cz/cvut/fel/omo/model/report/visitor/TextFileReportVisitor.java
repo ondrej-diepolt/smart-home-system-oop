@@ -40,9 +40,9 @@ public class TextFileReportVisitor implements ReportVisitor {
             writer.println("==================================================");
             writer.println(content);
             writer.println("\n[Vygenerováno systémem SmartHome Report System]");
-            System.out.println("✅ Report úspěšně uložen: " + fullPath);
+            System.out.println("Report úspěšně uložen: " + fullPath);
         } catch (IOException e) {
-            System.err.println("❌ CHYBA: Nepodařilo se zapsat report do souboru: " + fullPath);
+            System.err.println("CHYBA: Nepodařilo se zapsat report do souboru: " + fullPath);
             e.printStackTrace();
         }
     }

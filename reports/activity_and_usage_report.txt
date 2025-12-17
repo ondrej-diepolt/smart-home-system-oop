@@ -2,46 +2,58 @@
  ACTIVITY AND USAGE REPORT
 ==================================================
 Device Usage Counts:
-AIR_CONDITIONER14: 2
+THERMOSTAT3: 9
+LIGHTS2: 4
+AIR_CONDITIONER14: 3
 AIR_CONDITIONER10: 3
-AIR_CONDITIONER6: 2
-AIR_CONDITIONER1: 2
-LIGHTS20: 2
-AIR_CONDITIONER19: 2
-WINDOW_SHADE15: 2
+AIR_CONDITIONER6: 3
+WINDOW_SHADE18: 1
+AIR_CONDITIONER1: 4
+LIGHTS5: 3
+LIGHTS20: 6
+WINDOW_SHADE4: 2
+AIR_CONDITIONER19: 3
+WINDOW_SHADE15: 1
 
 Person Activities:
 Mother:
-  - Borrowed sport equipment: Bike
-  - Returned sport equipment
-  - Turned ON device AIR_CONDITIONER10
-  - Moved to Bedroom 2
-  - Turned ON device WINDOW_SHADE15
+  - Turned ON device WINDOW_SHADE4
+  - Turned ON device AIR_CONDITIONER1
+  - Turned ON device THERMOSTAT3
+  - Turned OFF device LIGHTS2
+  - Turned ON device LIGHTS2
+  - Turned OFF device LIGHTS2
+  - Moved to Kitchen
+  - Turned ON device LIGHTS5
 Child2:
   - Turned ON device WINDOW_SHADE15
-  - Turned ON device AIR_CONDITIONER14
-  - Turned ON device AIR_CONDITIONER14
-  - Moved to Living Room
-  - Moved to Garden
-  - Turned ON device LIGHTS20
-  - Borrowed sport equipment: Bike
-  - Returned sport equipment
-Child1:
   - Moved to Kitchen
-  - Turned ON device DISHWASHER7
-  - Turned OFF device STOVE8
-  - Borrowed sport equipment: Bike
-  - Returned sport equipment
-  - Borrowed sport equipment: Bike
-  - Returned sport equipment
+  - Moved to Bathroom
+  - Turned OFF device AIR_CONDITIONER19
+  - Turned ON device WINDOW_SHADE18
+  - Turned OFF device AIR_CONDITIONER19
+  - Turned ON device AIR_CONDITIONER19
+Child1:
+  - Moved to Living Room
+  - Turned ON device LIGHTS2
+  - Turned OFF device LIGHTS2
+  - Turned OFF device THERMOSTAT3
+  - Turned ON device LIGHTS2
+  - Turned ON device WINDOW_SHADE4
+  - Moved to Garden
+  - Turned OFF device LIGHTS20
   - Turned ON device LIGHTS20
   - Moved to Bedroom 1
+  - Turned ON device AIR_CONDITIONER10
+Father:
+  - Borrowed sport equipment: Skis
+  - Turned ON device LIGHTS20
+  - Returned sport equipment
+  - Turned OFF device LIGHTS20
+  - Turned ON device LIGHTS20
   - Borrowed sport equipment: Ball
   - Returned sport equipment
-Father:
-  - Turned ON device STOVE8
-  - Turned ON device AIR_CONDITIONER10
-  - Turned OFF device LIGHTS20
+  - Borrowed sport equipment: Skis
 
 ==================================================
 

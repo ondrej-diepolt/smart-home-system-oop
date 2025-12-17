@@ -7,6 +7,8 @@
   - Sportovní Vybavení: Bike | ID: 0
   - Sportovní Vybavení: Ball | ID: 0
   - Sportovní Vybavení: Skis | ID: 0
+  - Sportovní Vybavení: Bike | ID: 1
+  - Sportovní Vybavení: Bike | ID: 2
   - Entita (Osoba/Zvíře): Dog | Jméno: Dog
   - Zařízení (Device): [LIGHTS] LIGHTS20 | ID: 20 | Spotřeba: 0.05W
 --> MÍSTNOST (Room): Kitchen

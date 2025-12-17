@@ -70,7 +70,7 @@ Aplikace umožní simulovat každodenní fungování domácnosti – používán
 - Pouze Adult může opravovat
 
 ## Class Diagram
-![classDiagram](./cl.png)
+![classDiagram](class_diagram/SW_old_class_diagram.png)
 
 ## Design paterny
 ### SmartHomeSystem (Singleton)
